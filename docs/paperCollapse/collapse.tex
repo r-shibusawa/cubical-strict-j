@@ -34,7 +34,6 @@
 \newcommand{\cS}{\mathcal S}
 \newcommand{\bT}{\mathbb T}
 \newcommand{\id}{\mathrm{id}}
-\newcommand{\opn}{\mathrm{op}}
 \newcommand{\cY}{\mathcal Y}
 
 \begin{document}
@@ -55,23 +54,22 @@ theory in first-order logic over $L$ and adding the imaginaries need
 not commute. For theories whose models are finite on every sort the
 question was open for the logics proving linearity with a
 three-element chain frame, unless the theory has finitely many
-sentences. We settle it for all these logics, including
-G\"odel--Dummett logic: the two operations commute if and only if
-every endomorphism of a model is invertible and no leg tree is an
-obstruction at a chain of non-invertible homomorphisms of models, no
-longer than the chain frames of the logic. A leg tree is a finite tree of such chains for a finite
-language; pulled back to the larger finite languages, with the
-homomorphisms which become invertible after restriction as new
-branches, it defines two closed subgroups of the automorphism group of
-a model, and it is an obstruction if they differ. The condition passes
-to logics with shorter chain frames, but for a limit
-of a tower of finite categories it holds for the logics of all finite
-chains and fails for G\"odel--Dummett logic. The two subgroups are
-intersections over the solutions of finite level of a system of
-implications between equivalence relations and,
-for bounded chain frames, by a recursion with open equivalence
-relations. For all these logics the criterion can be stated without
-leg trees.
+sentences. We settle it for all these logics. The two operations commute if and only if
+every endomorphism of a model is invertible and no two different
+elements of an imaginary of the translated theory, in any of its
+models, are inseparable: joined, for every finite language, by a
+chain of triples of a model, a homomorphism and an element in which
+consecutive triples are related by a homomorphism of models of the
+translated theory or agree on this language. Inseparable elements are
+those with the same image under every definable map from the
+imaginary to a definable set of the translated theory. They are
+computed by leg trees, finite trees of chains of non-invertible
+homomorphisms: pulled back to the larger finite languages, a leg
+tree defines two subgroups of the
+automorphism group of a model, and the condition is that they are
+equal. The condition passes to logics with shorter chain frames, but
+for a limit of a tower of finite categories it holds for the logics
+of all finite chains and fails for G\"odel--Dummett logic.
 \end{abstract}
 
 \maketitle
@@ -119,7 +117,70 @@ restricts to a string $s'|_\Lambda$ of $\cX_\Lambda$, after the
 homomorphisms whose restrictions are invertible have been deleted; in
 the same way a string $\tilde s$ of models of $\cC$ has restrictions
 $\tilde s|_\Lambda$, and $(\tilde s|_{\Lambda'})|_\Lambda=\tilde
-s|_\Lambda$ for $\Lambda\subseteq\Lambda'$. The automorphism group
+s|_\Lambda$ for $\Lambda\subseteq\Lambda'$.
+
+A \emph{thread} is a family $\sigma=(s_\Lambda)_\Lambda$ of strings
+$s_\Lambda$ of $\cX_\Lambda$ with $s_{\Lambda'}|_\Lambda=s_\Lambda$
+for $\Lambda\subseteq\Lambda'$; the first models of the $s_\Lambda$
+are the restrictions of a model $\sigma_0$ of $\cC$. The restrictions
+of a string of models form a thread; if $n_L$ is finite, or if the
+chains of prime filters of sentences are bounded, every thread arises
+in this way (Remark~\ref{rem:strings}), but in general the lengths of
+the $s_\Lambda$ need not be bounded. If $\Mod(\cC)$ is an
+EI-category, every model of $\HH_L\cC$ is isomorphic to the model
+$\hat G_\sigma$ of a thread $\sigma$, and the homomorphisms $\hat
+G_\upsilon\to\hat G_\tau$ are the homomorphisms $\upsilon_0\to\tau_0$
+whose restriction to every $\Lambda$ is the composite of an initial
+part of the string $u_\Lambda$ with the first component of an
+isomorphism from the remaining final segment onto $t_\Lambda$
+(Propositions~\ref{prop:models} and~\ref{prop:translate}). An
+\emph{imaginary} of the translated theory is an object $W$ of
+$\PP\HH_L\cC$. It is defined over some finite language $\Lambda_0$,
+and the value $\hat G_\tau(W)$ of the model at $W$ depends only on
+$t_{\Lambda_0}$.
+
+Fix $W$ and a thread $\sigma$. A \emph{triple} $(\tau,g,y)$ consists
+of a thread $\tau$, a homomorphism $g\colon\tau_0\to\sigma_0$ of
+models of $\cC$ and an element $y\in\hat G_\tau(W)$. Two triples are
+\emph{adjacent} if they are $(\upsilon,g\gamma,y)$ and
+$(\tau,g,\gamma y)$ for a homomorphism $\gamma\colon\hat G_\upsilon\to
+\hat G_\tau$; and they \emph{agree on} a finite language
+$\Lambda\supseteq\Lambda_0$ if they have the same string at $\Lambda$,
+the same restriction of the homomorphism to $\Lambda$ and the same
+element. Two elements $a$, $b$ of $\hat G_\sigma(W)$ are
+\emph{inseparable} if for every $\Lambda$ there is a finite chain of
+triples from $(\sigma,\id,a)$ to $(\sigma,\id,b)$ in which two
+consecutive triples are adjacent, in one of the two orders, or agree
+on $\Lambda$.
+
+\begin{thm}\label{thm:Z}
+Let $\cC$ be a small coherent category with finite sorts and $L$ a
+non-classical intermediate logic proving linearity. Then $c^L_\cC$ is
+an equivalence if and only if $\Mod(\cC)$ is an EI-category and, for
+every imaginary $W$ of the translated theory of $\PP\cC$ and every
+thread $\sigma$, any two inseparable elements of $\hat G_\sigma(W)$
+are equal. If $\Mod(\cC)$ is an EI-category, two elements of $\hat
+G_\sigma(W)$ are inseparable if and only if they have the same image
+under every morphism from $W$ to an object of $\HH_L\PP\cC$.
+\end{thm}
+
+The proof is the same for finite and infinite $n_L$, and it does not
+use leg trees (Theorems~\ref{thm:zig} and~\ref{thm:zigth}). The
+relation defined by the chains is the least equivalence relation, on
+the profinite space of the triples, which contains the pairs of
+adjacent triples and is an intersection of open equivalence
+relations, and the homomorphisms $\gamma$ whose restrictions are
+one-step arrows or isomorphisms of strings suffice
+(Proposition~\ref{prop:colim}). Describing a limit of finite
+quotients in this way is a general method; what the theorem says is
+that the elements of an imaginary which the translated theory cannot
+separate are found in this way from the homomorphisms of its models.
+The other results compute the relation. The inseparable elements are
+the images $\Theta a$ of an element $a$ under the automorphisms
+$\Theta$ in a closed subgroup defined by a leg tree
+(Proposition~\ref{prop:kernel}), and this gives a second form of the
+criterion, by subgroups. Let $\tilde s$ be a string of models. The
+automorphism group
 $G_{\tilde s}$ of the first model of $\tilde s$ is profinite, and it
 contains the closed subgroup $H_{\tilde s}$ of the automorphisms of
 the first model which extend to an automorphism of the string $\tilde
@@ -151,20 +212,11 @@ models.
 \end{thm}
 
 The strings have at most $n_L$ models; for $n_L=\infty$ they have
-arbitrary finite length, and the depth of the pulled back trees is not
-bounded. The models of $\HH_L\PP\cC$ are described by more general
-objects. A \emph{thread} is a family $\sigma=(s_\Lambda)_\Lambda$ of
-strings $s_\Lambda$ of $\cX_\Lambda$ with
-$s_{\Lambda'}|_\Lambda=s_\Lambda$ for $\Lambda\subseteq\Lambda'$. The
-restrictions of a string of models form a thread; if $n_L$ is finite,
-or if the chains of prime filters of sentences are bounded, every
-thread arises in this way (Remark~\ref{rem:strings}), but in general
-the lengths of the $s_\Lambda$ need not be bounded. If
-$\Mod(\cC)$ is an EI-category, every model of $\HH_L\PP\cC$ is
-isomorphic to the model $\hat G_\sigma$ of a thread $\sigma$, and its
-automorphism group is the group $H_\sigma$ of the automorphisms of the
-first model whose restriction to every $\Lambda$ extends to an
-automorphism of $s_\Lambda$ (Proposition~\ref{prop:models}).
+arbitrary finite length, and the depth of the pulled back trees need not be
+bounded. The automorphism group of the model $\hat G_\sigma$ of a thread is
+the group $H_\sigma$ of the automorphisms of the first model whose
+restriction to every $\Lambda$ extends to an automorphism of
+$s_\Lambda$ (Proposition~\ref{prop:models}).
 Obstructions are defined at threads in the same way, and the criterion
 is first proved for threads (Theorem~\ref{thm:general}); an
 obstruction at a thread gives one at a string of models
@@ -180,8 +232,9 @@ Theorem~\ref{thm:A} answers. With \cite{Finsorts} for the other
 logics, it is now determined for every intermediate logic and every
 coherent theory with finite sorts whether the translation commutes
 with the imaginaries; for the logics of Theorem~\ref{thm:A} the
-condition is stated through the finite languages
-(Section~\ref{sec:questions}). If $n_L$ is finite, the models of
+conditions of Theorems~\ref{thm:Z} and~\ref{thm:A} are stated through
+the finite languages; Theorem~\ref{thm:F}(d) states the criterion in
+terms of the models of $\HH_L\cC$ and the objects of $\cC$ only. If $n_L$ is finite, the models of
 $\HH_L\cC$ have the following description. A model of $\HH_L\cC$ is a
 coherent functor to sets; a string $s$ is a Kripke model of $\cC$ over
 a chain which is a frame of $L$, and the evaluation at its first node
@@ -222,7 +275,8 @@ be a profinite abelian group, $H$ a closed subgroup and
 $(S_k)_{k\in\mathbb N}$ non-zero closed subgroups \emph{converging to
 $0$}: every open subgroup contains all but finitely many $S_k$. Let
 $\cC(G;H;S_\bullet)$ be the pretopos of the continuous functors to
-finite sets on the category
+finite sets (for the topology in which the objects $0_k$ converge to
+$1$, made precise below) on the category
 \[
 \begin{tikzcd}[column sep=large]
 0_k\ar[r,"G/S_k"]\ar[rr,bend right=22,"G/(H+S_k)"']&1\ar[r,"G/H"]
@@ -289,8 +343,12 @@ many children. A \emph{solution} is a family of equivalence relations
 on the sets of homomorphisms from the first models of these strings to
 the first model of $\tilde s$, one for each node, such that two
 homomorphisms are related at a node whenever their composites with a
-child are related at the child; it is \emph{of finite level} if it
-depends only on the restrictions to a finite language
+child are related at the child (precisely, there is one relation for
+every pair of a string of models and a tree obtained from a subtree
+of $T$ by transport along an isomorphism of strings, not only for the
+nodes reached from the root); it is \emph{of finite level} if there is
+one finite language such that all its relations depend only on the
+restrictions to this language
 (Section~\ref{sec:intrinsic}; for $n_L=\infty$ the nodes are
 compatible families of strings of the finite languages).
 
@@ -298,7 +356,8 @@ compatible families of strings of the finite languages).
 Let $\cC$ be a pretopos with finite sorts such that $\Mod(\cC)$ is an
 EI-category, $L$ a logic proving linearity, $\tilde s$ a string of
 models and $T$ a leg tree of a finite language $\Lambda$ at $\tilde
-s|_\Lambda$.
+s|_\Lambda$; the finite languages $\Lambda$, $\Lambda'$ are those for
+which the category of models is an EI-category.
 \begin{enumerate}
 \item[(a)] $S_{(\Lambda,T)}$ is the set of the automorphisms of the
 first model of $\tilde s$ which are related to the identity, at the
@@ -307,39 +366,47 @@ described in the same way with the homomorphisms of strings.
 \item[(b)] If $n_L$ is finite, the relations defining the groups are
 given by a recursion over the pulled back tree in $\Mod(\cC)$: the
 relation at a node is the intersection of the open equivalence
-relations containing the relations induced by its children. They form
+relations containing the relations induced by its children which are
+not isomorphisms. They form
 the least solution which is closed, as a subset of the space of the
 pairs of homomorphisms at all nodes, and consists of intersections of
 open equivalence relations.
-\item[(c)] $\HH_L\cC$ is a pretopos if and only
-if for every finite language $\Lambda$, every object $W$ of the
-pretopos completion of $\HH_L\cC_\Lambda$, where $\cC_\Lambda$ is the
-pretopos of $\bT_\Lambda$, every string $\tilde s$ of models, $a\in
-W(\tilde s)$ and every automorphism $\Theta$ of the first model which
-extends to an automorphism of the string $\tilde s$: if
-$\id\mathrel{E^{W,\Lambda'}_{(\tilde s,a)}}\Theta$ for all finite
-languages $\Lambda'\supseteq\Lambda$, then $\Theta a=a$. Here
-$W(\tilde s)$ is the value at $W$ of the model of
-$\HH_L\cC_\Lambda$ given by the restriction of $\tilde s$ to
-$\Lambda$, extended to the pretopos completion, and $E^{W,\Lambda'}$
-is the least family of equivalence relations $E_{(\tilde t,y)}$ on
-the homomorphisms from the first model of $\tilde t$ to that of
-$\tilde s$, for the pairs of a string $\tilde t$ of models and $y\in
-W(\tilde t)$, such that two homomorphisms with the same restriction
-to $\Lambda'$ are related, and $g$, $g'$ are related at $(\tilde
-t,y)$ whenever $g\gamma$, $g'\gamma$ are related at $(\tilde u,y')$
-for a one-step homomorphism or an isomorphism of strings
-$\gamma\colon\tilde u\to\tilde t$ and an element $y'$ of $W(\tilde
-u)$ over $y$. If $n_L$ is finite, the intersection of the relations
-$E^{W,\Lambda'}_{(\tilde t,y)}$ over $\Lambda'$ is given by the
-recursion of \emph{(b)} over the pairs $(\tilde t,y)$. For every
-$\Lambda$ it suffices to test finitely many objects $W$
-\textup{(Proposition~\ref{prop:ftest})}.
+\item[(c)] For every $n_L$, finite or infinite, the relations
+defining the groups are the intersections, over the finite languages
+$\Lambda'\supseteq\Lambda$, of the least solutions in which two
+homomorphisms with the same restriction to $\Lambda'$ are related.
+\item[(d)] $\HH_L\cC$ is a pretopos if and only if for every object
+$W$ of the pretopos completion of $\HH_L\cC$, every model $N$ of
+$\HH_L\cC$, every $a\in N(W)$ and every automorphism $\Theta$ of $N$:
+if $\id\mathrel{E^{W,A}_{(N,a)}}\Theta$ for all objects $A$ of $\cC$,
+then $\Theta a=a$. Here $N(W)$ is the value at $W$ of the extension of
+$N$ to the pretopos completion, and $E^{W,A}$ is the least family of
+equivalence relations $E_{(N',y)}$ on the homomorphisms from the model
+of $\cC$ underlying $N'$ to the one underlying $N$, for the pairs of a
+model $N'$ of $\HH_L\cC$ and $y\in N'(W)$, such that two homomorphisms
+with the same component at $A$ are related, and $g$, $g'$ are related
+at $(N',y)$ whenever $g\gamma$, $g'\gamma$ are related at $(N'',y'')$
+for a homomorphism $\gamma\colon N''\to N'$ of models of $\HH_L\cC$
+and an element $y''$ of $N''(W)$ over $y$. It suffices to consider the
+models given by the strings of models of $\cC$, with the one-step
+homomorphisms and the isomorphisms of strings in place of all
+homomorphisms \textup{(Corollary~\ref{cor:crit})}, and for every
+finite language finitely many objects $W$
+\textup{(Proposition~\ref{prop:ftest})}. More precisely, two elements
+$a$, $b$ of $N(W)$ have the same image under every morphism from $W$
+to an object of $\HH_L\cC$ if and only if $b=\Theta a$ for such an
+automorphism $\Theta$ \textup{(Proposition~\ref{prop:kernel})}. This
+describes the elements identified in an arbitrary model $N$; the
+reduction to the strings of models concerns the criterion only.
 \end{enumerate}
+By Theorem~\ref{thm:Z} the elements identified in \emph{(d)} are the
+inseparable ones.
 For limits of inverse systems of finite EI-categories, the least
-solution does not in general give the groups if $n_L=\infty$, and in \emph{(b)}
-the open equivalence relations cannot be replaced by the closed ones
-\textup{(Examples~\ref{ex:towersol} and~\ref{ex:interval})}.
+solution does not in general give the groups if $n_L=\infty$, nor
+does the least solution with the two properties of \emph{(b)}, and in
+\emph{(b)} the open equivalence relations cannot be replaced by the
+closed ones \textup{(Examples~\ref{ex:towersol}
+and~\ref{ex:interval})}.
 \end{thm}
 
 For theories with finitely many sentences (b) is
@@ -369,13 +436,21 @@ EI-categories and arbitrary functors $q$. Such a functor acts on
 strings by deleting the arrows which become invertible
 (Lemma~\ref{lem:collapse}), and the comparison is an equivalence iff
 every $W$ at a stage has an injective unit at some later stage
-(Lemma~\ref{lem:eventual}). The kernel of the unit of $W$ is
+(Lemma~\ref{lem:eventual}). At a stage the unit maps $W$ to a colimit
+over the arrows into an object, whose elements are classes of triples;
+the sets of triples of the stages have a profinite limit, and two
+elements are identified by the units of all stages iff they are
+inseparable, by a compactness argument for the finite sets of
+generating pairs (Proposition~\ref{prop:colim}). A second compactness
+argument, on the pairs of elements identified at each stage, gives
+Theorem~\ref{thm:Z} (Theorem~\ref{thm:zig}). For the description by
+subgroups, the kernel of the unit of $W$ is
 controlled by the largest leg tree realised at each element of $W$
 \cite{Proftrees}. The new point is that the largest tree for the
 pullback of $W$ along $q$ is the pullback of the largest tree for $W$
 \emph{with the collapsing children} (Lemma~\ref{lem:pull}). A
 compactness argument on the finite sets of the elements at which a
-unit fails to be injective gives the criterion
+unit fails to be injective gives the criterion by leg trees
 (Theorem~\ref{thm:general}), in terms of the compatible families of
 strings of the stages, the threads. These are the strings of the limit
 category if their lengths are bounded (Lemma~\ref{lem:threads}), and
@@ -402,11 +477,17 @@ tree in the category of models is the tree of the elements of $W$
 (Theorem~\ref{thm:elements}). For unbounded strings the least family
 of relations containing the kernel of the restriction to a finite
 language is reached in a number of steps which depends on this
-language only (Proposition~\ref{prop:depth}): a child whose arrow
-becomes invertible can be replaced by a child of the parent, unless
-the set of the restricted homomorphisms grows. So the derivations at
-the finer languages have a bounded shape and can be lifted to the
-category of models (Theorem~\ref{thm:main}).
+language only (Proposition~\ref{prop:depth}): two successive children
+whose arrows become invertible can be replaced by one child of the
+parent, after deleting an object from a string
+(Lemma~\ref{lem:delete}), and the other steps, at which the restricted
+string or the set of the restricted homomorphisms grows, occur a
+bounded number of times. So the derivations at the finer languages
+have a bounded shape and can be lifted to the category of models
+(Theorem~\ref{thm:main}). Finally the kernels of the restrictions to
+the finite languages are the kernels of the evaluations at the objects
+of $\cC$, and the children can be replaced by all homomorphisms of
+models of $\HH_L\cC$ (Theorem~\ref{thm:intr}).
 
 \subsection*{What is new and what is known}
 Known: the classification of \cite{Finsorts}, with the necessity of
@@ -423,9 +504,10 @@ case $m=3$ of Theorem~\ref{thm:E}(b) \cite[Ex.~6.19]{Strings}, and
 that for a finite category of models the comparison is an equivalence
 if $n_L\le2$ \cite[Cor.~6.3]{Strings}. Theorem~\ref{thm:F}(b) is known for the
 towers of \cite{Proftrees}, whose functors reflect isomorphisms
-\cite[Prop.~8.3]{Proftrees}. New, to
-the author's knowledge: Theorems~\ref{thm:A}--\ref{thm:F} beyond these
-cases.
+\cite[Prop.~8.3]{Proftrees}. The description of a limit of finite quotients by the open
+equivalence relations, used for Theorem~\ref{thm:Z}, is a general
+method. New, to the author's knowledge: Theorem~\ref{thm:Z}, and
+Theorems~\ref{thm:A}--\ref{thm:F} beyond these cases.
 
 \section{The setting and the results used}\label{sec:setting}
 
@@ -513,7 +595,9 @@ and $\exists_f$; $\beta\in\|U\Rightarrow V\|_j$ iff for all $j'\ge j$,
 $a_{j'}\cdots a_{j+1}(\beta)\in\|U\|_{j'}$ implies $a_{j'}\cdots
 a_{j+1}(\beta)\in\|V\|_{j'}$; $\alpha\in\|\forall_fU\|_j$ iff for all
 $j'\ge j$ and $\beta'$ with $f(\beta')=a_{j'}\cdots a_{j+1}(\alpha)$,
-$\beta'\in\|U\|_{j'}$. So $U\mapsto\|U\|^c_j$ is a model of $\HH_L\cC$
+$\beta'\in\|U\|_{j'}$ (the cited lemma gives the extension; the
+clauses are the operations on the subobjects in a category of
+functors from a poset to sets). So $U\mapsto\|U\|^c_j$ is a model of $\HH_L\cC$
 over $M_j$, and the $a_j$ are homomorphisms between these models.
 \end{itemize}
 A \emph{string} is a sequence $s$ as in (R7) with all $a_j$
@@ -1051,7 +1135,9 @@ Theorem~\ref{thm:C} is the equivalence of (i) and (iii). The open
 parts do not behave in this way. For $L$ proving linearity with
 $n_L\ge3$ let $\cC$ be the
 pretopos $\cC(G;A;T_1,T_2)$ of \cite[Thm.~1.2]{Proftrees} with
-$A\cap(T_1+T_2)\ne(A\cap T_1)+(A\cap T_2)$, so that $\HH_L\cC$ is not
+$A\cap(T_1+T_2)\ne(A\cap T_1)+(A\cap T_2)$ (for instance
+$G=(\mathbb Z/2)^2$, $A$ generated by $(1,1)$, $T_1$ by $(1,0)$ and
+$T_2$ by $(0,1)$), so that $\HH_L\cC$ is not
 a pretopos, and $s_j$ the sentence which is false exactly in the model
 $0_j$. Then $s_1\vee s_2=1$, and the slices $\cC/s_j$ are the
 pretoposes of the families with one subgroup, for which
@@ -1318,6 +1404,13 @@ induced by $\iota^*T\to\iota^*T_0$.
 
 \section{Inverse systems of finite categories}\label{sec:inverse}
 
+This section contains the two forms of the criterion for a limit of
+finite EI-categories: by chains of triples (Theorem~\ref{thm:zig}),
+and by the groups of leg trees (Theorem~\ref{thm:general}), with the
+reduction to the strings of the limit (Theorem~\ref{thm:bounded}).
+The first does not use leg trees; the second computes the relation
+of the first at the base.
+
 Let $(\cX_i)_{i\in I}$ be an inverse system of finite EI-categories
 and arbitrary functors $q_{i'i}$, $q_{i'i}q_{i''i'}=q_{i''i}$, over a
 directed set, $\cM$ its limit (objects and arrows are the compatible
@@ -1383,6 +1476,332 @@ these sets form an inverse system, and an element of the limit is an
 automorphism of the string $\tilde s$ with first component $\Theta$.
 \end{proof}
 
+\begin{prop}\label{prop:models}
+Let $L$ be a logic proving linearity and $n=n_L$.
+\begin{enumerate}
+\item[(a)] For a thread $\sigma=(s_i)$ there is a model $\hat
+G_\sigma$ of $\HH_L\cC$ over the evaluation at $\sigma_0$, with $\hat
+G_\sigma(\HH_L(J_i)U)=\hat G_{s_i}(U)$ for $U$ in $\HH_L\Fin^{\cX_i}$.
+\item[(b)] Every model of $\HH_L\cC$ is isomorphic to $\hat G_\sigma$
+for a thread $\sigma$.
+\item[(c)] $H_\sigma$ is the group of the automorphisms $\Theta$ of
+$\sigma_0$ with $\Theta(\hat G_\sigma(U))=\hat G_\sigma(U)$ for all
+$U$, that is, the automorphism group of the model $\hat G_\sigma$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+A model $F$ of $\cC$ is isomorphic to the evaluation at an object of
+$\cM$: the sets of the pairs of an object $x_i$ of $\cX_i$ and an
+isomorphism from $FJ_i$ to the evaluation at $x_i$ are finite and
+non-empty, they form an inverse system, and an element of the limit is
+an object $x$ of $\cM$ with an isomorphism from $F$ to the evaluation
+at $x$. By (R3), $\HH_L\cC$ is the colimit of the $\HH_L\Fin^{\cX_i}$;
+so a model of $\HH_L\cC$ over the evaluation at $x$ is a family of
+models $\hat G_i$ of $\HH_L\Fin^{\cX_i}$ over $q_ix$ with $\hat
+G_{i'}(\HH_L(q_{i'i}^*)U)=\hat G_i(U)$ for $i'\ge i$ and all $U$.
+
+(a) The $\hat G_{s_i}$ are such a family by
+Lemma~\ref{lem:collapse}(b). (b) Let $\hat G=(\hat G_i)$ be a model
+over the evaluation at $x$, and $\Sigma_i$ the set of the strings $s$
+of $\cX_i$ with first object $q_ix$ and $\hat G_s=\hat G_i$. It is
+finite, and non-empty: by (R8) there are a string $t$ and an
+isomorphism of models $\hat G_i\to\hat G_t$, given by an isomorphism
+$\varphi\colon q_ix\to t_0$; replacing the first object of $t$ by
+$q_ix$ and its first arrow $a_1$ by $a_1\varphi$ (if $t$ has one
+object: $t$ by $(q_ix)$) gives a string $s$ and an isomorphism of
+strings $s\to t$ with first component $\varphi$, so $\hat
+G_s(U)=\varphi^{-1}\hat G_t(U)=\hat G_i(U)$. By
+Lemma~\ref{lem:collapse}(b), $\tilde q_{i'i}$ maps $\Sigma_{i'}$ to
+$\Sigma_i$: for $s'\in\Sigma_{i'}$, $\hat G_{\tilde q_{i'i}(s')}(U)=
+\hat G_{s'}(\HH_L(q_{i'i}^*)U)=\hat G_i(U)$. An element of the limit
+of the $\Sigma_i$ is a thread $\sigma$ with $\hat G_\sigma=\hat G$.
+(c) An automorphism $\Theta$ of $\sigma_0$ preserves all $\hat
+G_\sigma(U)$ iff every $\rho_i(\Theta)$ preserves all $\hat
+G_{s_i}(U)$, iff $\rho_i(\Theta)\in H_{s_i}$ for all $i$, by (R8): an
+automorphism of the model $\hat G_{s_i}$ is an arrow $s_i\to s_i$ of
+$\cS_n(\cX_i)$.
+\end{proof}
+
+For threads $\upsilon=(u_i)$ and $\tau=(t_i)$ a \emph{thread arrow}
+$\gamma\colon\upsilon\to\tau$ is an arrow $\gamma\colon\upsilon_0\to
+\tau_0$ of $\cM$ such that $\gamma_i:=q_i(\gamma)$ is an arrow
+$u_i\to t_i$ of $\cS_n(\cX_i)$ for every $i$. It is \emph{short} if
+every $\gamma_i$ is a one-step arrow or an isomorphism of strings.
+Thread arrows compose, the $\cS_n(\cX_i)$ being categories.
+
+\begin{prop}\label{prop:translate}
+Let $L$ be a logic proving linearity, $n=n_L$ and $\cH=\HH_L\cC$.
+\begin{enumerate}
+\item[(a)] $\PP\cH$ is the directed colimit of the pretoposes
+$\PP\HH_L\Fin^{\cX_i}\simeq\Fin^{\cS_n(\cX_i)}$ along the functors
+$W\mapsto W\tilde q_{i'i}$. So every object of $\PP\cH$ is the image
+$[W]$ of some $W\colon\cS_n(\cX_i)\to\Fin$, for a suitable $i$, every
+$[W]$ occurs, and $[W]=[W\tilde q_{i'i}]$.
+\item[(b)] The homomorphisms $\hat G_\upsilon\to\hat G_\tau$ of models
+of $\cH$ are the thread arrows $\upsilon\to\tau$.
+\item[(c)] The extension of $\hat G_\tau$ to $\PP\cH$ has the value
+$W(t_i)$ at $[W]$, for $W$ at the stage $i$, and a thread arrow
+$\gamma$ acts on these values by $W(\gamma_i)$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) Let $\mathcal P$ be the colimit of the pretoposes
+$\Fin^{\cS_n(\cX_i)}$, a pretopos. The functors $W\mapsto W\tilde
+q_{i'i}$ restrict to the transition functors of the
+$\HH_L\Fin^{\cX_i}$ (Lemma~\ref{lem:collapse}(c)), so the inclusions
+of the stages induce a functor $\cH\to\mathcal P$, $\cH$ being the
+colimit of the $\HH_L\Fin^{\cX_i}$ by (R3). A functor on a directed
+colimit of coherent categories and coherent functors is coherent iff
+its restrictions to the stages are, the finite limits, images and
+finite joins of the colimit being those of the stages. Hence, for a
+pretopos $\mathcal T$, the coherent functors $\mathcal P\to\mathcal
+T$ are the families of coherent functors $\Fin^{\cS_n(\cX_i)}\to
+\mathcal T$ compatible up to coherent isomorphisms; by (R9) and the
+universal property of $\PP\HH_L\Fin^{\cX_i}$ these are, by
+restriction, the compatible families of coherent functors
+$\HH_L\Fin^{\cX_i}\to\mathcal T$, that is the coherent functors
+$\cH\to\mathcal T$; and likewise for the natural transformations. So
+$\cH\to\mathcal P$ has the universal property of the pretopos
+completion.
+
+(b) The homomorphisms between the evaluations at two objects of
+$\cM$, as models of $\cC$, are the arrows of $\cM$: on
+$\Fin^{\cX_i}$ a homomorphism of evaluations is given by an arrow of
+$\cX_i$ (Section~\ref{sec:setting}), and
+a compatible family of such arrows is an arrow of $\cM$. An arrow
+$\gamma\colon\upsilon_0\to\tau_0$ preserves the
+subobjects in $\cH$, all of which come from the stages, iff every
+$\gamma_i$ is a homomorphism $\hat G_{u_i}\to\hat G_{t_i}$
+(Proposition~\ref{prop:models}(a)), that is an arrow $u_i\to t_i$ of
+$\cS_n(\cX_i)$ by (R8).
+
+(c) By (R9) the extension of $\hat G_{t_i}$ to $\Fin^{\cS_n(\cX_i)}$
+is the evaluation at $t_i$, a homomorphism given by an arrow of
+$\cS_n(\cX_i)$ acting through $W$; so the evaluations at the $t_i$
+form a coherent functor on the colimit of (a) which extends $\hat
+G_\tau$, and the extension is unique up to a unique isomorphism.
+\end{proof}
+
+\subsection*{The criterion by chains of triples}
+
+\begin{lem}\label{lem:invfin}
+Let $(B_k)$ be an inverse system of finite sets over a directed set.
+For every $k$ there is $l\ge k$ such that the image of $B_l$ in $B_k$
+is the image of $\varprojlim B_{k'}$. In particular the limit is
+non-empty if all $B_k$ are non-empty.
+\end{lem}
+\begin{proof}
+The images of the $B_{k'}$ in $B_k$, $k'\ge k$, decrease and are
+constant for $k'\ge l$; for $b$ in this image the sets of the
+preimages of $b$ in the $B_{k'}$ are finite and non-empty and form an
+inverse system, which has a non-empty limit: the limit is the
+intersection of the closed subsets of the compact product of these
+finite sets given by the compatibility conditions, and finitely many
+of them have a common point, the index set being directed.
+\end{proof}
+
+Fix a logic $L$ proving linearity, $n=n_L\le\infty$, an index $i$, a
+functor $W\colon\cS_n(\cX_i)\to\Fin$ and a thread $\sigma$, the
+\emph{base}. For $k\ge i$ let $\Sigma_k$ be the finite set of the
+triples $(t,g,y)$ of a string $t$ of $\cX_k$, an arrow
+$g\in\cX_k(t_0,(s_k)_0)$ and $y\in W(\tilde q_{ki}(t))$, and
+\[
+\Sigma=\varprojlim_{k\ge i}\Sigma_k,
+\]
+along the maps $(t,g,y)\mapsto(\tilde q_{k'k}(t),q_{k'k}(g),y)$
+(Lemma~\ref{lem:collapse}(d)), with the projections
+$p_k\colon\Sigma\to\Sigma_k$: the set of the \emph{triples}
+$(\tau,g,y)$ of a thread $\tau$, an arrow $g\in\cM(\tau_0,\sigma_0)$
+and $y\in W(t_i)$, a profinite space. Two triples are \emph{adjacent}
+if they are
+\begin{equation}\label{eq:adj}
+(\upsilon,g\gamma,y')\quad\text{and}\quad(\tau,g,W(\gamma_i)y')
+\end{equation}
+for a thread arrow $\gamma\colon\upsilon\to\tau$, $g\in\cM(\tau_0,
+\sigma_0)$ and $y'\in W(u_i)$. For $k\ge i$ let $\sim^k$ be the
+equivalence relation on $\Sigma$ generated by the pairs of adjacent
+triples and the pairs of triples with the same image in $\Sigma_k$:
+so $x\sim^kx'$ iff there is a finite chain of triples from $x$ to
+$x'$ in which two consecutive triples are adjacent, in one of the two
+orders, or agree at the stage $k$. Let
+\[
+{\approx}=\bigcap_{k\ge i}{\sim^k}.
+\]
+Two elements $a,b\in W(s_i)$ are \emph{inseparable at $\sigma$} if
+$(\sigma,\id,a)\approx(\sigma,\id,b)$. The relations $\sim^k$ decrease
+with $k$, and for $i'\ge i$ the functor $W\tilde q_{i'i}$ at the
+stage $i'$ has the same sets $\Sigma_k$, $k\ge i'$, and the same
+adjacent triples; so $\approx$ and the inseparable elements depend
+only on the object $[W]$ of $\PP\cH$. In terms of the models
+(Proposition~\ref{prop:translate}): the triples are the $(N',g,y)$ of
+a model $N'=\hat G_\tau$ of $\cH$, presented by the thread $\tau$, a
+homomorphism $g$ from the model of $\cC$ underlying $N'$ to the one
+underlying $N=\hat G_\sigma$, and an element $y$ of the value of $N'$
+at the object $[W]$ of $\PP\cH$; and $(N'',g\gamma,y'')$ is adjacent
+to $(N',g,\gamma_*y'')$ for the homomorphisms $\gamma\colon N''\to
+N'$ of models of $\cH$.
+
+\begin{prop}\label{prop:colim}
+\begin{enumerate}
+\item[(a)] For $k\ge i$ let $\sim_k$ be the equivalence relation on
+$\Sigma_k$ generated by the set $\rho_k$ of the pairs
+\[
+\bigl((u,g\gamma,y'),\,(t,g,W(\tilde q_{ki}(\gamma))y')\bigr)
+\]
+for the arrows $\gamma\colon u\to t$ of $\cS_n(\cX_k)$, $g\colon
+t_0\to(s_k)_0$ and $y'\in W(\tilde q_{ki}(u))$. Then for $x,x'\in
+\Sigma$:
+\[
+x\approx x'\quad\Longleftrightarrow\quad p_k(x)\sim_kp_k(x')\
+\text{for all }k\ge i .
+\]
+\item[(b)] For $a,b\in W(s_i)$: $a$ and $b$ are inseparable at
+$\sigma$ if and only if the unit of $W\tilde q_{ki}$ identifies $a$
+and $b$ at $s_k$ for every $k\ge i$.
+\item[(c)] The relation $\approx$ does not change if in the
+definition of the relations $\sim^k$ only the short thread arrows are
+admitted in \eqref{eq:adj}.
+\item[(d)] $\approx$ is the least equivalence relation on $\Sigma$
+which contains the pairs of adjacent triples and is an intersection
+of open equivalence relations.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) The map $p_k$ sends a pair of adjacent triples to a pair of
+$\rho_k$, as $\tilde q_{ki}(\gamma_k)$ is the arrow $\gamma_i$
+(Lemma~\ref{lem:collapse}(c),(d)), and two triples which agree at the
+stage $k$ to the same element; so $x\sim^kx'$ implies
+$p_k(x)\sim_kp_k(x')$. Conversely fix $k$. For $k'\ge i$ let
+$\mathrm P_{k'}$ be the finite set of the tuples $(u,t,\gamma,g,y')$
+as in the definition of $\rho_{k'}$; the functors $\tilde q$ and $q$
+map the tuples at $k''$ to tuples at $k'$, and an element of the
+limit is a tuple $(\upsilon,\tau,\gamma,g,y')$ as in \eqref{eq:adj},
+a compatible family of arrows $\gamma_{k'}\colon u_{k'}\to t_{k'}$ of
+the categories $\cS_n(\cX_{k'})$ being a thread arrow (a family
+indexed by the $k'\ge i$ extends uniquely to all indices). By
+Lemma~\ref{lem:invfin} there is $l\ge k$ such that the image of
+$\mathrm P_l$ in $\mathrm P_k$ is the image of the limit. Then the
+map $\Sigma_l\to\Sigma_k$ sends every pair of $\rho_l$ to a pair
+$(p_k(z),p_k(z'))$ with $z$, $z'$ adjacent. Suppose
+$p_l(x)\sim_lp_l(x')$, and let $c_0=p_l(x),c_1,\dots,c_m=p_l(x')$ be
+a chain in $\Sigma_l$ whose consecutive members form pairs of
+$\rho_l$ or their reverses. For $j<m$ choose adjacent triples $z_j$,
+$z'_j$ such that $p_k(z_j)$ and $p_k(z'_j)$ are the images of $c_j$
+and $c_{j+1}$ in $\Sigma_k$. Then in the sequence
+\[
+x,\ z_0,\ z'_0,\ z_1,\ z'_1,\ \dots,\ z_{m-1},\ z'_{m-1},\ x'
+\]
+two consecutive triples are adjacent or agree at the stage $k$; so
+$x\sim^kx'$. Hence $p_l(x)\sim_lp_l(x')$ for all $l$ implies
+$x\sim^kx'$ for all $k$.
+
+(b) Let $k\ge i$, $W'=W\tilde q_{ki}$ and $\pi\colon\cS_n(\cX_k)\to
+\cX_k$. By the formula for the left Kan extension, $\Lan_\pi W'$ at
+the object $(s_k)_0$ is the colimit of $W'$ over the category of the
+pairs $(t,g)$ of a string $t$ and $g\colon t_0\to(s_k)_0$, that is
+the quotient of $\Sigma_k$ by $\sim_k$; and the unit at $s_k$ sends
+$a$ to the class of $(s_k,\id,a)$. So the unit identifies $a$ and $b$
+at $s_k$ iff $(s_k,\id,a)\sim_k(s_k,\id,b)$, and (a) applies.
+
+(c) Let $\approx'$ be the relation defined with the short thread
+arrows; so $\approx'\subseteq\approx$. In the proof of (a) replace
+$\mathrm P_{k'}$ by the set of the tuples in which $\gamma$ is
+one-step or an isomorphism of strings, an inverse system by
+Lemma~\ref{lem:collapse}(d); the elements of its limit are the tuples
+with $\gamma$ a short thread arrow. Every arrow $u\to t$ of
+$\cS_n(\cX_l)$ is a composite of the one-step arrows $u_{\ge j}\to
+u_{\ge j+1}$ given by the arrows of $u$ and an isomorphism of
+strings, so $\sim_l$ is generated by the pairs of $\rho_l$ with
+$\gamma$ one-step or an isomorphism of strings. Hence
+$p_l(x)\sim_lp_l(x')$ for all $l$ implies $x\approx'x'$, and
+$\approx\subseteq\approx'$ by (a).
+
+(d) Every $\sim^k$ is an open equivalence relation: its classes are
+unions of fibres of $p_k$. So $\approx$ has the two properties. Let
+$\mathcal R$ be an open equivalence relation on $\Sigma$ containing
+the pairs of adjacent triples. It is an open and closed subset of
+$\Sigma\times\Sigma$, its complement being a union of products of
+classes; so it is the inverse image of a subset of
+$\Sigma_k\times\Sigma_k$ for some $k$, and being reflexive it
+contains all pairs of triples which agree at the stage $k$. Then
+${\sim^k}\subseteq\mathcal R$, and ${\approx}\subseteq\mathcal R$.
+\end{proof}
+
+\begin{thm}\label{thm:zig}
+Let $(\cX_i)_{i\in I}$ be an inverse system of finite EI-categories,
+$\cC=\varinjlim\Fin^{\cX_i}$, and $L$ a logic proving linearity, with
+$n_L$ finite or infinite.
+\begin{enumerate}
+\item[(a)] $\HH_L\cC$ is a pretopos if and only if for every $i$,
+every $W\colon\cS_n(\cX_i)\to\Fin$ and every thread $\sigma$, any two
+elements of $W(s_i)$ which are inseparable at $\sigma$ are equal.
+\item[(b)] For $i$, $W$, $\sigma$ and $a,b\in W(s_i)$: $a$ and $b$
+are inseparable at $\sigma$ if and only if they have the same image
+under $f\colon W\tilde q_{ki}\to U$ at $s_k$, for every $k\ge i$ and
+every morphism $f$ to a subfunctor $U$ of a functor $\pi^*A$, $A$ in
+$\Fin^{\cX_k}$; that is, if and only if the elements $a$, $b$ of the
+value of the model $\hat G_\sigma$ at the object $[W]$ of
+$\PP\HH_L\cC$ have the same image under every morphism from $[W]$ to
+an object of $\HH_L\cC$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(b) By (R9) the objects of $\HH_L\Fin^{\cX_k}$ are the subfunctors of
+the functors $\pi^*A$. By the adjunction $\Lan_\pi\dashv\pi^*$ the
+composite of $f$ with the inclusion into $\pi^*A$ factors through
+the unit of $W\tilde q_{ki}$; so if the unit identifies $a$ and $b$
+at $s_k$, so does this composite, and hence $f$, the inclusion being
+injective. The unit is itself such a morphism. So the condition on
+the morphisms $f$ holds iff the unit of $W\tilde q_{ki}$ identifies
+$a$ and $b$ at $s_k$ for every $k\ge i$, that is, by
+Proposition~\ref{prop:colim}(b), iff $a$ and $b$ are inseparable. A
+morphism from $[W]$ to an object of $\HH_L\cC$ is represented at a
+stage $k\ge i$ by such a morphism $f$, and it acts on the values of
+$\hat G_\sigma$ by the component of $f$ at $s_k$
+(Proposition~\ref{prop:translate}).
+
+(a) Let $\HH_L\cC$ be a pretopos, and $i$, $W$, $\sigma$ given. By
+Lemma~\ref{lem:eventual} the unit of $W\tilde q_{ki}$ is injective for
+some $k\ge i$; so different elements of $W(s_i)$ are not identified
+at $s_k$, and they are not inseparable by
+Proposition~\ref{prop:colim}(b). Conversely suppose that for some $i$
+and $W$ no unit of a functor $W\tilde q_{ki}$, $k\ge i$, is injective.
+Let $\mathcal B_k$ be the finite set of the triples $(s,a,b)$ of a
+string $s$ of $\cX_k$ and $a\ne b$ in $W(\tilde q_{ki}(s))$ which are
+identified by the unit of $W\tilde q_{ki}$ at $s$; it is non-empty.
+For $k'\ge k$ the map $(s,a,b)\mapsto(\tilde q_{k'k}(s),a,b)$ sends
+$\mathcal B_{k'}$ to $\mathcal B_k$: let $W'=W\tilde q_{ki}$,
+$q=q_{k'k}$, and $\pi$, $\pi'$ the first objects on $\cS_n(\cX_k)$,
+$\cS_n(\cX_{k'})$. The unit of $W'$, composed with $\tilde q$, is a
+morphism from $W'\tilde q$ to $(\pi^*\Lan_\pi W')\tilde q=\pi'^*(
+(\Lan_\pi W')q)$, as $\pi\tilde q=q\pi'$; by the adjunction it
+factors through the unit of $W'\tilde q=W\tilde q_{k'i}$. So two
+elements identified by the unit of $W\tilde q_{k'i}$ at $s$ are
+identified by the unit of $W'$ at $\tilde q(s)$. By
+Lemma~\ref{lem:invfin} the limit of the $\mathcal B_k$ is non-empty:
+there are a thread $\sigma$ and $a\ne b$ in $W(s_i)$ which are
+identified by the unit of $W\tilde q_{ki}$ at $s_k$ for every $k\ge
+i$, hence inseparable at $\sigma$ by Proposition~\ref{prop:colim}(b).
+So if inseparable elements are equal, every $W$ at a stage has an
+injective unit at a later stage, and $\HH_L\cC$ is a pretopos by
+Lemma~\ref{lem:eventual}.
+\end{proof}
+
+So the criterion is a statement about chains of homomorphisms of
+models of $\HH_L\cC$: two elements of an imaginary are separated by
+an object of $\HH_L\cC$ unless, for every stage, they are joined by a
+chain of triples whose consecutive members are related by a
+homomorphism or agree at this stage. The passage from the colimits of
+finite sets at the stages to the relation $\approx$ is the general
+description of a limit of finite quotients; what is specific here is
+that the kernels of the units of the stages are obtained in this way,
+with the thread arrows as generators. The rest of this section and
+Section~\ref{sec:intrinsic} compute the relation $\approx$ at the
+base: the inseparable elements are the orbits of subgroups of the
+automorphism group of the model, defined by leg trees
+(Theorem~\ref{thm:general}, Proposition~\ref{prop:kernel}(a)).
+
+\subsection*{Leg trees and their groups in the limit}
 Let $\sigma=(s_i)$ be a thread, $i\in I$ and $T$ a leg tree of $\cX_i$
 at $s_i$, over $s_i$. For $i'\ge i$ let $T^{s_{i'}}$ be the pullback
 along $q_{i'i}$, a leg tree of $\cX_{i'}$ at $s_{i'}$ over $s_{i'}$,
@@ -1485,52 +1904,6 @@ $S_{(i,T)}\subseteq S_{(i,\Max(s_i,a))}$ by (R11). So
 $\rho_i(H_\sigma\cap S_{(i,T)})$ fixes $a$, and it is contained in
 $R_T$ by the property of $W_T$. The last statement is
 Lemma~\ref{lem:threads}(b).
-\end{proof}
-
-\begin{prop}\label{prop:models}
-In the situation of Theorem~\ref{thm:general}:
-\begin{enumerate}
-\item[(a)] For a thread $\sigma=(s_i)$ there is a model $\hat
-G_\sigma$ of $\HH_L\cC$ over the evaluation at $\sigma_0$, with $\hat
-G_\sigma(\HH_L(J_i)U)=\hat G_{s_i}(U)$ for $U$ in $\HH_L\Fin^{\cX_i}$.
-\item[(b)] Every model of $\HH_L\cC$ is isomorphic to $\hat G_\sigma$
-for a thread $\sigma$.
-\item[(c)] $H_\sigma$ is the group of the automorphisms $\Theta$ of
-$\sigma_0$ with $\Theta(\hat G_\sigma(U))=\hat G_\sigma(U)$ for all
-$U$, that is, the automorphism group of the model $\hat G_\sigma$.
-\end{enumerate}
-\end{prop}
-\begin{proof}
-A model $F$ of $\cC$ is isomorphic to the evaluation at an object of
-$\cM$: the sets of the pairs of an object $x_i$ of $\cX_i$ and an
-isomorphism from $FJ_i$ to the evaluation at $x_i$ are finite and
-non-empty, they form an inverse system, and an element of the limit is
-an object $x$ of $\cM$ with an isomorphism from $F$ to the evaluation
-at $x$. By (R3), $\HH_L\cC$ is the colimit of the $\HH_L\Fin^{\cX_i}$;
-so a model of $\HH_L\cC$ over the evaluation at $x$ is a family of
-models $\hat G_i$ of $\HH_L\Fin^{\cX_i}$ over $q_ix$ with $\hat
-G_{i'}(\HH_L(q_{i'i}^*)U)=\hat G_i(U)$ for $i'\ge i$ and all $U$.
-
-(a) The $\hat G_{s_i}$ are such a family by
-Lemma~\ref{lem:collapse}(b). (b) Let $\hat G=(\hat G_i)$ be a model
-over the evaluation at $x$, and $\Sigma_i$ the set of the strings $s$
-of $\cX_i$ with first object $q_ix$ and $\hat G_s=\hat G_i$. It is
-finite, and non-empty: by (R8) there are a string $t$ and an
-isomorphism of models $\hat G_i\to\hat G_t$, given by an isomorphism
-$\varphi\colon q_ix\to t_0$; replacing the first object of $t$ by
-$q_ix$ and its first arrow $a_1$ by $a_1\varphi$ (if $t$ has one
-object: $t$ by $(q_ix)$) gives a string $s$ and an isomorphism of
-strings $s\to t$ with first component $\varphi$, so $\hat
-G_s(U)=\varphi^{-1}\hat G_t(U)=\hat G_i(U)$. By
-Lemma~\ref{lem:collapse}(b), $\tilde q_{i'i}$ maps $\Sigma_{i'}$ to
-$\Sigma_i$: for $s'\in\Sigma_{i'}$, $\hat G_{\tilde q_{i'i}(s')}(U)=
-\hat G_{s'}(\HH_L(q_{i'i}^*)U)=\hat G_i(U)$. An element of the limit
-of the $\Sigma_i$ is a thread $\sigma$ with $\hat G_\sigma=\hat G$.
-(c) An automorphism $\Theta$ of $\sigma_0$ preserves all $\hat
-G_\sigma(U)$ iff every $\rho_i(\Theta)$ preserves all $\hat
-G_{s_i}(U)$, iff $\rho_i(\Theta)\in H_{s_i}$ for all $i$, by (R8): an
-automorphism of the model $\hat G_{s_i}$ is an arrow $s_i\to s_i$ of
-$\cS_n(\cX_i)$.
 \end{proof}
 
 \subsection*{Obstructions occur at the strings of the limit}
@@ -1743,6 +2116,41 @@ S_{(\Lambda,T)}$ of $G_\sigma=\Aut(\sigma_0)$ of
 Section~\ref{sec:inverse}. The strings of $\cM$ are the strings of
 standard models of $\cC$, and such a string $\tilde s$ has the thread
 of the strings $\tilde s|_\Lambda=\tilde q_\Lambda(\tilde s)$.
+
+For $\Lambda\in I$, $W\colon\cS_n(\cX_\Lambda)\to\Fin$ and a thread
+$\sigma$ we have the triples and the inseparable elements of
+$W(s_\Lambda)$ of Section~\ref{sec:inverse}; by
+Proposition~\ref{prop:translate} the objects $[W]$ are the objects of
+$\PP\HH_L\cC$, the triples are the $(\tau,g,y)$ of a thread, a
+homomorphism $g\colon\tau_0\to\sigma_0$ of models of $\cC$ and $y\in
+\hat G_\tau([W])$, two triples are adjacent iff they are
+$(\upsilon,g\gamma,y)$ and $(\tau,g,\gamma_*y)$ for a homomorphism
+$\gamma\colon\hat G_\upsilon\to\hat G_\tau$, and they agree at the
+stage $\Lambda'\supseteq\Lambda$ iff they have the same string at
+$\Lambda'$, the same restriction of the homomorphism to $\Lambda'$
+and the same element.
+
+\begin{thm}\label{thm:zigth}
+Let $\cC$ be a pretopos with finite sorts and $L$ a non-classical
+logic proving linearity. Then $\HH_L\cC$ is a pretopos if and only if
+$\Mod(\cC)$ is an EI-category and, for every $\Lambda\in I$, every
+$W\colon\cS_n(\cX_\Lambda)\to\Fin$ and every thread $\sigma$, any two
+elements of $W(s_\Lambda)=\hat G_\sigma([W])$ which are inseparable
+at $\sigma$ are equal. If $\Mod(\cC)$ is an EI-category, two elements
+of $\hat G_\sigma([W])$ are inseparable at $\sigma$ if and only if
+they have the same image under every morphism from $[W]$ to an object
+of $\HH_L\cC$.
+\end{thm}
+\begin{proof}
+If $\HH_L\cC$ is a pretopos, $\Mod(\cC)$ is an EI-category by (R4).
+If $\Mod(\cC)$ is an EI-category, Theorem~\ref{thm:zig} applies to
+the inverse system above.
+\end{proof}
+
+This is Theorem~\ref{thm:Z}: the models of $\PP\cC$ are those of
+$\cC$, and $c^L_\cC$ is an equivalence iff $\HH_L\PP\cC$ is a
+pretopos. The next corollary is the form of the criterion by leg
+trees.
 
 \begin{cor}\label{cor:final}
 Let $\cC$ be a pretopos with finite sorts and $L$ a non-classical
@@ -2337,7 +2745,10 @@ the criterion is the same for these $L$.
 
 \section{The groups of a leg tree in the limit category}\label{sec:intrinsic}
 
-The groups $S_{(i,T)}$ and $R_{(i,T)}$ of Section~\ref{sec:inverse}
+By Proposition~\ref{prop:kernel}(a) the inseparable elements of
+Section~\ref{sec:inverse} are the images of an element under the
+automorphisms in a group $H_\sigma\cap S_{(i,T)}$; this section
+computes these groups. The groups $S_{(i,T)}$ and $R_{(i,T)}$ of Section~\ref{sec:inverse}
 are defined through the categories $\cX_{i'}$, $i'\ge i$, and an arrow
 of $\cX_{i'}$ need not be the image of an arrow of the limit $\cM$. In
 this section we describe them in terms of $\cM$, the threads and the
@@ -2349,13 +2760,15 @@ recursion over a tree in $\cM$ (Theorem~\ref{thm:rec}). Two examples
 show that the least solution, and the solutions by closed equivalence
 relations, do not in general give the groups. For the largest leg trees this
 gives a criterion without leg trees, first for bounded strings
-(Theorem~\ref{thm:elements}); the last three subsections show that
+(Theorem~\ref{thm:elements}); the following subsections show that
 the nodes at the strings of $\cM$ suffice
 (Theorem~\ref{thm:bnodes}), that the joins of open equivalence
 relations can be replaced by ordinary joins after adding the kernels
 of the projections to the stages (Theorem~\ref{thm:kernel}), and that
-in this form the criterion holds for unbounded strings too
-(Theorem~\ref{thm:main}, Corollary~\ref{cor:crit}).
+in this form the description of the groups and the criterion hold for
+unbounded strings too (Theorems~\ref{thm:main} and~\ref{thm:mainF},
+Corollary~\ref{cor:crit}). Finally the stages are removed from the
+criterion (Theorem~\ref{thm:intr}).
 
 Let $(\cX_k)_{k\in I}$ be an inverse system of finite EI-categories
 and arbitrary functors with limit $\cM$, as in
@@ -2368,12 +2781,8 @@ if it is an open subset of $V\times V$, that is, if it is the inverse
 image of an equivalence relation on a finite quotient of $V$.
 
 \subsection*{Thread arrows}
-For threads $\upsilon=(u_k)$ and $\tau=(t_k)$ a \emph{thread arrow}
-$\gamma\colon\upsilon\to\tau$ is an arrow $\gamma\colon\upsilon_0\to
-\tau_0$ of $\cM$ such that $\gamma_k:=q_k(\gamma)$ is an arrow
-$u_k\to t_k$ of $\cS_n(\cX_k)$ for every $k$. It is \emph{short} if
-every $\gamma_k$ is a one-step arrow or an isomorphism of strings.
-Let
+Recall the thread arrows and the short thread arrows of
+Section~\ref{sec:inverse}. Let
 \[
 V_\tau=\cM(\tau_0,\sigma_0),\qquad K_\tau=\{\text{thread arrows }\tau
 \to\sigma\}\subseteq V_\tau,
@@ -2456,7 +2865,8 @@ g\gamma\mathrel{\mathcal F_{(\upsilon,T'')}}g'\gamma\quad
 \end{equation}
 An \emph{$F$-solution} is defined in the same way with the sets
 $K_\tau$ in place of the $V_\tau$ (if $g\in K_\tau$, then $g\gamma\in
-K_\upsilon$). A solution is \emph{of level $k$} ($k\ge i$) if the
+K_\upsilon$). The sets $V_\tau$ and $K_\tau$ can be empty; then the
+relation is the empty one. A solution is \emph{of level $k$} ($k\ge i$) if the
 truth of $g\mathrel{\mathcal F_{(\tau,T')}}g'$ depends only on
 $(t_k,T',q_k(g),q_k(g'))$, and \emph{of finite level} if it is of
 some level; its relations are then open. For $k\ge i$ let
@@ -2514,15 +2924,7 @@ transported tree in Section~\ref{sec:pull}, $g\gamma_k\mathrel{
 E_{\gamma_k^*(T'^{t_k})}}g'\gamma_k$ iff $g\mathrel{E_{T'^{t_k}}}g'$,
 and the same for $F$.
 
-(b) We use the following fact: \emph{for an inverse system of finite
-sets $(B_{k'})_{k'\ge k}$ over a directed set there is $l\ge k$ such
-that the image of $B_l$ in $B_k$ is the image of $\varprojlim
-B_{k'}$.} Indeed, the images of the $B_{k'}$ in $B_k$ decrease and
-are constant for $k'\ge l$; for $b$ in this image the sets of the
-preimages of $b$ in the $B_{k'}$ are finite and non-empty and form an
-inverse system, which has a non-empty limit.
-
-Let $\mathcal F$ be an $E$-solution of level $k$. For $k'\ge k$ let
+(b) Let $\mathcal F$ be an $E$-solution of level $k$. For $k'\ge k$ let
 $\Pi^3_{k'}$ be the set of the tuples $(t,T',g_1,g_2,g_3)$ of a
 string $t$ of $\cX_{k'}$, a tree $T'\in\mathcal T$ at $\tilde q_{k'i}
 (t)$ and $g_1,g_2,g_3\in\cX_{k'}(t_0,(s_{k'})_0)$; and $\Pi'_{k'}$
@@ -2541,7 +2943,7 @@ $V_\tau$ (a family of strings $t_{k'}$, $k'\ge k$, extends uniquely
 to a thread, and the arrows of $\cM$ are the compatible families); an
 element of $\varprojlim\Pi'_{k'}$ is a tuple $(x,(\upsilon,\gamma,
 T''),g_1,g_2)$ of a node $x=(\tau,T')$, a child of it and
-$g_1,g_2\in V_\tau$. Choose $l\ge k$ as in the fact for both systems.
+$g_1,g_2\in V_\tau$. Choose $l\ge k$ as in Lemma~\ref{lem:invfin} for both systems.
 
 Let $\bar{\mathcal F}$ be the set of the tuples $(t_k,T',q_k(g),
 q_k(g'))$ for the nodes $(\tau,T')$ and $g\mathrel{\mathcal F_{(\tau,
@@ -2618,7 +3020,10 @@ every $\bar E_x$ is an intersection of open equivalence relations.
 Let $\Pi'=\varprojlim\Pi'_k$ be the profinite space of the tuples
 $(x,(\upsilon,\gamma,T''),g,g')$ of a node, a child of it and
 $g,g'\in V_\tau$; the maps to $\Pi$ given by $(x,g,g')$ and by
-$((\upsilon,T''),g\gamma,g'\gamma)$ are continuous.
+$((\upsilon,T''),g\gamma,g'\gamma)$ are continuous. In the results
+on bounded strings the hypothesis is that the strings of all $\cX_k$
+have a common bound $N$ on the number of objects; this is stronger
+than the boundedness of every thread.
 
 \begin{thm}\label{thm:closed}
 Suppose that there is $N$ such that every string of every $\cX_k$ has
@@ -2682,8 +3087,8 @@ choose neighbourhoods
 such that \eqref{eq:S} holds for the pairs $(\mathcal U_m,\mathcal
 U'_m)$, $1\le m\le N$, and $(\mathcal U'_m,\mathcal U_{m+1})$, $1\le
 m<N$, in the place of $(\mathcal U,\mathcal U')$. Let $k$ be such
-that all of them are of level $k$, and $l\ge k$ as in the fact in the
-proof of Theorem~\ref{thm:level}(b) for the systems $\Pi^3$ and
+that all of them are of level $k$, and $l\ge k$ as in
+Lemma~\ref{lem:invfin} for the systems $\Pi^3$ and
 $\Pi'$.
 
 A \emph{stage node} is a pair $z=(t,T^\circ)$ of a string $t$ of
@@ -2910,6 +3315,28 @@ level. In particular the least $E$-solution does not give
 $S_{(1,T)}$. A solution of level $d$ contains
 $(e_d,e'_d)$ at the nodes at $b_d$, since $e_d$ and $e'_d$ have the
 same image in $\cX_d$.
+
+This solution $\mathcal G$ has the properties (i) and (ii) of
+Theorem~\ref{thm:closed}. For (ii): the sets $\Phi(o)$ with $o\ne
+b_\infty$ are finite, and at $b_\infty$ the relation is the equality
+on a profinite set. For (i) let $(x,g,g')\notin\mathcal G$,
+$x=(\tau,T')$. If $\tau_0\ne b_\infty$, then for $d$ large $\tau_0$
+is the only object of $\cM$ with its image in $\cX_d$ and $q_d$ is
+injective on the finite set $V_\tau$; so the triples $((\tau',T'),g,
+g')$ with $\tau'_0=\tau_0$ form an open set, which does not meet
+$\mathcal G$, the relations of $\mathcal G$ depending only on the
+first object of the thread. If $\tau_0=b_\infty$, choose $l$ with
+$q_l(g)\ne q_l(g')$. The triples $(y,h,h')$ with $q_l(h)=q_l(g)$,
+$q_l(h')=q_l(g')$ at the nodes $y$ whose thread has the first object
+$b_{l+1}$ at the stage $l+1$ form an open neighbourhood of $(x,g,g')$.
+The first object of such a thread is $b_\infty$, some $b_j$ with $j\ge
+l+1$ or some $z^j_i$ with $j\ge l+2$; the pairs of different elements
+related in $\mathcal G$ at these nodes are the $(\theta e_{j-1},\theta
+e_j)$ and $(\theta e'_{j-1},\theta e'_j)$ at $b_j$ and their
+reverses, and they have equal images in $\cX_l$. So the neighbourhood
+does not meet $\mathcal G$. Hence Theorem~\ref{thm:closed} does not
+hold without the bound on the strings: for $n=\infty$ the properties
+(i) and (ii) do not characterise $\bar E$.
 \end{ex}
 
 \begin{ex}[closed equivalence relations]\label{ex:interval}
@@ -3090,9 +3517,9 @@ stage $\Lambda$ are the objects of $\PP\HH_L\cC_\Lambda$ by (R9), the
 set $W(\tilde t)$ is the value at $W$ of the model $\hat G_{\tilde t}$
 (extended to the pretopos completion), and by (R8) at every stage the
 thread arrows are the homomorphisms of these models. For $n_L$ finite
-this gives Theorem~\ref{thm:F}(c), in the form of
-Corollary~\ref{cor:elements} below; the general case is
-Corollary~\ref{cor:crit}.
+this gives the criterion of Corollary~\ref{cor:elements} below; the
+general case is Corollary~\ref{cor:crit}, and
+Theorem~\ref{thm:intr} states it without the finite languages.
 
 \subsection*{Nodes at strings of the limit}
 Here $n\le\infty$ is arbitrary. A node $(\tau,T')$ is \emph{bounded}
@@ -3382,338 +3809,581 @@ these intersections can be moved out of the recursion.
 (b) The relations $\lambda^l$ are defined for $n=\infty$ too, and
 $\lambda^l\subseteq\varepsilon^l$ by the same argument, so
 $\bigcap_l\lambda^l\subseteq\bar E$. The proof of the other inclusion
-uses the bound $N$, through Theorem~\ref{thm:closed}. For the maximal
-trees at the strings of $\cM$ the equality holds for $n=\infty$ too,
-by a different argument
+given here uses the bound $N$, through Theorem~\ref{thm:closed}. The
+equality holds for $n=\infty$ too, by a different argument
 (Theorem~\ref{thm:main}).
 \end{rem}
 
-\subsection*{Unbounded strings}
-In the rest of this section $n=\infty$, so that a string may have any
-finite number of objects; we show that the criterion of
-Corollary~\ref{cor:elements} holds in this case too. Recall that two
-arrows of $\cS_n(\cX)$ with the same source, the same target and the
-same underlying arrow are equal; we refer to this as (S1). An
-invertible arrow of $\cS_n(\cX)$ whose underlying arrow is an
-identity, the first component of an isomorphism of strings
-$(\id,\mu_1,\mu_2,\dots)$, is called a \emph{twist}. In this
-subsection $\cY$, $\cX$ are EI-categories and $r\colon\cY\to\cX$ a
-functor; by (S3) we refer to Lemma~\ref{lem:collapse}(c),(d).
+\subsection*{Unbounded strings: systems of labels}
+In this and the next subsection $n=\infty$, so that a string may
+have any finite number of objects. We show that the statements of
+Theorem~\ref{thm:kernel}(c) hold without a bound on the strings, for
+every leg tree and at every node (Theorem~\ref{thm:main},
+Theorem~\ref{thm:mainF}); so the criterion of
+Corollary~\ref{cor:elements} holds in this case too
+(Corollary~\ref{cor:crit}). The nodes of this section, whose second
+components are leg trees, and the pairs $(\tilde t,y)$ of
+Corollary~\ref{cor:elements}, whose second components are elements,
+are treated together.
 
-For a string $t$ of $\cY$ and an arrow $g\colon o\to t_0$ of $\cY$
-let $\opn_g(t)$ be the string $(o\xrightarrow{g}t_0\to t_1\to\dots)$
-if $g$ is not invertible, and the string $(o\xrightarrow{a_1g}t_1\to
-\dots)$, resp.\ $(o)$ if $e=0$, if $g$ is invertible. In both cases
-$g$ is the underlying arrow of an arrow $\opn_g(t)\to t$ of
-$\cS_n(\cY)$, one-step resp.\ an isomorphism of strings.
+Recall that two arrows of $\cS_n(\cX)$ with the same source, the same
+target and the same underlying arrow are equal; we refer to this as
+(S1). By (S2) we refer to the definition of $\tilde r(t)$ in
+Section~\ref{sec:collapse}, for a functor $r\colon\cY\to\cX$ of
+EI-categories and a string $t=(t_0\xrightarrow{a_1}t_1\to\dots
+\xrightarrow{a_e}t_e)$ of $\cY$: it is obtained from the sequence
+$(r(t_0)\to r(t_1)\to\dots)$ by deleting every object $r(t_j)$,
+$j\ge1$, for which $r(a_j)$ is invertible, and composing; the indices
+which are not deleted are called \emph{kept}. By (S3) we refer to
+Lemma~\ref{lem:collapse}(c),(d). If $\gamma\colon u\to t$ is one-step,
+$u=(u_0\xrightarrow{b}u_1\to\dots)$, with underlying arrow
+$g=\kappa_0b$, $\kappa\colon u_{\ge1}\to t$ an isomorphism of strings,
+then $\tilde r(\gamma)$ is one-step if $r(g)$ is not invertible and an
+isomorphism of strings if $r(g)$ is invertible (the index $1$ of $u$
+is kept iff $r(b)$ is not invertible, and the indices $j+1\ge2$ of $u$
+are kept iff the index $j$ of $t$ is); so the number of objects of
+$\tilde r(u)$ is that of $\tilde r(t)$ plus one, resp.\ equal to it.
 
-\begin{lem}\label{lem:op}
-\begin{enumerate}
-\item[(a)] If $\gamma\colon u\to t$ is a one-step arrow or an
-isomorphism of strings in $\cS_n(\cY)$ with underlying arrow $g$, there
-is a twist $u\to\opn_g(t)$.
-\item[(b)] $\tilde r(\opn_g(t))=\opn_{r(g)}(\tilde r(t))$.
-\item[(c)] If $\lambda\colon w\to w'$ is a twist of strings of $\cX$
-and $h\colon o\to w_0=w'_0$ an arrow of $\cX$, there is a twist
-$\opn_h(w)\to\opn_h(w')$.
-\item[(d)] If $h\colon o\to w_0$ is invertible and $k\colon o'\to o$
-is an arrow of $\cX$, there is a twist $\opn_k(\opn_h(w))\to\opn_{hk}
-(w)$.
-\end{enumerate}
-\end{lem}
-\begin{proof}
-(a) If $\gamma$ is one-step, $u=(u_0\xrightarrow{p}u_1\to\dots)$,
-$g=\iota_0p$ with $\iota\colon u_{\ge1}\to t$ an isomorphism of
-strings, $g$ is not invertible, and $(\id,\iota_0,\iota_1,\dots)$ is
-an isomorphism of strings $u\to(u_0\xrightarrow{g}t)$. If $\gamma$ is
-an isomorphism of strings $\iota$ with $\iota_0=g$, then
-$(\id,\iota_1,\iota_2,\dots)$ is an isomorphism of strings from $u$
-to $(u_0\xrightarrow{a_1g}t_1\to\dots)$, since $\iota_1b_1=a_1\iota_0$
-for the first arrow $b_1$ of $u$.
-
-(b) Let $J$ be the set of the indices of $t$ kept by $r$. If $g$ and
-$r(g)$ are not invertible, the kept indices of $\opn_g(t)=(o,t_0,t_1,
-\dots)$ are the first one and those of $J$ (shifted), and the
-composites are the same. If $g$ is not invertible and $r(g)$ is, the
-index of $t_0$ is not kept, and the first arrow of $\tilde r(\opn_g
-(t))$ is the image of the composite $o\to t_0\to t_{j_1}$ ($j_1$ the
-second element of $J$), that is the first arrow of $\tilde r(t)$
-composed with $r(g)$; if $J=\{0\}$ the result is $(r(o))$. If $g$ is
-invertible, the kept indices of $(o\to t_1\to\dots)$ are those of
-$J$, with the same result.
-
-(c) Let $\lambda$ be the first component of $(\id,\lambda_1,\dots)$.
-If $h$ is not invertible, $(\id,\id,\lambda_1,\dots)$ is an
-isomorphism of strings $(o\xrightarrow{h}w)\to(o\xrightarrow{h}w')$.
-If $h$ is invertible, $(\id,\lambda_1,\dots)$ is an isomorphism of
-strings $\opn_h(w)\to\opn_h(w')$: for the first arrows $a$, $a'$ of
-$w$, $w'$ we have $\lambda_1(ah)=(a'h)\id$.
-
-(d) Let $a$ be the first arrow of $w$, so $\opn_h(w)=(o\xrightarrow{ah}
-w_1\to\dots)$. If $k$ is not invertible, $\opn_k(\opn_h(w))=(o'
-\xrightarrow{k}o\xrightarrow{ah}w_1\to\dots)$ and $\opn_{hk}(w)=(o'
-\xrightarrow{hk}w_0\xrightarrow{a}w_1\to\dots)$, and
-$(\id,h,\id,\dots)$ is an isomorphism of strings. If $k$ is
-invertible both strings are $(o'\xrightarrow{ahk}w_1\to\dots)$. (If
-$w$ has one object, the strings are $(o'\xrightarrow{k}o)$ and
-$(o'\xrightarrow{hk}w_0)$, resp.\ both $(o')$.)
-\end{proof}
-
-\subsection*{Systems of elements}
-Let $\cX_i$ be a finite EI-category and $W\colon\cS_n(\cX_i)\to\Fin$ a
-functor. Let $\cY$ be an EI-category with a functor $\varpi\colon\cY\to
-\cX_i$ and an object $s_0$, the \emph{base}. A \emph{node} is a pair
-$x=(t,y)$ of a string $t$ of $\cY$ and $y\in W(\tilde\varpi(t))$; put
-$V_t=\cY(t_0,s_0)$. A \emph{child} of $x$ is a triple $(u,\gamma,y')$
-of a string $u$, an arrow $\gamma\colon u\to t$ of $\cS_n(\cY)$ which
-is one-step or an isomorphism of strings, and $y'\in W(\tilde\varpi(u))$
-with $W(\tilde\varpi(\gamma))y'=y$. A \emph{family} $\mathcal F$
-consists of equivalence relations $\mathcal F_x$ on the sets $V_t$;
-it is \emph{stable} if for every child
-\begin{equation}\label{eq:closed}
-g\gamma\mathrel{\mathcal F_{(u,y')}}g'\gamma\quad\Longrightarrow\quad
-g\mathrel{\mathcal F_{(t,y)}}g'
+A \emph{system of labels} on the finite EI-category $\cX_i$ consists
+of a finite set $L(w)$ for every string $w$ of $\cX_i$, and a subset
+$\Delta(\ell,\delta)\subseteq L(w')$ for every arrow $\delta\colon
+w'\to w$ of $\cS_n(\cX_i)$ which is one-step or an isomorphism of
+strings and every $\ell\in L(w)$, such that
+\begin{equation}\label{eq:comp}
+\Delta(\ell',\delta_1)\subseteq\Delta(\ell,\iota\delta_1)\qquad
+\text{for }\ell'\in\Delta(\ell,\iota),
 \end{equation}
-(composition with the underlying arrow of $\gamma$). For a functor
-$r\colon\cY\to\cX$ let $\ker r$ be the family of the relations
-$r(g)=r(g')$, and $E[r]$ the least stable family containing $\ker r$.
-It is the union of the increasing sequence of families
+whenever $\iota\colon w'\to w$ is an isomorphism of strings and
+$\delta_1\colon w''\to w'$ is one-step or an isomorphism of strings.
+The two examples are:
+\begin{itemize}
+\item[(L1)] \emph{Elements.} For a functor $W\colon\cS_n(\cX_i)\to
+\Fin$: $L(w)=W(w)$ and $\Delta(y,\delta)=\{y'\mid W(\delta)y'=y\}$;
+\eqref{eq:comp} holds by functoriality.
+\item[(L2)] \emph{Leg trees.} For the leg tree $T$: $L(w)$ is the set
+of the leg trees at $w$ in $\mathcal T$, and $\Delta(T',\delta)$ is as
+defined above. Here \eqref{eq:comp} holds with equality: the children
+of the root of $\iota^*T'$ are the $(\iota^{-1}\beta,T_1)$ for the
+children $(\beta,T_1)$ of the root of $T'$, and $\delta_1^*\iota^*T'=
+(\iota\delta_1)^*T'$.
+\end{itemize}
+Fix a system of labels. Let $\cY$ be a finite EI-category with a
+functor $\varpi\colon\cY\to\cX_i$ and an object $s_0$, the
+\emph{base}. A \emph{node} is a pair $x=(t,\ell)$ of a string $t$ of
+$\cY$ and $\ell\in L(\tilde\varpi(t))$; put $V_t=\cY(t_0,s_0)$. A
+\emph{child} of $x$ is a triple $(u,\gamma,\ell')$ of a string $u$, an
+arrow $\gamma\colon u\to t$ of $\cS_n(\cY)$ which is one-step or an
+isomorphism of strings, and $\ell'\in\Delta(\ell,\tilde\varpi
+(\gamma))$; by (S3) this makes sense, and $(u,\ell')$ is a node. A
+\emph{family} $\mathcal F$ consists of equivalence relations
+$\mathcal F_x$ on the sets $V_t$; it is \emph{stable} if for every
+child, with underlying arrow $g$,
+\begin{equation}\label{eq:stable}
+hg\mathrel{\mathcal F_{(u,\ell')}}h'g\quad\Longrightarrow\quad
+h\mathrel{\mathcal F_{(t,\ell)}}h'.
+\end{equation}
+For a functor $r\colon\cY\to\cX$ let $\ker r$ be the family of the
+relations $r(h)=r(h')$, and $E[r]$ the least stable family containing
+$\ker r$. It is the union of the increasing sequence of families
 \[
-E^{(0)}=\ker r,\qquad E^{(j+1)}_x=\ker r\vee\bigvee\gamma^*E^{(j)}_{
-(u,y')}
+E^{(0)}=\ker r,\qquad E^{(j+1)}_x=\ker r\vee\bigvee g^*E^{(j)}_{
+(u,\ell')}
 \]
-(join of equivalence relations over the children of $x$, with
-$g\mathrel{\gamma^*\rho}g'$ iff $g\gamma\mathrel\rho g'\gamma$):
-joins of equivalence relations are computed by finite chains.
+(join of equivalence relations over the children of $x$, where
+$h\mathrel{g^*\rho}h'$ iff $hg\mathrel\rho h'g$): the union is a
+family of equivalence relations, it is stable because a pair in
+$E^{(j)}_{(u,\ell')}$ gives one in $E^{(j+1)}_x$, and by induction
+every $E^{(j)}$ is contained in every stable family containing $\ker
+r$.
 
-
-Now let $(\cX_k)_{k\in I}$, $\cM$ be as before, $i\in I$,
-$W\colon\cS_n(\cX_i)\to\Fin$, and fix an object $\tilde s_0$ of $\cM$
-as base, with the images $s_{k,0}=q_k(\tilde s_0)$ as bases of the
-$\cX_k$. For $k\ge i$ we have the system of $\cX_k$ (with
-$\varpi=q_{ki}$) and the system of $\cM$ (with $\varpi=q_i$). Let
+For $k\ge i$ we have the system of $\cX_k$, with $\varpi=q_{ki}$ and
+the base $(s_k)_0$. The \emph{system of threads} is defined in the
+same way: a \emph{node} is a pair $x=(\tau,\ell)$ of a thread and
+$\ell\in L(t_i)$, with $V_\tau=\cM(\tau_0,\sigma_0)$; a \emph{child}
+of $x$ is a triple $(\upsilon,\gamma,\ell')$ of a thread, a short
+thread arrow $\gamma\colon\upsilon\to\tau$ and $\ell'\in\Delta(\ell,
+\gamma_i)$; families, stability \eqref{eq:stable} and the least stable
+family $E[q_l]$ containing the family $\ker q_l$ of the relations
+$q_l(g)=q_l(g')$ are defined as before, and $E[q_l]$ is the union of
+the families $E^{(j)}$ defined as before. For the labels (L2) the
+nodes, the children and the stable families of the system of threads
+are the nodes, the children and the $E$-solutions of this section,
+$\ker q_l$ is the family $\kappa^l$, and $E[q_l]=\lambda^l$. If
+$\sigma$ is the thread of a string $\tilde s$ of $\cM$, the
+\emph{system of the strings of $\cM$} consists of the nodes at the
+threads of strings of $\cM$, with the same children; by
+Lemma~\ref{lem:tarrows}(b) these are the triples $(\tilde u,\gamma,
+\ell')$ with $\gamma\colon\tilde u\to\tilde t$ a one-step arrow or an
+isomorphism of $\cS_n(\cM)$. Let
 \begin{gather*}
 E^k=E[\id_{\cX_k}],\qquad E^{l,l'}=E[q_{l'l}]\ \text{on }\cX_{l'}\
-(l'\ge l\ge i),\\ E^{W,l}=E[q_l]\ \text{on }\cM\ (l\ge i).
+(l'\ge l\ge i),\\ E^{\infty,l}=E[q_l]\ \text{on the threads }
+(l\ge i),
 \end{gather*}
-For a string $\tilde t$ of $\cM$ write $t_k=\tilde q_k(\tilde t)$.
+and for the labels (L1) of a functor $W$ and $\sigma$ the thread of a
+string of $\cM$ let $E^{W,l}$ be the least stable family of the system
+of the strings of $\cM$ containing $\ker q_l$.
 
 \begin{thm}\label{thm:main}
-Let $n=\infty$, $(\tilde t,y)$ a node of the system of $\cM$ and
-$g,g'\in V_{\tilde t}=\cM(\tilde t_0,\tilde s_0)$. Then
+Let $n=\infty$. For every system of labels on $\cX_i$, every node
+$(\tau,\ell)$ of the system of threads and $g,g'\in V_\tau=\cM(\tau_0,
+\sigma_0)$:
 \[
-q_k(g)\mathrel{E^k_{(t_k,y)}}q_k(g')\ \text{for all }k\ge i
+q_k(g)\mathrel{E^k_{(t_k,\ell)}}q_k(g')\ \text{for all }k\ge i
 \quad\Longleftrightarrow\quad
-g\mathrel{E^{W,l}_{(\tilde t,y)}}g'\ \text{for all }l\ge i.
+g\mathrel{E^{\infty,l}_{(\tau,\ell)}}g'\ \text{for all }l\ge i.
 \]
-Hence, for a string $\tilde s$ of $\cM$ with first object the base
-$\tilde s_0$ and $a\in W(s_i)$,
+Hence:
+\begin{enumerate}
+\item[(a)] For the leg tree $T$: $\bar E_x=\bigcap_{l\ge i}
+\lambda^l_x$ for every node $x$, and
+\[
+S_{(i,T)}=\{\Theta\in G_\sigma\mid\id\mathrel{\lambda^l_{(\sigma,
+T)}}\Theta\ \text{for all }l\ge i\}.
+\]
+\item[(b)] For $W\colon\cS_n(\cX_i)\to\Fin$ and $a\in W(s_i)$:
+\[
+S_{(i,\Max(s_i,a))}=\{\Theta\in G_\sigma\mid\id\mathrel{E^{\infty,l}_{
+(\sigma,a)}}\Theta\ \text{for all }l\ge i\},
+\]
+with the labels \emph{(L1)}. If $\sigma$ is the thread of a string
+$\tilde s$ of $\cM$, the equivalence holds at the nodes $(\tilde t,y)$
+at strings of $\cM$ with $E^{W,l}$ in place of $E^{\infty,l}$, and
 \[
 S_{(i,\Max(s_i,a))}=\{\Theta\in G_{\tilde s}\mid\id\mathrel{
 E^{W,l}_{(\tilde s,a)}}\Theta\text{ for all }l\ge i\}.
 \]
+\end{enumerate}
 \end{thm}
 
-The proof is given after two lemmas and a proposition on finite
+So for $n=\infty$ the least solution containing the kernel of a stage
+replaces the stage relation, for every leg tree and at every node. The
+proof is given after two lemmas and a proposition on finite
 categories. The point is a bound for the number of steps in which the
 least stable family is reached, which depends on the target of $r$
 only (Proposition~\ref{prop:depth}); it replaces
 Theorem~\ref{thm:closed}.
 
-In the following two lemmas and the proposition $r\colon\cY\to\cX$ is a functor of finite
-EI-categories, $\cX$ has a functor to $\cX_i$, $\varpi$ is the composite,
-and we consider the system of $\cY$ with a base $s_0$ and the
-families $E^{(j)}$, $E=E[r]$. For an arrow $\lambda$ of $\cS_n(\cX)$
-let $\lambda_i$ be its image in $\cS_n(\cX_i)$. Two nodes $(t,y)$,
-$(t',y')$ are \emph{equivalent} if $t_0=t'_0$ and there is a twist
-$\lambda\colon\tilde r(t)\to\tilde r(t')$ with $W(\lambda_i)y=y'$;
-this is an equivalence relation, and then $V_t=V_{t'}$.
+In the following two lemmas and the proposition $r\colon\cY\to\cX$ is
+a functor of finite EI-categories, $\cX$ has a functor to $\cX_i$,
+$\varpi\colon\cY\to\cX_i$ is the composite, a system of labels on
+$\cX_i$ and a base $s_0$ of $\cY$ are fixed, and $E^{(j)}$, $E=E[r]$
+are the families of the system of $\cY$. The nodes and their children
+depend on $\cY$ and $\varpi$ only; $r$ enters through $\ker r$. An
+arrow of $\cY$ whose image under $r$ is invertible has an invertible
+image under $\varpi$.
 
-\begin{lem}\label{lem:dep}
-\begin{enumerate}
-\item[(a)] Let $x$, $x'$ be equivalent nodes and $(u,\gamma,z)$ a
-child of $x$, with underlying arrow $g$. Then $x'$ has a child
-$(u',\gamma',z')$ with underlying arrow $g$ such that $(u,z)$ and
-$(u',z')$ are equivalent.
-\item[(b)] $E^{(j)}_x=E^{(j)}_{x'}$ for equivalent nodes and all $j$;
-so $E_x=E_{x'}$.
-\item[(c)] Let $(u,\gamma,z)$ be a child of $x=(t,y)$ with underlying
-arrow $g$ such that $r(g)$ is invertible, and $(v,\delta,w)$ a child
-of $(u,z)$ with underlying arrow $d$. Then $x$ has a child
-$(v',\gamma'',w')$ with underlying arrow $gd$ such that $(v,w)$ and
-$(v',w')$ are equivalent.
-\end{enumerate}
+\begin{lem}[deleting an object]\label{lem:delete}
+Let $t=(t_0\xrightarrow{a_1}t_1\to\dots\to t_e)$ be a string of $\cY$
+and $1\le p\le e$ such that $\varpi(a_p)$ is invertible. Let $t^-$ be
+the string obtained by deleting $t_p$ and composing ($a_{p+1}a_p$; if
+$p=e$ the last arrow is deleted). Then $\tilde\varpi(t^-)=\tilde
+\varpi(t)$, and $E^{(j)}_{(t,\ell)}=E^{(j)}_{(t^-,\ell)}$ for all
+$\ell\in L(\tilde\varpi(t))$ and all $j$.
 \end{lem}
 \begin{proof}
-(a) Let $x=(t,y)$, $x'=(t',y')$, $\lambda$ a twist as in the
-definition, $u'=\opn_g(t')$ and $\gamma'\colon u'\to t'$ the arrow
-with underlying arrow $g$. By Lemma~\ref{lem:op}(a) and (S3) there is
-a twist $\tilde r(u)\to\tilde r(\opn_g(t))$; by
-Lemma~\ref{lem:op}(b),(c) there is a twist $\tilde r(\opn_g(t))=
-\opn_{r(g)}(\tilde r(t))\to\opn_{r(g)}(\tilde r(t'))=\tilde r(u')$. Let
-$\mu\colon\tilde r(u)\to\tilde r(u')$ be the composite, a twist. The
-arrows $\tilde r(\gamma')\mu$ and $\lambda\tilde r(\gamma)$ from
-$\tilde r(u)$ to $\tilde r(t')$ have the underlying arrow $r(g)$, so
-they are equal by (S1). Put $z'=W(\mu_i)z$. Then $W(\tilde\varpi(\gamma'
-))z'=W(\lambda_i)W(\tilde\varpi(\gamma))z=W(\lambda_i)y=y'$; so
-$(u',\gamma',z')$ is a child of $x'$, and $(u,z)$, $(u',z')$ are
-equivalent by $\mu$.
+The index $p$ of $t$ is not kept by $\varpi$, and, if $p<e$,
+$\varpi(a_{p+1}a_p)$ is invertible iff $\varpi(a_{p+1})$ is; so the
+kept objects of $t^-$ are those of $t$, with the same composites, and
+$\tilde\varpi(t^-)=\tilde\varpi(t)$ by (S2). Also $V_t=V_{t^-}$.
 
-(b) By induction on $j$; $\ker r$ depends only on $V_t$. By (a) and
-the induction hypothesis every generator $\gamma^*E^{(j)}_{(u,z)}$ of
-$E^{(j+1)}_x$ is a generator $\gamma'^*E^{(j)}_{(u',z')}$ of
-$E^{(j+1)}_{x'}$ (the two relations are defined by composition with
-the same arrow $g$), and conversely.
+We show the equality of the relations by induction on $j$, for all
+$t$, $p$, $\ell$. For $j=0$ both are $r(h)=r(h')$. For the step it
+suffices to show: for every child $(u,\gamma,\ell')$ of $(t,\ell)$
+with underlying arrow $g$ there are a child $(u',\gamma',\ell')$ of
+$(t^-,\ell)$ with underlying arrow $g$ and an index $p'\ge1$ such
+that $u'$ is obtained from $u$ by deleting the object of index $p'$,
+whose incoming arrow has an invertible image under $\varpi$; and for
+every child $(u',\gamma',\ell')$ of $(t^-,\ell)$ there is such a
+child $(u,\gamma,\ell')$ of $(t,\ell)$. Then the generators
+$g^*E^{(j)}_{(u,\ell')}$ and $g^*E^{(j)}_{(u',\ell')}$ of the two
+relations $E^{(j+1)}$ correspond and are equal by the induction
+hypothesis.
 
-(c) Let $v'=\opn_{gd}(t)$ and $\gamma''\colon v'\to t$ the arrow with
-underlying arrow $gd$. By Lemma~\ref{lem:op}(a),(b) there are twists
-$\tilde r(v)\to\opn_{r(d)}(\tilde r(u))$ and $\tilde r(u)\to\opn_{r(g)}
-(\tilde r(t))$; by Lemma~\ref{lem:op}(c) a twist
-$\opn_{r(d)}(\tilde r(u))\to\opn_{r(d)}(\opn_{r(g)}(\tilde r(t)))$; and
-by Lemma~\ref{lem:op}(d), as $r(g)$ is invertible, a twist from the
-latter to $\opn_{r(gd)}(\tilde r(t))=\tilde r(v')$. Let $\mu\colon
-\tilde r(v)\to\tilde r(v')$ be the composite. As in (a),
-$\tilde r(\gamma'')\mu=\tilde r(\gamma)\tilde r(\delta)$ by (S1), and
-with $w'=W(\mu_i)w$ we get $W(\tilde\varpi(\gamma''))w'=W(\tilde\varpi(
-\gamma))W(\tilde\varpi(\delta))w=y$.
+Let $\gamma\colon u\to t$ be one-step, $u=(u_0\xrightarrow{b}u_1\to
+\dots)$, $\kappa\colon u_{\ge1}\to t$ an isomorphism of strings,
+$g=\kappa_0b$. The arrow $u_p\to u_{p+1}$ of $u$ is $\kappa_p^{-1}a_p
+\kappa_{p-1}$, with invertible image under $\varpi$. Let $u'$ be $u$
+with $u_{p+1}$ deleted, $p'=p+1$. The family $\kappa$ without
+$\kappa_p$ is an isomorphism of strings $u'_{\ge1}\to t^-$, and as
+$p\ge1$ it contains $\kappa_0$; so $g$ is the underlying arrow of a
+one-step arrow $\gamma'\colon u'\to t^-$. The arrows $\tilde\varpi
+(\gamma)$ and $\tilde\varpi(\gamma')$ have the same source $\tilde
+\varpi(u)=\tilde\varpi(u')$, the same target and the same underlying
+arrow $\varpi(g)$, so they are equal by (S1), and
+$\Delta(\ell,\tilde\varpi(\gamma))=\Delta(\ell,\tilde\varpi
+(\gamma'))$. If $\gamma$ is an isomorphism of strings $\kappa\colon
+u\to t$, the same holds with $u'$ the string $u$ with $u_p$ deleted,
+$p'=p$, and $\kappa$ without $\kappa_p$.
+
+Conversely let $\gamma'\colon u'\to t^-$ be one-step, $u'=(u'_0
+\xrightarrow{b}u'_1\to\dots)$, $\kappa'\colon u'_{\ge1}\to t^-$ an
+isomorphism of strings; so $\kappa'_j\colon u'_{j+1}\to t_j$ for
+$j<p$ and $\kappa'_j\colon u'_{j+1}\to t_{j+1}$ for $j\ge p$. Let $u$
+be the sequence obtained from $u'$ by inserting the object $t_p$
+after $u'_p$, with the arrows $a_p\kappa'_{p-1}\colon u'_p\to t_p$
+and, if $p<e$, $\kappa'^{-1}_pa_{p+1}\colon t_p\to u'_{p+1}$. If
+$p<e$, their composite is the arrow $u'_p\to u'_{p+1}$ of $u'$,
+because $\kappa'$ commutes with the arrows, and both are
+non-invertible, as $a_p$ and $a_{p+1}$ are; if $p=e$, the object
+$t_e$ is appended at the end with the non-invertible arrow
+$a_e\kappa'_{e-1}$. So $u$ is a string (here $n=\infty$ is used: $u$
+has one object more than $u'$), $u'$ is $u$ with the object of index
+$p+1$ deleted, the incoming arrow of this object has an invertible
+image under $\varpi$, and $\kappa'$ together with $\id_{t_p}$ is an
+isomorphism of strings $u_{\ge1}\to t$. This gives a one-step arrow
+$\gamma\colon u\to t$ with underlying arrow $\kappa'_0b$, and the
+labels agree as before. For an isomorphism of strings
+$\gamma'=\kappa'\colon u'\to t^-$ insert $t_p$ after $u'_{p-1}$ in the
+same way.
 \end{proof}
 
 Let $N$ be the number of isomorphism classes of objects of $\cX$ and
 $m$ the maximal number of elements of a set $\cX(o,r(s_0))$.
 
 \begin{prop}\label{prop:depth}
-$E[r]=E^{(Nm)}$.
+$E[r]=E^{(2Nm)}$.
 \end{prop}
 \begin{proof}
-For a node $x=(t,y)$ with $V_t\ne\emptyset$ let $\varrho(x)\le N$ be
-the number of objects of $\tilde r(t)$, $\alpha(x)\le m$ the number
-of elements of $r(V_t)\subseteq\cX(r(t_0),r(s_0))$, and
+For a node $x=(t,\ell)$ with $V_t\ne\emptyset$ let $\varrho(x)\le N$
+be the number of objects of $\tilde r(t)$, $\alpha(x)\le m$ the
+number of elements of $r(V_t)\subseteq\cX(r(t_0),r(s_0))$, and
 \[
-d(x)=(N-\varrho(x))m+(m-\alpha(x))<Nm .
+\Phi(x)=2\bigl((N-\varrho(x))m+(m-\alpha(x))\bigr)<2Nm .
 \]
-Let $(u,\gamma,z)$ be a child with underlying arrow $g$. By
-Lemma~\ref{lem:op}(a),(b), $\tilde r(u)$ has a twist to
-$\opn_{r(g)}(\tilde r(t))$; so $\varrho(u,z)=\varrho(x)+1$ if $r(g)$
-is not invertible, and $\varrho(u,z)=\varrho(x)$ if it is. In the
-second case $a\mapsto ar(g)$ is an injective map $r(V_t)\to r(V_u)$,
-so $\alpha(u,z)\ge\alpha(x)$.
+Let $(u,\gamma,\ell')$ be a child of $x$ with underlying arrow $g$,
+and $V_u\ne\emptyset$. If $r(g)$ is not invertible, then
+$\varrho(u,\ell')=\varrho(x)+1$ and $\Phi(u,\ell')\le\Phi(x)-2$. If
+$r(g)$ is invertible, then $\varrho(u,\ell')=\varrho(x)$ and $a\mapsto
+ar(g)$ is an injective map $r(V_t)\to r(V_u)$; so either
+$\alpha(u,\ell')>\alpha(x)$ and $\Phi(u,\ell')\le\Phi(x)-2$, or this
+map is bijective and $\Phi(u,\ell')=\Phi(x)$. In the last case we call
+the child \emph{flat}. (If $V_u=\emptyset$ then $V_t=\emptyset$.)
 
-We show that the family $\mathcal F_x=E^{(d(x))}_x$ (and the only
-relation on the empty set if $V_t=\emptyset$) is stable; as it
-contains $\ker r$ and is contained in $E$, this gives $E=\mathcal
-F\subseteq E^{(Nm)}$. Let $(u,\gamma,z)$ be a child of $x$ and $h,h'
-\in V_t$ with $hg\mathrel{E^{(d(u,z))}_{(u,z)}}h'g$. If $r(g)$ is not
-invertible, or if $\alpha(u,z)>\alpha(x)$, then $d(u,z)<d(x)$, and
-$h\mathrel{E^{(d(u,z)+1)}_x}h'$ gives the claim. Otherwise $r(g)$ is
-invertible, $d(u,z)=d(x)$, and $a\mapsto ar(g)$ is a bijection
-$r(V_t)\to r(V_u)$. We show for all $j$, using this bijectivity and Lemma~\ref{lem:dep}:
-\begin{equation}\label{eq:hoist}
-hg\mathrel{E^{(j)}_{(u,z)}}h'g\quad\Longrightarrow\quad
-h\mathrel{E^{(j)}_x}h'.
+We show by induction on $j$, for all nodes $x=(t,\ell)$ with
+$V_t\ne\emptyset$:
+\begin{itemize}
+\item[(i)] $E^{(j)}_x\subseteq E^{(\Phi(x))}_x$;
+\item[(ii)] $g^*E^{(j)}_{(u,\ell')}\subseteq E^{(\Phi(x))}_x$ for
+every flat child $(u,\gamma,\ell')$ of $x$, with underlying arrow $g$.
+\end{itemize}
+Then (i) gives $E=\bigcup_jE^{(j)}\subseteq E^{(2Nm)}$. For $j=0$,
+(i) is clear and (ii) holds because $r(hg)=r(h'g)$ implies
+$r(h)=r(h')$, $r(g)$ being invertible. Assume (i) and (ii) for $j$.
+
+\emph{Proof of} (i) \emph{for $j+1$.} $E^{(j+1)}_x$ is the join of
+$\ker r$ and the $g^*E^{(j)}_{(u,\ell')}$ over the children. If the
+child is flat, $g^*E^{(j)}_{(u,\ell')}\subseteq E^{(\Phi(x))}_x$ by
+(ii) for $j$. Otherwise $\Phi(u,\ell')\le\Phi(x)-2$, and
+$E^{(j)}_{(u,\ell')}\subseteq E^{(\Phi(u,\ell'))}_{(u,\ell')}$ by (i)
+for $j$, so $g^*E^{(j)}_{(u,\ell')}\subseteq E^{(\Phi(u,\ell')+1)}_x
+\subseteq E^{(\Phi(x))}_x$.
+
+\emph{Proof of} (ii) \emph{for $j+1$.} Let $(u,\gamma,\ell')$ be a
+flat child of $x$ with underlying arrow $g$, and $hg\mathrel{
+E^{(j+1)}_{(u,\ell')}}h'g$. There are $c_0=hg,c_1,\dots,c_e=h'g$ in
+$V_u$ such that for every $p$ either $r(c_{p-1})=r(c_p)$, or there is
+a child $(v,\delta,\ell'')$ of $(u,\ell')$, with underlying arrow
+$d$, such that $c_{p-1}d\mathrel{E^{(j)}_{(v,\ell'')}}c_pd$. As the
+child is flat there are $h_p\in V_t$ with $r(h_pg)=r(c_p)$, $h_0=h$,
+$h_e=h'$. We show $h_{p-1}\mathrel{E^{(\Phi(x))}_x}h_p$ for every
+$p$. In the first case $r(h_{p-1})=r(h_p)$. In the second case, as
+$r(h_pgd)=r(c_pd)$ and $E^{(j)}$ contains $\ker r$,
+\begin{equation}\label{eq:link}
+h_{p-1}gd\mathrel{E^{(j)}_{(v,\ell'')}}h_pgd .
 \end{equation}
-For $j=0$: $r(hg)=r(h'g)$ implies $r(h)=r(h')$. Let
-$hg\mathrel{E^{(j+1)}_{(u,z)}}h'g$. There are $c_0=hg,c_1,\dots,
-c_e=h'g$ in $V_u$ such that for every $p$ either $r(c_{p-1})=r(c_p)$,
-or there is a child $(v,\delta,w)$ of $(u,z)$, with underlying arrow
-$d$, such that $c_{p-1}d\mathrel{E^{(j)}_{(v,w)}}c_pd$. By the
-bijectivity there are $h_p\in V_t$ with $r(h_pg)=r(c_p)$, $h_0=h$,
-$h_e=h'$. In the first case $r(h_{p-1})=r(h_p)$. In the second case,
-as $r(h_pgd)=r(c_pd)$ and $E^{(j)}$ contains $\ker r$, we have
-$h_{p-1}gd\mathrel{E^{(j)}_{(v,w)}}h_pgd$; by
-Lemma~\ref{lem:dep}(c) and (b) there is a child $(v',\gamma'',w')$ of
-$x$ with underlying arrow $gd$ and $E^{(j)}_{(v',w')}=E^{(j)}_{(v,
-w)}$, so $h_{p-1}\mathrel{E^{(j+1)}_x}h_p$. Hence
-$h\mathrel{E^{(j+1)}_x}h'$.
+We distinguish four cases.
+
+(1) \emph{$\gamma$ is an isomorphism of strings.} Then $\gamma\delta
+\colon v\to t$ is one-step or an isomorphism of strings, with
+underlying arrow $gd$, and $\ell''\in\Delta(\ell,\tilde\varpi(\gamma
+\delta))$ by \eqref{eq:comp}, as $\tilde\varpi(\gamma)$ is an
+isomorphism of strings. So $(v,\gamma\delta,\ell'')$ is a child of
+$x$. If it is flat, \eqref{eq:link} and (ii) for $j$ give the claim.
+If not, $\Phi(v,\ell'')\le\Phi(x)-2$, and \eqref{eq:link} with (i) for
+$j$ gives $h_{p-1}\mathrel{E^{(\Phi(v,\ell'')+1)}_x}h_p$.
+
+In the remaining cases $\gamma$ is one-step: $u=(u_0\xrightarrow{b}
+u_1\to\dots)$, $\kappa\colon u_{\ge1}\to t$ an isomorphism of
+strings, $g=\kappa_0b$, and $r(b)$ is invertible.
+
+(2) \emph{$\delta$ is an isomorphism of strings.} Then $\gamma\delta
+\colon v\to t$ is one-step with underlying arrow $gd$, $\tilde\varpi
+(\gamma)$ and $\tilde\varpi(\delta)$ are isomorphisms of strings, and
+$\ell''\in\Delta(\ell,\tilde\varpi(\gamma\delta))$ by
+\eqref{eq:comp}. So $(v,\gamma\delta,\ell'')$ is a child of $x$; as
+$d$ is invertible, it is flat, and \eqref{eq:link} with (ii) for $j$
+gives the claim.
+
+(3) \emph{$\delta$ is one-step and $\varpi(d)$ is invertible.} Let
+$v=(v_0\xrightarrow{c}v_1\to v_2\to\dots)$, $\kappa'\colon v_{\ge1}
+\to u$ an isomorphism of strings, $d=\kappa'_0c$; so $\varpi(c)$ is
+invertible. Let $v^-$ be $v$ with $v_1$ deleted. By
+Lemma~\ref{lem:delete}, $\tilde\varpi(v^-)=\tilde\varpi(v)$ and
+$E^{(j)}_{(v^-,\ell'')}=E^{(j)}_{(v,\ell'')}$. The isomorphisms
+$\kappa_{m'}\kappa'_{m'+1}\colon v_{m'+2}\to u_{m'+1}\to t_{m'}$
+($m'\ge0$) form an isomorphism of strings $v^-_{\ge1}\to t$, and the
+first arrow of $v^-$ is $fc$ with $f\colon v_1\to v_2$ the arrow of
+$v$; as $\kappa'_1f=b\kappa'_0$, the arrow $\kappa_0\kappa'_1fc=
+\kappa_0b\kappa'_0c=gd$ is the underlying arrow of a one-step arrow
+$\gamma''\colon v^-\to t$. The arrows $\tilde\varpi(\gamma'')$ and
+$\tilde\varpi(\gamma\delta)$ have the same source, the same target
+and the same underlying arrow, so they are equal; they are
+isomorphisms of strings, and $\ell''\in\Delta(\ell,\tilde\varpi(
+\gamma''))$ as in (2). So $(v^-,\gamma'',\ell'')$ is a child of $x$,
+and \eqref{eq:link} holds for it. We conclude as in (1): by (ii) for
+$j$ if this child is flat, by (i) for $j$ if not.
+
+(4) \emph{$\delta$ is one-step and $\varpi(d)$ is not invertible.}
+Then $r(d)$ is not invertible, so $\Phi(v,\ell'')\le\Phi(u,\ell')-2=
+\Phi(x)-2$. By (i) for $j$, \eqref{eq:link} holds with
+$E^{(\Phi(v,\ell''))}$; hence $h_{p-1}g\mathrel{E^{(\Phi(x)-1)}_{
+(u,\ell')}}h_pg$ and $h_{p-1}\mathrel{E^{(\Phi(x))}_x}h_p$.
 \end{proof}
+
+\begin{rem}\label{rem:case4}
+In case (4) the node $(v,\ell'')$ is in general not the node of a
+child of $x$: the string $(v_0\to t_0\to\dots)$ with first arrow $gd$
+is one-step over $t$, but its image under $\tilde\varpi$ need not be
+equal to $\tilde\varpi(v)$; the two are related by an isomorphism of
+strings whose first component is an identity, which need not be the
+image of an isomorphism of strings of $\cY$, and a leg tree which has
+$\ell''$ as the label of a child at one of them need not have it at
+the other (for the labels \emph{(L1)} the elements can be transported
+along such isomorphisms). Here the step is not removed but counted: after a flat child, a child of type (4)
+lowers $\Phi$ by two.
+\end{rem}
 
 \begin{lem}\label{lem:rho}
-In the system of $\cX_k$, $E^k_{(t,y)}$ is the relation
-$E_{\Max(t,y)}$ of the maximal tree of $W\tilde q_{ki}$, for every
-node $(t,y)$.
+In the system of $\cX_k$:
+\begin{enumerate}
+\item[(a)] for the labels \emph{(L1)} of a functor $W$,
+$E^k_{(t,y)}$ is the relation $E_{\Max(t,y)}$ of the maximal tree of
+$W\tilde q_{ki}$, for every node $(t,y)$;
+\item[(b)] for the labels \emph{(L2)}, $E^k_{(t,T')}=E_{T'^t}$ for
+every node $(t,T')$, with the pullback of $T'$ along $q_{ki}$.
+\end{enumerate}
 \end{lem}
 \begin{proof}
-Let $\rho^k_{(t,y)}=E_{\Max(t,y)}$. By the definition of the maximal
-trees (R11), $\rho^k_{(t,y)}=\bigvee\beta^*\rho^k_{(u,y')}$ over the
+(a) Let $\rho_{(t,y)}=E_{\Max(t,y)}$. By the definition of the maximal
+trees (R11), $\rho_{(t,y)}=\bigvee\beta^*\rho_{(u,y')}$ over the
 children $(u,\beta,y')$ with $\beta$ one-step, a well-founded
-recursion. So $\rho^k$ is contained in every stable family. It remains to show \eqref{eq:closed} for $\rho^k$ and a
-child $(u,\gamma,y')$ of $(t,y)$ with $\gamma$ an isomorphism of
-strings (for one-step $\gamma$ it holds by definition). The map
-$(v,\delta,z)\mapsto(v,\gamma\delta,z)$ is a bijection from the
-children of $(u,y')$ with $\delta$ one-step to the children of $(t,y)$
-with a one-step arrow
+recursion, as $u$ has one object more than $t$. So $\rho$ is contained
+in every stable family, and \eqref{eq:stable} holds for $\rho$ and
+one-step $\beta$. Let $(u,\gamma,y')$ be a child of $(t,y)$ with
+$\gamma$ an isomorphism of strings. The map $(v,\delta,z)\mapsto(v,
+\gamma\delta,z)$ is a bijection from the children of $(u,y')$ with
+$\delta$ one-step to the children of $(t,y)$ with a one-step arrow
 (the inverse is the composition with $\gamma^{-1}$), with the same
-nodes $(v,z)$, and $h\mapsto h\gamma$ is a bijection $V_t\to V_u$
-with $(h\gamma)\delta=h(\gamma\delta)$. So $h\gamma\mathrel{
-\rho^k_{(u,y')}}h'\gamma$ iff $h\mathrel{\rho^k_{(t,y)}}h'$.
+nodes $(v,z)$, and $h\mapsto h\gamma$ is a bijection $V_t\to V_u$ with
+$(h\gamma)\delta=h(\gamma\delta)$. So $h\gamma\mathrel{\rho_{(u,y')}}
+h'\gamma$ iff $h\mathrel{\rho_{(t,y)}}h'$. Hence $\rho$ is stable, and
+$\rho=E[\id]$.
+
+(b) Let $\rho_{(t,T')}=E_{T'^t}$. By the definition of the pullback
+(Section~\ref{sec:pull}), the children of the root of $T'^t$ are the
+$(\beta,T_1^u)$ for the children $(u,\beta,T_1)$ of $(t,T')$ with
+$\beta$ one-step: $T_1$ is the subtree of a child of the root of $T'$
+with label $\tilde q_{ki}(\beta)$ if this arrow is one-step, and
+$T_1=\tilde q_{ki}(\beta)^*T'$ if it is an isomorphism of strings. So
+$\rho_{(t,T')}$ is the join of the $\beta^*\rho_{(u,T_1)}$ over these
+children (the equality if there are none), a well-founded recursion.
+As in (a), $\rho$ is contained in every stable family, and
+\eqref{eq:stable} holds for $\rho$ and one-step $\beta$. For a child
+$(u,\iota',\iota^*T')$ with $\iota'$ an isomorphism of strings with
+image $\iota$, we have $(\iota^*T')^u=\iota'^*(T'^t)$ by
+\eqref{eq:tp}, so $h\iota'\mathrel{\rho_{(u,\iota^*T')}}h'\iota'$ iff
+$h\mathrel{\rho_{(t,T')}}h'$ (Section~\ref{sec:pull}, transport). So
+$\rho$ is stable, and $\rho=E[\id]$.
 \end{proof}
 
-
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-By the definition of $S_{(i,T)}$ and (P1), $S_{(i,\Max(s_i,a))}$ is
-the set of the $\Theta\in G_{\tilde s}$ such that $\id\mathrel{
-E_{\Max(s_k,a)}}q_k(\Theta)$ for all $k\ge i$, with the maximal trees
-of the functors $W\tilde q_{ki}$; so by Lemma~\ref{lem:rho} the last
-statement follows from the equivalence, applied to the node $(\tilde
-s,a)$, $g=\id$ and $g'=\Theta$.
-
 \emph{From right to left.} Fix $l\ge i$, and let $\mathcal G$ be the
-family on the system of $\cM$ with $g\mathrel{\mathcal G_{(\tilde
-t,y)}}g'$ iff $q_l(g)\mathrel{E^l_{(t_l,y)}}q_l(g')$. It contains
-$\ker q_l$. It is stable: if $(\tilde u,\gamma,y')$ is a child of
-$(\tilde t,y)$, then $\tilde q_l(\gamma)\colon u_l\to t_l$ is
-one-step or an isomorphism of strings by (S3), and
-$(u_l,\tilde q_l(\gamma),y')$ is a child of $(t_l,y)$ in the system
-of $\cX_l$, because $\tilde q_{li}\tilde q_l=\tilde q_i$; as $E^l$ is
-stable, \eqref{eq:closed} holds for $\mathcal G$. So $E^{W,l}\subseteq
-\mathcal G$, which gives the implication for $k=l$.
+family on the system of threads with $g\mathrel{\mathcal G_{(\tau,
+\ell)}}g'$ iff $q_l(g)\mathrel{E^l_{(t_l,\ell)}}q_l(g')$. It
+contains $\ker q_l$. It is stable: if $(\upsilon,\gamma,\ell')$ is a
+child of $(\tau,\ell)$, then $\gamma_l\colon u_l\to t_l$ is one-step
+or an isomorphism of strings, its image under $\tilde q_{li}$ is
+$\gamma_i$, and so $(u_l,\gamma_l,\ell')$ is a child of $(t_l,\ell)$
+in the system of $\cX_l$; as $E^l$ is stable, \eqref{eq:stable} holds
+for $\mathcal G$. So $E^{\infty,l}\subseteq\mathcal G$, which gives
+the implication for $k=l$.
 
-\emph{From left to right.} Fix $l\ge i$ and let $D=Nm$ be the number
-of Proposition~\ref{prop:depth} for $\cX=\cX_l$, with base $s_{l,0}$.
-Let $g,g'$ satisfy the left side. For $l'\ge l$ we have
+\emph{From left to right.} Fix $l\ge i$, let $N$, $m$ be the numbers
+of Proposition~\ref{prop:depth} for $\cX=\cX_l$ with base $(s_l)_0$,
+and $D=2Nm$. Let $g,g'$ satisfy the left side. For $l'\ge l$ we have
 $E^{l'}=E[\id]\subseteq E[q_{l'l}]=E^{l,l'}$ on $\cX_{l'}$, and
 $E^{l,l'}=(E^{l,l'})^{(D)}$ by Proposition~\ref{prop:depth} for
 $r=q_{l'l}$; so
 \begin{equation}\label{eq:stage}
-q_{l'}(g)\mathrel{(E^{l,l'})^{(D)}_{(t_{l'},y)}}q_{l'}(g')\qquad
+q_{l'}(g)\mathrel{(E^{l,l'})^{(D)}_{(t_{l'},\ell)}}q_{l'}(g')\qquad
 \text{for all }l'\ge l.
 \end{equation}
-In the following $m$ is the number of
-Proposition~\ref{prop:depth} for $\cX=\cX_l$.
-A \emph{derivation of depth $0$} of a triple $(x,h,h')$, $x=(t,y)$ a
+In the following all chains have the fixed length $m$. A
+\emph{derivation of depth $0$} of a triple $(x,h,h')$, $x=(t,\ell)$ a
 node and $h,h'\in V_t$, in the system of a category $\cY$ with a
 functor $r$, is the statement $r(h)=r(h')$. A \emph{derivation of
 depth $j+1$} consists of elements $h=h_0,h_1,\dots,h_m=h'$ of $V_t$
 and for every $p=1,\dots,m$ either the statement $r(h_{p-1})=r(h_p)$,
-or a child $(u,\gamma,z)$ of $x$ and a derivation of depth $j$ of
-$((u,z),h_{p-1}\gamma,h_p\gamma)$. As every generator of
-$E^{(j+1)}_x$ contains $\ker r$ and $V_t/\ker r$ has at most $m$
-elements if $m$ is as in Proposition~\ref{prop:depth}, a triple has a
-derivation of depth $j$ iff $h\mathrel{E^{(j)}_x}h'$ (chains can be
-made of length exactly $m$ by repeating elements).
+or a child $(u,\gamma,\ell')$ of $x$, with underlying arrow $g_p$,
+and a derivation of depth $j$ of $((u,\ell'),h_{p-1}g_p,h_pg_p)$. As
+every generator of $E^{(j+1)}_x$ contains $\ker r$ and $V_t/\ker r$
+has at most $m$ elements when $r$ has target $\cX_l$, a triple has a
+derivation of depth $j$ iff $h\mathrel{E^{(j)}_x}h'$ (a chain in the
+join can be shortened to at most $m$ steps on the quotient by $\ker
+r$, and made of length exactly $m$ by repeating elements). The same
+definition and statement apply to the system of threads with $r=q_l$.
 
 For $l'\ge l$ let $\mathcal D_{l'}$ be the set of the derivations of
-depth $D$ of $((t_{l'},y),q_{l'}(g),q_{l'}(g'))$ in the system of
-$\cX_{l'}$ with $r=q_{l'l}$. It is finite, and non-empty by
-\eqref{eq:stage}. For $l''\ge l'$, applying $\tilde q_{l''l'}$ to
-the strings and $q_{l''l'}$ to the arrows of a derivation in
-$\mathcal D_{l''}$ gives one in $\mathcal D_{l'}$: children are
-mapped to children by (S3) and $\tilde q_{l'i}\tilde q_{l''l'}=
-\tilde q_{l''i}$ (the elements of $W$ are unchanged), and
-$q_{l''l}(h)=q_{l''l}(h')$ implies $q_{l'l}(q_{l''l'}h)=q_{l'l}(
-q_{l''l'}h')$. So there is an element of $\varprojlim\mathcal
-D_{l'}$ (an inverse system of non-empty finite sets over a directed
-set has a non-empty limit). At every position of the derivation it gives a compatible
-family of strings with at most $D$ objects more than $\tilde t$,
-hence a string of $\cM$ by Lemma~\ref{lem:threads}(b); compatible
-families of arrows, hence arrows of $\cM$; and the arrows $\gamma$
-are short thread arrows between bounded threads, that is one-step
-arrows or isomorphisms of $\cS_n(\cM)$ by Lemma~\ref{lem:tarrows}. The root is
-$((\tilde t,y),g,g')$, and the statements at the leaves become
+depth $D$ of $((t_{l'},\ell),q_{l'}(g),q_{l'}(g'))$ in the system of
+$\cX_{l'}$ with $r=q_{l'l}$. It is finite, as $\cX_{l'}$ and the
+sets of labels are finite, and non-empty by \eqref{eq:stage}. For
+$l''\ge l'$, applying $\tilde q_{l''l'}$ to the strings and
+$q_{l''l'}$ to the arrows of a derivation in $\mathcal D_{l''}$,
+keeping at every position the alternative chosen there, gives a
+derivation in $\mathcal D_{l'}$: children are mapped to children by
+(S3) and $\tilde q_{l'i}\tilde q_{l''l'}=\tilde q_{l''i}$ (the labels
+are unchanged), and $q_{l''l}(h)=q_{l''l}(h')$ implies
+$q_{l'l}(q_{l''l'}h)=q_{l'l}(q_{l''l'}h')$. So there is an element of
+$\varprojlim\mathcal D_{l'}$ (an inverse system of non-empty finite
+sets over a directed set has a non-empty limit). At every position of
+the derivation it gives a family of strings $u_{l'}$, $l'\ge l$, with
+$\tilde q_{l''l'}(u_{l''})=u_{l'}$, hence a thread; compatible
+families of arrows of the $\cX_{l'}$, hence arrows of $\cM$ between
+the first objects of these threads; and the arrows $\gamma$ are short
+thread arrows, since their images are one-step arrows or isomorphisms
+of strings for all $l'\ge l$. The labels are constant. The root is
+$((\tau,\ell),g,g')$, and the statements at the leaves become
 $q_l(h)=q_l(h')$. This is a derivation of depth $D$ in the system of
-$\cM$ with $r=q_l$; so $g\mathrel{E^{W,l}_{(\tilde t,y)}}g'$.
+threads with $r=q_l$; so $g\mathrel{E^{\infty,l}_{(\tau,\ell)}}g'$.
+
+(a) By the definition of $\varepsilon^k$ and Lemma~\ref{lem:rho}(b),
+$g\mathrel{\bar E_x}g'$ iff $q_k(g)\mathrel{E^k_{(t_k,T')}}q_k(g')$
+for all $k\ge i$; so $\bar E_x=\bigcap_lE^{\infty,l}_x=\bigcap_l
+\lambda^l_x$ by the equivalence, and the formula for $S_{(i,T)}$
+follows.
+
+(b) By the definition of $S_{(i,T)}$ and (P1), $S_{(i,\Max(s_i,a))}$
+is the set of the $\Theta\in G_\sigma$ such that $\id\mathrel{
+E_{\Max(s_k,a)}}q_k(\Theta)$ for all $k\ge i$, with the maximal trees
+of the functors $W\tilde q_{ki}$; so by Lemma~\ref{lem:rho}(a) the
+first formula follows from the equivalence, applied to the node
+$(\sigma,a)$, $g=\id$ and $g'=\Theta$. Let $\sigma$ be the thread of a
+string of $\cM$. The restriction of $E^{\infty,l}$ to the nodes at
+strings of $\cM$ is a stable family of the system of the strings of
+$\cM$, so it contains $E^{W,l}$, and the right side for $E^{W,l}$
+implies the left side. Conversely, the threads in the derivation
+obtained above have at most $D$ objects more, at every stage, than
+$\tau$. So if $\tau$ is the thread of a string of $\cM$, the
+derivation consists of nodes at strings of $\cM$
+(Lemma~\ref{lem:threads}(b)): it is a derivation in the system of the
+strings of $\cM$, and $g\mathrel{E^{W,l}_{(\tilde t,y)}}g'$.
 \end{proof}
 
+\begin{rem}\label{rem:nobound}
+No bound on the lengths of the strings common to all stages is used
+in this proof, and no closedness or other topological condition is
+imposed on the families; the compactness used is that of
+the inverse limit of the finite sets $\mathcal D_{l'}$. By (b), at the
+nodes at strings of $\cM$ the family $E^{\infty,l}$ of the system of
+threads and the family $E^{W,l}$ of the system of the strings of $\cM$
+have the same intersection over $l$.
+\end{rem}
 
+\subsection*{Unbounded strings: the relations $F$}
+The same holds for the relations $F$ and the groups $R$, with one
+change in the lemma on deleting an object. In the system of a finite
+EI-category $\cY$ let the base be a string $s$ of $\cY$, with first
+object $s_0$, and
+\[
+K_t=\cS_n(\cY)(t,s)\subseteq V_t
+\]
+(the underlying arrows of the arrows $t\to s$). For a child
+$(u,\gamma,\ell')$ of $(t,\ell)$ with underlying arrow $g$ and $h\in
+K_t$ we have $hg\in K_u$. An \emph{$F$-family} consists of equivalence
+relations on the sets $K_t$; stability is \eqref{eq:stable} for
+$h,h'\in K_t$; $F[r]$ is the least stable $F$-family containing the
+restriction of $\ker r$, the union of the $F^{(j)}$ defined as the
+$E^{(j)}$. For a string $t$ let $c(t)$ be the number of objects of
+$t$ minus that of $s$; if $K_t\ne\emptyset$ then $c(t)\ge0$, and the
+elements of $K_t$ are the $\iota_0p$ with $p$ the composite $t_0\to
+t_{c(t)}$ and $\iota\colon t_{\ge c(t)}\to s$ an isomorphism of
+strings.
+
+\begin{lem}\label{lem:deleteF}
+Let $t$ be a string of $\cY$ and $1\le p\le c(t)-1$ such that
+$\varpi(a_p)$ is invertible, and $t^-$ the string $t$ with $t_p$
+deleted. Then $K_{t^-}=K_t$ and $F^{(j)}_{(t,\ell)}=F^{(j)}_{(t^-,
+\ell)}$ for all $\ell$ and $j$.
+\end{lem}
+\begin{proof}
+As $p<c(t)$, the final segments $t^-_{\ge c(t)-1}$ and $t_{\ge c(t)}$
+are equal, and so are the composites from $t_0$ to their first
+object; $c(t^-)=c(t)-1$. So $K_{t^-}=K_t$. The rest is the proof of
+Lemma~\ref{lem:delete}: the corresponding children $u$, $u'$ differ
+by the object of index $p'=p+1$ for a one-step arrow, where
+$c(u)=c(t)+1$, and of index $p'=p$ for an isomorphism of strings,
+where $c(u)=c(t)$; so $p'\le c(u)-1$ and the induction hypothesis
+applies.
+\end{proof}
+
+\begin{prop}\label{prop:depthF}
+For a functor $r\colon\cY\to\cX$ of finite EI-categories as in
+Proposition~\ref{prop:depth}, $F[r]=F^{(2Nm)}$.
+\end{prop}
+\begin{proof}
+As for Proposition~\ref{prop:depth}, for the nodes with
+$K_t\ne\emptyset$, with $\alpha(x)$ the number of elements of
+$r(K_t)\subseteq\cX(r(t_0),r(s_0))$ and the sets $K$ in place of the
+sets $V$: $a\mapsto ar(g)$ is an injective map $r(K_t)\to r(K_u)$ if
+$r(g)$ is invertible, and a flat child is one for which it is
+bijective. In case (3), $c(v)=c(t)+2\ge2$, so the object $v_1$ can be
+deleted by Lemma~\ref{lem:deleteF}.
+\end{proof}
+
+In the system of $\cX_k$ let the base be the string $s_k$, and in the
+system of threads let $K_\tau\subseteq V_\tau$ be the set of the
+thread arrows $\tau\to\sigma$, as before; $h\in V_\tau$ is in $K_\tau$
+iff $q_k(h)\in K_{t_k}$ for all $k$. Define $F^k=F[\id_{\cX_k}]$ and
+$F^{\infty,l}=F[q_l]$ on the system of threads as before. For the
+labels (L2) the stable $F$-families of the system of threads are the
+$F$-solutions, and $F^{\infty,l}=\mu^l$.
+
+\begin{thm}\label{thm:mainF}
+Let $n=\infty$. For every system of labels on $\cX_i$, every node
+$(\tau,\ell)$ of the system of threads and $h,h'\in K_\tau$:
+\[
+q_k(h)\mathrel{F^k_{(t_k,\ell)}}q_k(h')\ \text{for all }k\ge i
+\quad\Longleftrightarrow\quad
+h\mathrel{F^{\infty,l}_{(\tau,\ell)}}h'\ \text{for all }l\ge i.
+\]
+Hence, for the leg tree $T$, $\bar F_x=\bigcap_{l\ge i}\mu^l_x$ for
+every node $x$, and
+\[
+R_{(i,T)}=\{\Theta\in H_\sigma\mid\id\mathrel{\mu^l_{(\sigma,
+T)}}\Theta\ \text{for all }l\ge i\}.
+\]
+\end{thm}
+\begin{proof}
+The proof of Theorem~\ref{thm:main} applies with
+Proposition~\ref{prop:depthF}: the elements $h_p$ of the derivations
+are in the sets $K$, the projections map $K_{u_{l''}}$ to
+$K_{u_{l'}}$ by (S3), and a compatible family of elements of the
+$K_{u_{l'}}$, $l'\ge l$, at a thread $\upsilon$ is an element of
+$K_\upsilon$. For the second statement, $F^k_{(t,T')}=F_{T'^t}$ in the
+system of $\cX_k$ by the proof of Lemma~\ref{lem:rho}(b), with
+$F_{T''}=\bigvee\beta^*F_{T''_1}$ and the transport of $F$; so
+$h\mathrel{\bar F_x}h'$ iff $q_k(h)\mathrel{F^k_{(t_k,T')}}q_k(h')$
+for all $k\ge i$.
+\end{proof}
+
+So Theorem~\ref{thm:kernel}(c) and its analogue for $F$ hold for
+$n=\infty$ without the bound $N$; the recursion of
+Theorem~\ref{thm:kernel}(a) and the closedness (b) are not available
+there, and are not used. For theories with finite sorts, with the
+finite languages as stages, this is Theorem~\ref{thm:F}(c).
+
+\subsection*{The criterion for all logics proving linearity}
 \begin{cor}\label{cor:crit}
 Let $\cC=\varinjlim\Fin^{\cX_k}$ and $L$ a logic proving linearity,
 with $n_L$ finite or infinite. Then $\HH_L\cC$ is a pretopos if and
@@ -3729,8 +4399,13 @@ $E^{W,l}$ is the least family of equivalence relations
 $E_{(\tilde t,y)}$ on the sets $\cM(\tilde t_0,\tilde s_0)$, for the
 strings $\tilde t$ of $\cM$ and $y\in W(t_i)$, such that
 $q_l(g)=q_l(g')$ implies $g\mathrel{E_{(\tilde t,y)}}g'$ and
-\eqref{eq:closed} holds for the one-step arrows and the isomorphisms
-of $\cS_n(\cM)$.
+\[
+g\gamma\mathrel{E_{(\tilde u,y')}}g'\gamma\quad\Longrightarrow\quad
+g\mathrel{E_{(\tilde t,y)}}g'
+\]
+for the one-step arrows and the isomorphisms $\gamma\colon\tilde u\to
+\tilde t$ of $\cS_n(\cM)$ and the $y'\in W(u_i)$ with
+$W(\gamma_i)y'=y$.
 \end{cor}
 \begin{proof}
 We first show that $\HH_L\cC$ is a pretopos iff \eqref{eq:W} holds
@@ -3745,14 +4420,166 @@ pretopos by Theorem~\ref{thm:bounded}. The bounded threads are the
 strings $\tilde s$ of $\cM$, and $H_\sigma=H_{\tilde s}$
 (Lemma~\ref{lem:threads}).
 
-For $n_L=\infty$ the claim now follows from Theorem~\ref{thm:main}.
-For $n_L$ finite the strings are bounded, and the claim is
-Corollary~\ref{cor:elements}, once we know that the least stable
-family $E[q_l]$ of the system of $\cM$ is the family defined by the
-recursion of that corollary. The latter is contained in every stable
-family containing $\ker q_l$, by induction on the height; and it is
-stable: for the one-step arrows by definition, and for the
-isomorphisms by transport, as in the proof of Lemma~\ref{lem:rho}.
+For $n_L=\infty$ the claim now follows from
+Theorem~\ref{thm:main}(b). For $n_L$ finite the strings are bounded,
+and the claim is Corollary~\ref{cor:elements}, once we know that the
+least stable family of the system of the strings of $\cM$ containing
+$\ker q_l$ (this system is defined for every $n$) is the family
+defined by the recursion of that corollary. The latter is contained in
+every stable family containing $\ker q_l$, by induction on the height;
+and it is stable: for the one-step arrows by definition, and for the
+isomorphisms by transport, as in the proof of
+Lemma~\ref{lem:rho}(a).
+\end{proof}
+
+In this criterion the children are the one-step arrows and the
+isomorphisms of strings. They can be replaced by all thread arrows,
+which will be the homomorphisms of the models of $\HH_L\cC$. Let
+$n=n_L\le\infty$, $W\colon\cS_n(\cX_i)\to\Fin$ and $\sigma$ a thread.
+The system of threads for the labels (L1) is defined for every $n$. A
+family $\mathcal F$ of equivalence relations on the sets $V_\tau$,
+indexed by its nodes $(\tau,y)$, is \emph{fully stable} if for every
+thread arrow $\gamma\colon\upsilon\to\tau$ (short or not), $y'\in
+W(u_i)$ and $y=W(\gamma_i)y'$:
+\[
+g\gamma\mathrel{\mathcal F_{(\upsilon,y')}}g'\gamma\quad
+\Longrightarrow\quad g\mathrel{\mathcal F_{(\tau,y)}}g'.
+\]
+Let $\hat E^{W,l}$ be the least fully stable family containing $\ker
+q_l$ (the intersection of all such families).
+
+\begin{prop}\label{prop:full}
+Let $n=n_L\le\infty$. For $\Theta\in G_\sigma$ and $a\in W(s_i)$:
+$\Theta\in S_{(i,\Max(s_i,a))}$ iff $\id\mathrel{\hat
+E^{W,l}_{(\sigma,a)}}\Theta$ for all $l\ge i$. Hence $\HH_L\cC$ is a
+pretopos if and only if for all $i$, $W\colon\cS_n(\cX_i)\to\Fin$,
+threads $\sigma$, $a\in W(s_i)$ and $\Theta\in H_\sigma$:
+\[
+\id\mathrel{\hat E^{W,l}_{(\sigma,a)}}\Theta\ \text{for all }l\ge i
+\quad\Longrightarrow\quad W(\Theta_i)a=a .
+\]
+\end{prop}
+\begin{proof}
+Let $E^{\infty,l}$ be the least stable family of the system of threads
+containing $\ker q_l$. A fully stable family is stable, so
+$E^{\infty,l}\subseteq\hat E^{W,l}$. Let $\mathcal G^l$ be the family
+with $g\mathrel{\mathcal G^l_{(\tau,y)}}g'$ iff $q_l(g)\mathrel{
+E_{\Max(t_l,y)}}q_l(g')$, for the maximal trees of $W\tilde q_{li}$.
+It contains $\ker q_l$. The family $\rho_{(t,y)}=E_{\Max(t,y)}$ on the
+strings of $\cX_l$ is stable for all arrows $\beta\colon u\to t$ of
+$\cS_n(\cX_l)$, not only for the one-step arrows and the isomorphisms
+of strings (for which this was shown in the proof of
+Lemma~\ref{lem:rho}(a), which applies for every $n$): if $u$ has $c$
+objects more than $t$, $\beta$ is the composite of the arrows $u\to
+u_{\ge1}\to\dots\to u_{\ge c}$, which are one-step (their underlying
+arrows are the arrows of $u$), and an isomorphism of strings $u_{\ge
+c}\to t$; for $y'\in W(\tilde q_{li}u)$ the images of $y'$ at the
+intermediate strings give a chain of children from $(t,W(\tilde
+q_{li}\beta)y')$ up to $(u,y')$, and stability is applied $c+1$ times.
+So $\mathcal G^l$ is fully stable, as $\gamma_l$ is an arrow of
+$\cS_n(\cX_l)$ for a thread arrow $\gamma$ and $\tilde q_{li}
+(\gamma_l)=\gamma_i$. Hence
+\[
+E^{\infty,l}\subseteq\hat E^{W,l}\subseteq\mathcal G^l .
+\]
+By the definition of $S_{(i,T)}$ and (P1), $\Theta\in
+S_{(i,\Max(s_i,a))}$ iff $\id\mathrel{\mathcal G^l_{(\sigma,a)}}
+\Theta$ for all $l\ge i$. It remains to show that this implies
+$\id\mathrel{E^{\infty,l}_{(\sigma,a)}}\Theta$ for all $l$. For
+$n=\infty$ this is Theorem~\ref{thm:main}(b). For $n$ finite, $\sigma$
+is the thread of a string $\tilde s$ of $\cM$, the system of threads
+is the system of the strings of $\cM$ (Lemma~\ref{lem:threads}(b),
+Lemma~\ref{lem:tarrows}(b)), $E^{\infty,l}$ is the family $E^{W,l}$ of
+Corollary~\ref{cor:elements} by the proof of
+Corollary~\ref{cor:crit}, and the claim is
+Theorem~\ref{thm:elements}(a) with Corollary~\ref{cor:elements}. The
+second statement now follows from the proof of
+Theorem~\ref{thm:general}: $\HH_L\cC$ is a pretopos iff \eqref{eq:W}
+holds for all $i$, $W$, $\sigma$ and $a$.
+\end{proof}
+
+\subsection*{The criterion without the finite languages}
+Let $\cC$ be a pretopos with finite sorts such that $\Mod(\cC)$ is an
+EI-category, $L$ a logic proving linearity, $n=n_L\le\infty$,
+$\cH=\HH_L\cC$ and $\PP\cH$ its pretopos completion. A model $N$ of
+$\cH$ has an underlying model $|N|$ of $\cC$, and a homomorphism of
+models of $\cH$ is a homomorphism of the underlying models preserving
+the subobjects in $\cH$; $N$ extends, uniquely up to a unique
+isomorphism, to a model of $\PP\cH$, and we write $N(W)$ for its value
+at an object $W$ of $\PP\cH$ and $\gamma_*\colon N'(W)\to N(W)$ for
+the map induced by a homomorphism $\gamma\colon N'\to N$.
+
+Fix a model $N$ of $\cH$, an object $W$ of $\PP\cH$ and an object $A$
+of $\cC$. Consider families $\mathcal F$ of equivalence relations
+$\mathcal F_{(N',y)}$ on the sets $\mathrm{Hom}(|N'|,|N|)$ of
+homomorphisms of models of $\cC$, indexed by the pairs of a model
+$N'$ of $\cH$ and $y\in N'(W)$. Let $E^{W,A}$ be the least such family
+with the following two properties:
+\begin{itemize}
+\item[(K)] if $g,g'\colon|N'|\to|N|$ have the same component at $A$,
+then $g\mathrel{\mathcal F_{(N',y)}}g'$ for all $y$;
+\item[(St)] if $\gamma\colon N''\to N'$ is a homomorphism of models
+of $\cH$, $y''\in N''(W)$ and $g\gamma\mathrel{\mathcal F_{(N'',
+y'')}}g'\gamma$, then $g\mathrel{\mathcal F_{(N',\gamma_*y'')}}g'$.
+\end{itemize}
+(It is the intersection of all such families; to avoid a proper class
+of indices one may restrict to the models $\hat G_\tau$ of
+Proposition~\ref{prop:models}, which by \emph{(St)} for isomorphisms
+does not change the relations at these models.)
+
+\begin{thm}\label{thm:intr}
+Let $\cC$ be a pretopos with finite sorts such that $\Mod(\cC)$ is an
+EI-category, and $L$ a logic proving linearity, with $n_L$ finite or
+infinite. Then $\HH_L\cC$ is a pretopos if and only if for every
+object $W$ of $\PP\HH_L\cC$, every model $N$ of $\HH_L\cC$, every
+$a\in N(W)$ and every automorphism $\Theta$ of $N$:
+\[
+\id\mathrel{E^{W,A}_{(N,a)}}\Theta\ \text{for all objects $A$ of
+$\cC$}\quad\Longrightarrow\quad\Theta_*a=a .
+\]
+\end{thm}
+\begin{proof}
+Let $(\cX_\Lambda)_{\Lambda\in I}$ be the inverse system of
+Section~\ref{sec:theories}, with limit $\cM$, the category of the
+standard models, and let $J_\Lambda\colon\Fin^{\cX_\Lambda}\to\cC$ be
+the functors of the colimit; by (R12), $J_\Lambda(B)$ has the value
+$B(q_\Lambda M)$ at a standard model $M$, and a homomorphism $g$ acts
+on it by $B(q_\Lambda g)$. We translate the statement in two steps.
+
+\emph{The objects and the models.} By
+Proposition~\ref{prop:translate}(a) every object of $\PP\cH$ is the
+image $[W_0]$ of some $W_0\colon\cS_n(\cX_\Lambda)\to\Fin$, for a
+suitable $\Lambda$, and every object of this form occurs. By
+Proposition~\ref{prop:models} every model of $\cH$ is isomorphic to
+$\hat G_\sigma$ for a thread $\sigma$, and its automorphisms are the
+elements of $H_\sigma$; by Proposition~\ref{prop:translate}(b),(c)
+the homomorphisms $\hat G_\upsilon\to\hat G_\tau$ are the thread
+arrows $\upsilon\to\tau$, $\hat G_\tau([W_0])=W_0(t_\Lambda)$ for
+$W_0$ at the stage $\Lambda$, and a thread arrow $\gamma$ acts by
+$W_0(\gamma_\Lambda)$.
+
+So we may assume $N=\hat G_\sigma$ and $W=[W_0]$ with $W_0$ at a stage
+$i\in I$; the families indexed by the $(\hat G_\tau,y)$, $y\in
+W_0(t_i)$, with the property \emph{(St)} are the fully stable families
+of the system of threads for $W_0$ and the base $\sigma$, and
+$\Theta_*a=W_0(\Theta_i)a$.
+
+\emph{The kernels.} For a stage $l$ let $A_l=J_l(B_l)$ with $B_l$ the
+coproduct of the representable functors $\cX_l(o,-)$ over the objects
+$o$ of $\cX_l$. Two arrows $g,g'$ of $\cX_l$ with the same source and
+target are equal iff $B_l(g)=B_l(g')$ (apply both to the identity of
+the source); so the property \emph{(K)} for $A_l$ says that the family
+contains $\ker q_l$, and $E^{W,A_l}=\hat E^{W_0,l}$. Conversely every
+object $A$ of $\cC$ is $J_l(B)$ for some $l\ge i$ and $B$, and then
+$q_l(g)=q_l(g')$ implies that $g$ and $g'$ have the same component at
+$A$; so $E^{W,A}$ contains $\ker q_l$, and by minimality $\hat
+E^{W_0,l}\subseteq E^{W,A}$. The first fact gives
+$\bigcap_AE^{W,A}\subseteq\bigcap_l\hat E^{W_0,l}$ and the second the
+other inclusion. Hence
+\[
+\bigcap_AE^{W,A}_{(N,a)}=\bigcap_{l\ge i}\hat E^{W_0,l}_{(\sigma,a)},
+\]
+and the theorem is Proposition~\ref{prop:full}.
 \end{proof}
 
 \begin{prop}[a finite test at every stage]\label{prop:ftest}
@@ -3760,9 +4587,10 @@ For a string $t$ of $\cX_i$ let $I_t\colon\cS_n(\cX_i)\to\Fin$ be the
 functor sending $t'$ to the set of the subsets of
 $\cS_n(\cX_i)(t',t)$ and $k\colon t'\to t''$ to the map $U\mapsto\{l
 \mid lk\in U\}$ \cite[\S6, ``a finite test'']{Strings}. In
-Lemma~\ref{lem:eventual} and in Corollary~\ref{cor:crit} it suffices
-to consider, for every $i$, the functors $W=I_t$ for the strings $t$
-of $\cX_i$.
+Lemma~\ref{lem:eventual}, in Corollary~\ref{cor:crit} and in
+Proposition~\ref{prop:full} it suffices to consider, for every $i$,
+the functors $W=I_t$ for the strings $t$ of $\cX_i$; so in
+Theorem~\ref{thm:intr} it suffices to consider the objects $[I_t]$.
 \end{prop}
 \begin{proof}
 Fix $i$, and let $\mathcal W$ be the class of the $W\colon\cS_n(\cX_i)
@@ -3780,35 +4608,175 @@ morphism given by $B=\{w\}$ separates them. So if all $I_t$ are in
 $\mathcal W$, all $W$ are; this is the claim for
 Lemma~\ref{lem:eventual}.
 
-For Corollary~\ref{cor:crit} it remains to show, for a fixed $W$, that
-$W\in\mathcal W$ iff the condition of the corollary holds for $W$ and
-all $\tilde s$, $a$, $\Theta$. By the proof of
-Theorem~\ref{thm:general}, $W\in\mathcal W$ iff \eqref{eq:W} holds for
-$W$, all threads $\sigma$ and all $a$. The proof of
+For the other statements it remains to show, for a fixed $W$, that
+$W\in\mathcal W$ iff the condition of Corollary~\ref{cor:crit} holds
+for $W$ and all $\tilde s$, $a$, $\Theta$, and iff the condition of
+Proposition~\ref{prop:full} holds for $W$ and all $\sigma$, $a$,
+$\Theta$. By the proof of Theorem~\ref{thm:general}, $W\in\mathcal W$
+iff \eqref{eq:W} holds for $W$, all threads $\sigma$ and all $a$; by
+the first statement of Proposition~\ref{prop:full} this is the
+condition of that proposition for $W$. The proof of
 Theorem~\ref{thm:bounded} moves a violation of \eqref{eq:W} for $W$,
 $a$ at a thread to a violation for the same $W$ and $a$ at a bounded
-thread; so this is equivalent to \eqref{eq:W} for $W$, all bounded
-threads and all $a$, which is the condition of the corollary by
-Theorem~\ref{thm:main}, resp.\ for $n_L$ finite by
-Theorem~\ref{thm:elements}(a) and Corollary~\ref{cor:elements}.
+thread; so it is also equivalent to \eqref{eq:W} for $W$, all bounded
+threads and all $a$, which is the condition of
+Corollary~\ref{cor:crit} by Theorem~\ref{thm:main}(b), resp.\ for
+$n_L$ finite by Theorem~\ref{thm:elements}(a) and
+Corollary~\ref{cor:elements}. The translation in the proof of
+Theorem~\ref{thm:intr} is made for each $W=[W_0]$ separately.
 \end{proof}
 
+\begin{prop}[the elements identified in $\HH_L\cC$]\label{prop:kernel}
+\begin{enumerate}
+\item[(a)] Let $n=n_L\le\infty$, $W\colon\cS_n(\cX_i)\to\Fin$,
+$\sigma$ a thread and $a,b\in W(s_i)$. The unit of $W\tilde q_{ki}$
+identifies $a$ and $b$ at $s_k$ for every $k\ge i$, that is, $a$ and
+$b$ are inseparable at $\sigma$
+\textup{(Proposition~\ref{prop:colim})}, if and only if
+$b=W(\Theta_i)a$ for some $\Theta\in H_\sigma\cap S_{(i,\Max(s_i,a))}$,
+that is, for some $\Theta\in H_\sigma$ with $\id\mathrel{\hat
+E^{W,l}_{(\sigma,a)}}\Theta$ for all $l\ge i$.
+\item[(b)] In the situation of Theorem~\ref{thm:intr} let $W$ be an
+object of $\PP\cH$, $N$ a model of $\cH$ and $a,b\in N(W)$. Then
+$f_*a=f_*b$ for every morphism $f\colon W\to U$ of $\PP\cH$ to an
+object $U$ of $\cH$ if and only if $b=\Theta_*a$ for an automorphism
+$\Theta$ of $N$ with $\id\mathrel{E^{W,A}_{(N,a)}}\Theta$ for all
+objects $A$ of $\cC$.
+\item[(c)] An object $W$ of $\PP\cH$ is isomorphic to a subobject of
+an object of $\cH$ if and only if the condition of
+Theorem~\ref{thm:intr} holds for $W$ and all $N$, $a$, $\Theta$. So in
+Theorem~\ref{thm:intr} it suffices to consider the objects of a class
+$\mathcal K$ such that every object of $\PP\cH$ is isomorphic to a
+subobject of a finite product of objects of $\mathcal K$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) For $k\ge i$ let $\mathcal A_k$ be the set of the $\Theta'\in
+H_{s_k}$ with $\id\mathrel{E_{\Max(s_k,a)}}\Theta'$, for the maximal
+tree of $W\tilde q_{ki}$, and $W(q_{ki}(\Theta'))a=b$. The unit of
+$W\tilde q_{ki}$ identifies $a$ and $b$ at $s_k$ iff $\mathcal
+A_k\ne\emptyset$: by (R10) it does so iff there are $\Theta'\in
+H_{s_k}$ and a leg tree $T'$ at $s_k$ realised in $W\tilde q_{ki}$
+with $a$ at the root such that $b=W(q_{ki}(\Theta'))a$ and
+$\id\mathrel{E_{T'}}\Theta'$, and by (R11) $\Max(s_k,a)$ is such a
+tree and $E_{T'}\subseteq E_{\Max(s_k,a)}$ for every such tree. For
+$k'\ge k$ the functor $q_{k'k}$ maps $\mathcal A_{k'}$ into $\mathcal
+A_k$, by (P1)--(P3) as in the proof of Theorem~\ref{thm:general}. The
+sets $\mathcal A_k$ are finite; so they are all non-empty iff their
+limit is non-empty. An element of the limit is a compatible family of
+automorphisms of the objects $(s_k)_0$, $k\ge i$, that is an
+automorphism $\Theta$ of $\sigma_0$ in $\cM$, with $q_k(\Theta)\in
+H_{s_k}$ for $k\ge i$, hence for all $k$, so $\Theta\in H_\sigma$;
+with $\id\mathrel{E_{\Max(s_k,a)}}q_k(\Theta)$ for all $k\ge i$, that
+is $\Theta\in S_{(i,\Max(s_i,a))}$ by (P1); and with
+$W(\Theta_i)a=b$. Conversely such a $\Theta$ gives an element of the
+limit. The last reformulation is Proposition~\ref{prop:full}.
+
+(b) As in the proof of Theorem~\ref{thm:intr} we may assume $N=\hat
+G_\sigma$, $W=[W_0]$ with $W_0$ at a stage $i$, and $a,b\in
+W_0(s_i)$. By Theorem~\ref{thm:zig}(b) and
+Proposition~\ref{prop:colim}(b), $f_*a=f_*b$ for all $f$ iff the unit
+of $W_0\tilde q_{ki}$ identifies $a$ and $b$ at $s_k$ for every $k\ge
+i$. Now (a) applies, with $\Theta_*=W_0(\Theta_i)$ and the equality
+$\bigcap_AE^{W,A}_{(N,a)}=\bigcap_l\hat E^{W_0,l}_{(\sigma,a)}$ of
+the proof of Theorem~\ref{thm:intr}.
+
+(c) A monomorphism from $[W_0]$ to an object of $\cH$ is represented
+at a stage $k$ by a monomorphism from $W_0\tilde q_{ki}$ to an object
+of $\HH_L\Fin^{\cX_k}$; so by (R9), $[W_0]$ is isomorphic to a
+subobject of an object of $\cH$ iff the unit of $W_0\tilde q_{ki}$ is
+injective for some $k\ge i$, that is iff $W_0$ belongs to the class
+$\mathcal W$ of the proof of Proposition~\ref{prop:ftest}. By that
+proof this holds iff the condition of Proposition~\ref{prop:full}
+holds for $W_0$ and all $\sigma$, $a$, $\Theta$, which is the
+condition of Theorem~\ref{thm:intr} for $[W_0]$ by the proof of that
+theorem. For the last statement: if the condition holds for the
+objects of $\mathcal K$, they are subobjects of objects of $\cH$; a
+subobject of a finite product of them is represented at a stage, where
+the units of the factors are injective, so its unit is injective
+there, as in the proof of Proposition~\ref{prop:ftest}. Hence every
+functor at a stage has an injective unit at a later stage, and
+$\cH$ is a pretopos by Lemma~\ref{lem:eventual}.
+\end{proof}
+
+So the criterion describes, for every imaginary $W$ of $\HH_L\cC$ and
+every model, which elements of $W$ cannot be separated by the objects
+of $\HH_L\cC$: they are the orbits of the groups of the automorphisms
+$\Theta$ related to the identity in all the families $E^{W,A}$.
+
+\begin{rem}\label{rem:colimex}
+By Proposition~\ref{prop:kernel}(a), two elements $a$, $b$ are
+inseparable (Proposition~\ref{prop:colim}) if and only if $b=W(\Theta_i)a$ for
+some $\Theta\in H_\sigma\cap S_{(i,\Max(s_i,a))}$: the leg trees
+compute the relation $\approx$ at the base. In
+Example~\ref{ex:towersol}, for
+$W=W_T$, with $y_{u_0}$ and $y_{t_1}$ the elements of the realisation
+of $T$ at the nodes with the strings $u_0=(b_0;\beta)$ and $t_1$, the
+pairs of adjacent triples give
+\[
+(u_0,e_0,y_{u_0})\approx(u_1,e_0,y_{t_1})\approx(u_1,e_1,y_{t_1})
+\approx(u_2,e_1,y_{t_1})\approx\dots\approx(u_k,e_k,y_{t_1})
+\]
+for all $k$, where $u_k=(b_k,\dots,b_0;\beta)$, a string of $\cM$:
+the arrows
+$b_k<b_{k-1}$ relate the triples at $u_{k-1}$ and $u_k$ with the same
+arrow $e_{k-1}$, and the arrows $z^k_1<b_k$ relate $(u_k,e_{k-1},
+y_{t_1})$ and $(u_k,e_k,y_{t_1})$ to the same triple. These triples
+converge to $(\upsilon,e_\infty,y_{t_1})$, where $\upsilon$ is the
+unbounded thread whose string at the stage $k$ is the image of $u_k$,
+with first object $b_\infty$; so
+$(u_0,e_0,y_{u_0})\approx(\upsilon,e_\infty,y_{t_1})$, the relation
+$\approx$ being closed, and in the same way $(u_0,e'_0,y_{u_0})\approx
+(\upsilon,e_\infty,y_{t_1})$. With the arrow $a'<b_0$ this gives
+$(u_0,\beta,y_{u_0})\approx(u_0,\omega\beta,y_{u_0})$, and with the
+thread arrows $\beta\colon u_0\to(c)$ and $\omega\colon(c)\to(c)$,
+$((c),\id,a)\approx((c),\omega,a)\approx((c),\id,W(\omega)a)$. The
+solution $\mathcal G$ of the example is stable along all thread
+arrows, short or not (Lemma~\ref{lem:conesol}). The difference is
+that the relation $\approx$ relates triples at different nodes, such as
+$(u_k,e_k,y_{t_1})$ and $(u_j,e_j,y_{t_1})$ for $j>k$, where $e_j$ is
+not the composite of an element of $V_{u_k}$ with an arrow; a family
+of relations on the sets $V_\tau$ separately does not record this, and
+the limit of these triples is not seen by it. In Example~\ref{ex:interval}, for $W=W_T$ and
+$y_1$ the element of the realisation at the child $\beta$, the triples
+$((y;\beta),\theta r^-,y_1)$ and $((y;\beta),\theta r^+,y_1)$ are
+related, being adjacent to the same triple, and an open equivalence
+relation containing these pairs relates all $((y;\beta),\theta w,
+y_1)$; a closed equivalence relation need not
+(Proposition~\ref{prop:colim}(d)).
+\end{rem}
+
 \begin{rem}\label{rem:unbounded}
-(a) The proof of Theorem~\ref{thm:main} uses $n=\infty$ in the strings
-$\opn_g(t)$, which can be longer than $t$. Only the relations $E$ and
-the groups $S$ of the maximal trees are treated; the groups $R$ are
-not needed in \eqref{eq:W}.
+(a) In Theorem~\ref{thm:Z} the finite languages occur in the
+definition of the inseparable elements, through the triples which
+agree on a language. In Theorem~\ref{thm:intr} the finite languages do not occur: the
+statement speaks of the objects of $\cC$ and of $\PP\HH_L\cC$, the
+models of $\HH_L\cC$ and their homomorphisms. For $n_L$ finite the
+models of $\HH_L\cC$ are the strings of models of $\cC$
+(Theorem~\ref{thm:B}). This is Theorem~\ref{thm:F}(d). The finite
+test of Proposition~\ref{prop:ftest} still refers to the stages; by
+Proposition~\ref{prop:kernel}(c) any class of objects such that every
+object is a subobject of a finite product of its members suffices.
 
 (b) In the situation of Theorem~\ref{thm:A}, as explained after
-Theorem~\ref{thm:elements}: the strings of $\cM$ are the strings of
-standard models, the functors $W$ at the stage $\Lambda$ are the
-objects of $\PP\HH_L\cC_\Lambda$, and $q_l(g)=q_l(g')$ means that the
-homomorphisms $g$, $g'$ have the same restriction to the finite
-language of the stage $l$. So Corollary~\ref{cor:crit} is a criterion
-for all logics proving linearity, including G\"odel--Dummett logic, in
-terms of the strings of models, their homomorphisms and the
-restrictions of these to the finite languages. This is
-Theorem~\ref{thm:F}(c).
+Theorem~\ref{thm:elements}, Corollary~\ref{cor:crit} is the same
+criterion at the strings of standard models, with the one-step
+homomorphisms and the isomorphisms of strings as children and with
+the restrictions of the homomorphisms to the finite languages:
+$q_l(g)=q_l(g')$ means that $g$, $g'$ have the same restriction to the
+finite language of the stage $l$.
+
+(c) The property \emph{(K)} cannot be dropped: in
+Example~\ref{ex:towersol} the least solution does not relate $\id$ and
+$\omega$ at the root, although $\omega$ is in the group. For
+$n_L=\infty$ the closure condition of Theorem~\ref{thm:closed} on a
+family indexed by the nodes does not characterise the relations
+(Example~\ref{ex:towersol}), while one closure condition on the space
+of all triples describes the elements which are identified
+(Proposition~\ref{prop:colim}); see Section~\ref{sec:questions}.
+
+(d) Theorems~\ref{thm:main} and~\ref{thm:mainF} use $n=\infty$ in
+Lemma~\ref{lem:delete}, where an object is inserted into a string.
 \end{rem}
 
 \section{Questions}\label{sec:questions}
@@ -3819,26 +4787,35 @@ never occurs at unbounded threads only) and by
 Corollary~\ref{cor:tower} (the criterion for G\"odel--Dummett logic is
 not equivalent to the criteria for all the logics $L_m$).
 Section~\ref{sec:intrinsic} describes the groups of a leg tree in the
-category of models, and gives the criterion without leg trees for all
-logics proving linearity. The second part of the question of the
-preceding version, on a description for $n_L=\infty$ at the strings
-of models, is answered by Theorems~\ref{thm:bnodes}
-and~\ref{thm:main}: the levels are replaced by the least families
-containing the kernels of the restrictions to the finite languages.
+category of models. The two questions of the preceding version are
+answered there: for $n_L=\infty$ and an arbitrary leg tree, the
+relations defining the groups are the intersections of the least
+solutions containing the kernels of the restrictions to the finite
+languages, at every node (Theorems~\ref{thm:main}
+and~\ref{thm:mainF}); and the criterion can be stated without the
+finite languages, for all logics proving linearity
+(Theorem~\ref{thm:intr}).
 
 \begin{que}
-(a) In Theorem~\ref{thm:F}(c) the finite languages enter through the
-objects $W$ and through the restrictions of the homomorphisms, and
-for every finite language finitely many objects $W$ suffice
-(Proposition~\ref{prop:ftest}). Is there a class of objects which
-suffices and is defined in terms of $\cC$, without the finite
-languages?
+(a) For $n_L=\infty$, is there a closure condition on a single family
+of equivalence relations indexed by the nodes which characterises the
+relations $\bar E$, or the relations $\bigcap_AE^{W,A}$ of
+Theorem~\ref{thm:intr}? The least solution is too small, and so is
+the least solution with the properties \emph{(i)} and \emph{(ii)} of
+Theorem~\ref{thm:closed} (Example~\ref{ex:towersol}); one closure
+condition on the space of all triples of a thread, an arrow and an
+element describes the elements which are identified
+(Proposition~\ref{prop:colim}), but not the relations at the nodes
+other than the base.
 
-(b) For $n_L=\infty$ and an arbitrary leg tree $T$: is $\bar E$ the
-intersection of the least solutions containing the kernels of the
-stages, as in Theorem~\ref{thm:kernel}? Theorem~\ref{thm:main} shows
-this for the largest leg trees at the strings of the limit, where the
-labels can be transported along isomorphisms of strings.
+(b) In Theorem~\ref{thm:intr} it suffices to consider a class of
+objects such that every object of $\PP\HH_L\cC$ is a subobject of a
+finite product of its members
+(Proposition~\ref{prop:kernel}(c)), and for every finite language
+finitely many objects give such a class
+(Proposition~\ref{prop:ftest}). Is there such a class which is
+defined in terms of $\cC$, without the finite languages, and smaller
+than the class of all objects?
 \end{que}
 
 \section*{Declarations}
