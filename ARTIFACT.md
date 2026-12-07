@@ -5,8 +5,10 @@ This repository is the artifact accompanying the paper
 (`docs/paper/jrefl.tex`).
 
 - Repository: <https://github.com/r-shibusawa/cubical-strict-j>
-- Current snapshot: release `v1.49.5` (paper 50, fifth revision: the criterion stated by chains of triples, with the
-  leg trees as its computation -- `docs/consolidated/collapse.pdf`), archived at DOI (pending) -- cite this one.
+- Current snapshot: release `v1.50.0` (paper 51: transfinite composition and the ordinal rank of the maps inverted by a
+  join of two localisations -- `docs/consolidated/chainrank.pdf`), archived at DOI (pending) -- cite this one.
+- Previous: release `v1.49.5` (paper 50, fifth revision: the criterion stated by chains of triples, with the
+  leg trees as its computation -- `docs/consolidated/collapse.pdf`), archived at DOI (pending).
 - Previous: release `v1.49.4` (paper 50, fourth revision: the criterion without leg trees for all logics
   proving linearity, including Gödel–Dummett logic -- `docs/consolidated/collapse.pdf`), archived at DOI [10.5281/zenodo.24518517](https://doi.org/10.5281/zenodo.24518517).
 - Previous: release `v1.49.3` (paper 50, third revision: adds the description of the groups of a leg tree
