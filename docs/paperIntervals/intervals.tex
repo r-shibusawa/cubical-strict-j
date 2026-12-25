@@ -1,0 +1,2527 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1.1in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{3em}
+\tolerance=600
+\usepackage{tikz-cd}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{fact}[thm]{Fact}
+\newtheorem{mthm}{Theorem}
+\renewcommand{\themthm}{\Alph{mthm}}
+\theoremstyle{definition}
+\newtheorem{defi}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{que}[thm]{Question}
+\newtheorem{exa}[thm]{Example}
+
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\Up}{\mathrm{Up}}
+\newcommand{\Lg}{\mathrm{L}}
+\newcommand{\imp}{\Rightarrow}
+\newcommand{\up}{{\uparrow}}
+\newcommand{\PP}{\mathcal P^{+}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Li}{\Lambda_{\infty}}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\YY}{\mathsf{Y}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\ty}{\operatorname{ty}}
+\newcommand{\Eq}{\mathit{Eq}}
+\newcommand{\Ad}{\mathit{Ad}}
+\newcommand{\Su}{\mathit{Suc}}
+\newcommand{\rt}{\mathsf r}
+\newcommand{\Ho}{\mathsf H}
+\newcommand{\Ve}{\mathsf V}
+\newcommand{\Rr}{\mathsf R}
+\newcommand{\Ss}{\mathsf S}
+\newcommand{\Tt}{\mathsf T}
+\newcommand{\dH}{\mathsf d^{\Ho}}
+\newcommand{\dV}{\mathsf d^{\Ve}}
+
+\begin{document}
+
+\title[Logics of intervals of the homomorphism order]{Intermediate logics of
+intervals in the homomorphism order of finite graphs}
+\author{Ryota Shibusawa}
+\address{Daiichi Institute of Technology}
+\email{r-shibusawa@daiichi-koudai.ac.jp}
+\subjclass[2020]{03B55 (primary), 03D15, 03D35, 05C60, 06D20 (secondary)}
+\begin{abstract}
+The finite nonempty graphs, with loops allowed, ordered by the existence of
+homomorphisms and taken up to homomorphic equivalence, form a Heyting algebra
+$\mathbb G$. Every interval $[a,\top]$ of $\mathbb G$ is again a Heyting algebra,
+and so it has a propositional logic. We determine this logic when $a$ is a nonempty finite product of connected, non-bipartite graphs without loops and without cycles of
+length $4$; by a theorem of Wrochna, such graphs are multiplicative. The logic
+depends only on the number $k$ of factors that remain when the redundant ones are
+omitted. We denote it by $\Lambda_k$ and describe it by a class of finite partially
+ordered sets. The logics $\Lambda_k$ form a strictly decreasing sequence. Each of
+them is PSPACE-complete, and the decision problem becomes coNEXPTIME-complete when
+$k$, written in unary, is part of the input. By contrast, the set $\Lambda_\infty$
+of the formulas valid in all these intervals is undecidable; hence no total
+computable function of a formula bounds the number of factors needed to refute it.
+The logic $\Lambda_\infty$ is properly contained in Medvedev's logic of finite
+problems. We show that no logic between the two is recursively enumerable, and that
+none can be axiomatized using only finitely many variables. For Medvedev's logic
+itself these results are known.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Write $G\le G'$ if there is a homomorphism from the graph $G$ to the graph $G'$,
+that is, a map of the vertices which preserves adjacency. Our graphs are finite,
+nonempty and undirected, and they may have loops. If we identify $G$ and $G'$
+whenever $G\le G'\le G$, we obtain a partially ordered set $\G$, the
+\emph{homomorphism order}. Questions about colourings are questions about this
+order; for example, a graph $G$ is $n$-colourable if and only if $G\le K_n$, where
+$K_n$ is the complete graph without loops on $n$ vertices.
+
+It is well known that $\G$ is a Heyting algebra \cite{DS,Fon}. The meet of $G$ and
+$G'$ is the product $G\times G'$, their join is the disjoint union, the greatest
+element $\top$ is given by the graphs with a loop, and the implication is given by
+the exponential graph (Fact~\ref{fact:heyting}). Now a Heyting algebra is an algebra of
+truth values, and it is natural to ask which logic it defines. We ask this not only
+for $\G$ but for its intervals $[a,\top]=\{x\in\G:\ a\le x\}$, which are Heyting
+algebras too. A propositional formula is \emph{valid} in $[a,\top]$ if it takes the
+value $\top$ for all values of its variables in $[a,\top]$. The set $\Lg([a,\top])$ of the
+valid formulas is, for $a\ne\top$, an \emph{intermediate logic}: a consistent set of
+formulas which contains intuitionistic logic and is closed under modus ponens and
+substitution.
+
+\begin{quote}
+\emph{Which formulas are valid in $[a,\top]$, and can this be decided?}
+\end{quote}
+
+The difficulty lies in the implication. In $[a,\top]$ the negation of $x$ is
+$x\imp a$, which is the class of an exponential graph, and exponential graphs are
+large and hard to survey. There is, however, one situation in which the implication is simple, namely when its right-hand side is a multiplicative graph.
+A graph $A$ is \emph{multiplicative} if $G\times G'\le A$ implies $G\le A$ or
+$G'\le A$. For such an $A$ the implication $x\imp A$ is $\top$ if $x\le A$, and it is
+$A$ itself otherwise. More generally, if $a$ is a product of multiplicative graphs, then $x\imp a$ is the product of the factors which are not above $x$.
+
+Wrochna \cite{Wro} proved that every graph without loops and without cycles of length
+$4$ is multiplicative. We call such a graph \emph{admissible} if it is, in addition,
+connected and not bipartite (Definition~\ref{def:adm}); for example, every cycle
+of odd length is admissible. In this paper $a$ is a product of finitely many, and at
+least one, admissible graphs. If one factor lies above another, then the upper one can be omitted without changing the class of the product. So we may write
+\[
+a=A_1\times\dots\times A_k,\qquad k\ge1,
+\]
+where the admissible graphs $A_1,\dots,A_k$ are pairwise incomparable, which means that
+$A_i\not\le A_j$ for $i\ne j$. Since the $A_i$ are multiplicative, their classes, and in particular the number $k$,
+are determined by $a$; and every $k\ge1$ occurs.
+
+\subsection{Results}
+Our first theorem says that the number $k$ is all that the logic can see, and it
+answers the question of decidability for a single interval. Completeness for a complexity class refers to polynomial-time many-one reductions.
+
+\begin{mthm}\label{main:A}
+\begin{enumerate}
+\item For every $k\ge1$, all products $a=A_1\times\dots\times A_k$ of $k$ pairwise
+incomparable admissible graphs have the same logic $\Lg([a,\top])$. We denote it
+by $\Lambda_k$.
+\item $\Lambda_{k+1}\subsetneq\Lambda_k$ for every $k\ge1$.
+\item For every $k\ge1$ the logic $\Lambda_k$ is $\mathrm{PSPACE}$-complete.
+\item The set of the pairs $(\varphi,k)$ with $\varphi\in\Lambda_k$, where $k\ge1$ is
+given in unary notation, is $\mathrm{coNEXPTIME}$-complete.
+\end{enumerate}
+\end{mthm}
+
+
+
+Now we consider all these intervals at once. Let
+$\Li=\bigcap_{k\ge1}\Lambda_k$; by Theorem~\ref{main:A}(1) this is the set of the
+formulas which are valid in $[a,\top]$ for every $a$ as above. It turns out that $\Li$ is
+closely related to a classical object. \emph{Medvedev's logic} $\ML$ is defined by the
+partially ordered sets $M_n$ of the nonempty subsets of $\{1,\dots,n\}$, ordered by
+reverse inclusion: a formula belongs to $\ML$ if, for every $n\ge1$, it is valid in the Heyting algebra
+of the up-sets of $M_n$, where an \emph{up-set} contains with $x$ all $y\ge x$
+(Definition~\ref{def:ml}). We say that a set $\Gamma$ of formulas
+\emph{axiomatizes} a logic $L$ if $L$ is the least logic containing $\Gamma$.
+
+\begin{mthm}\label{main:B}
+We have $\Li\subsetneq\ML$. Let $L$ be a logic with $\Li\subseteq L\subseteq\ML$.
+\begin{enumerate}
+\item $L$ is not recursively enumerable; in particular $L$ is undecidable.
+\item For every $n\ge0$, the logic $L$ is not axiomatized by any set of formulas
+in which only the variables $p_1,\dots,p_n$ occur.
+\end{enumerate}
+\end{mthm}
+
+Each single interval has a
+decidable logic, but it is undecidable whether a formula is valid in all of them.
+The difficulty lies in the number of factors. If $\varphi\notin\Li$, then
+$\varphi$ fails in the intervals above products of $k$ factors for some $k$, and then also for all
+larger numbers, by Theorem~\ref{main:A}(2). But there is no total computable
+function $\beta$ such that $\varphi\notin\Lambda_{\beta(\varphi)}$ for every
+$\varphi\notin\Li$, since together with Theorem~\ref{main:A}(4) such a function
+would decide $\Li$ (Corollary~\ref{cor:pi}). Figure~\ref{fig:logics} shows the position of the logics.
+
+\begin{figure}[ht]
+\begin{tikzpicture}[x=1.5cm,y=.8cm,font=\small,every node/.style={inner sep=3pt}]
+\node (i) at (0,0) {$\Li$};
+\node (d) at (1.5,0) {$\cdots$};
+\node (3) at (2.7,0) {$\Lambda_3$};
+\node (2) at (3.9,0) {$\Lambda_2$};
+\node (1) at (5.4,0) {$\Lambda_1$};
+\node (m) at (2.7,1.1) {$\ML$};
+\draw (i)--(d)--(3)--(2)--(1);
+\draw[very thick] (i)--(m);
+\draw (m)--(1);
+\end{tikzpicture}
+\caption{The logics $\Lambda_k$, $\Li$ and $\ML$. Lines denote proper inclusions,
+the larger logic being on the right. Theorem~\ref{main:B} is about the interval
+drawn as a thick line. For $k\ge2$ the logics $\Lambda_k$ and $\ML$ are
+incomparable (Remark~\ref{rem:pos}).}\label{fig:logics}
+\end{figure}
+
+\subsection{The main idea}
+We translate the question about graphs into one about finite partially ordered sets,
+and then work with these alone. A \emph{frame} is a finite nonempty partially ordered
+set $F$. Its up-sets form a Heyting algebra $\Up(F)$, and a formula is \emph{valid in
+$F$} if it is valid in $\Up(F)$. Every finite distributive lattice with at least two elements is of the form
+$\Up(F)$.
+
+Which frames describe the interval above $a=A_1\times\dots\times A_k$? Given a formula and
+values of its variables, we choose a finite sublattice of $[a,\top]$ which contains $a$, $\top$, the factors $A_i$ and the values of all
+subformulas, and which is closed under the maps $x\mapsto d\imp x$ for all products $d$ of some of the $A_i$. As it contains the values of all subformulas, these values do not change if we compute them in the sublattice. We write it as $\Up(E)$. Since $\top$ is not the join of two smaller
+elements, $E$ has a least element, and the graphs leave three further traces in $E$.
+\begin{itemize}
+\item The negations in $[a,\top]$ are exactly the products of the subfamilies of $A_1,\dots,A_k$, where the empty product is $\top$. This gives $E$
+exactly $k$ maximal elements $m_1,\dots,m_k$, one for each factor. For $x\in E$ let
+$\mu(x)$ be the set of the $i$ with $x\le m_i$.
+\item The disjoint union of the graphs $A_i$, $i\in K$, is again multiplicative. This
+means that, for every nonempty $K\subseteq\{1,\dots,k\}$, there is a greatest element
+$t_K$ among the $x\in E$ with $K\subseteq\mu(x)$.
+\item The product $d$ of the $A_i$ with $i\notin K$ satisfies $d\imp(y\vee z)=(d\imp y)\vee(d\imp z)$ in the interval, essentially because it is connected. This means that, for every $x\in E$ and every nonempty
+$K\subseteq\mu(x)$, there is a least element $s_K(x)$ among the $y\ge x$ with
+$\mu(y)\subseteq K$.
+\end{itemize}
+We take these properties as a definition: $\C_k$ is the class of the frames which have a
+least element and exactly $k$ maximal elements and for which all $t_K$ and $s_K(x)$
+exist (Definition~\ref{def:ck}). For example, $M_k$ belongs to $\C_k$, with
+$t_K=s_K(x)=K$. Theorem~\ref{thm:interval} states that these traces are complete:
+$\Lg([a,\top])$ is exactly the set of the formulas valid in all frames of $\C_k$. The harder part is
+to embed $\Up(E)$, as a Heyting algebra, into the interval for every $E\in\C_k$. For this we use sparse
+graphs, that is, graphs without short cycles, which exist in abundance by results of Erd\H{o}s
+\cite{Erd} and of Ne\v{s}et\v{r}il and Zhu \cite{NZ}.
+
+After this step the graphs disappear, and the remaining results are about the
+classes $\C_k$. Here it is helpful to compare a frame $E\in\C_k$ with $M_k$. In $M_k$ an
+element is determined by the maximal elements above it. In $E$ this need not be so. An important example is the frame $F_4\in\C_2$ with the elements $0<c<m_1$ and $0<m_2$
+(Figure~\ref{fig:frames}), in which only $m_1$ is above $c$, but $c\ne m_1$. It yields a formula which belongs to $\ML$ but not to $\Li$ (Proposition~\ref{prop:f4}). Nevertheless, the elements $t_K$, with the induced order, form a copy of $M_k$ inside $E$.
+
+For the upper bound in Theorem~\ref{main:A}(3) we record which subformulas hold at the elements $s_K(x)$, and we search for witnesses depth first. The other
+arguments exploit the copy of $M_k$.
+
+The lower bound in Theorem~\ref{main:A}(4) and Theorem~\ref{main:B}(1) are proved by means of tilings. A \emph{tile system} consists of a finite nonempty set
+$D$ and two relations $D_h,D_v\subseteq D\times D$. A \emph{torus tiling} is a map $\tau\colon\Z/\ell\Z\times\Z/\ell'\Z\to D$, for some $\ell,\ell'\ge1$, such that
+$(\tau(a,b),\tau(a+1,b))\in D_h$ and $(\tau(a,b),\tau(a,b+1))\in D_v$ for all $a,b$ (Definition~\ref{def:tile}).
+
+For the lower bound we fix
+$\ell=\ell'=2^m$, let the elements $t_K$ stand for the places of the torus, and use the hardness of the tiling problem in which some tiles of
+the first row are prescribed. For Theorem~\ref{main:B}(1) we compute from every tile system a formula which is not in $\ML$ if there is a torus tiling,
+and which is in $\Li$ if there is none (Theorem~\ref{thm:reduction}). This settles all logics between $\Li$ and $\ML$ at once, since the tile systems without a torus tiling do not form a recursively enumerable set \cite{GK}.
+
+For Theorem~\ref{main:B}(2) we consider frames $F$ in which no element $u$ has exactly one immediate successor, that is, exactly one $w>u$ with nothing strictly between $u$ and $w$. The p-morphisms $f$ (Definition~\ref{def:pmor}) from a frame $E\in\C_k$ to $F$ satisfy $f(x)=f(t_{\mu(x)})$ for all $x\in E$ (Proposition~\ref{prop:rigid}). Consequently, if such a frame $F$ has a least element, then all formulas of $\Li$ are valid in $F$ if and only if all formulas of $\ML$ are (Theorem~\ref{thm:same}). The frames which Maksimova, Skvortsov and Shehtman
+\cite{MSS} used for $\ML$ are of this kind, so their argument extends to all these logics.
+
+\subsection{Relation to earlier work}
+We do not know of earlier work on the logics of intervals of $\G$. Sorbi and Terwijn
+\cite{ST} studied the corresponding question for the initial segments of another
+lattice, the Medvedev lattice of computability theory, and one step of our proof is an
+analogue of a result of theirs (Remark~\ref{rem:st}).
+
+The logic $\Lambda_1$ is the logic $\mathsf{KC}$, the least logic containing the weak law of excluded middle
+$\neg p_1\vee\neg\neg p_1$ (Section~\ref{sec:rem}). That it is $\mathrm{PSPACE}$-complete is known
+\cite[Theorem~5]{Sve}, and the same argument gives the lower bound in
+Theorem~\ref{main:A}(3) for all $k$. What is new in part~(3) is the upper bound for $k\ge2$.
+
+For $L=\ML$, both parts of Theorem~\ref{main:B} are known. Part~(2) is the theorem of
+Maksimova, Skvortsov and Shehtman \cite{MSS}. Part~(1) was proved recently by Pawlowski
+\cite{P} and by Almeida and Knudstorp \cite{AK}. We follow their constructions; the new
+point is that the results hold all the way down to $\Li$. For part~(1) this requires
+different formulas, because the formula of a system of tiles which covers no torus must now be
+valid in all frames of the classes $\C_k$, and not only in the frames $M_n$
+(Remark~\ref{rem:ak}).
+
+Ji and Xiao \cite{JX} consider a smaller logic $\YY\subseteq\ML$, which is defined like $\ML$, but with the convex hulls of the nonempty subsets of a finite set of points in $\mathbb R^n$ in place of these subsets (Definition~\ref{def:y}). They show that no logic between $\YY$ and $\ML$ is finitely axiomatizable, and that all logics in a smaller interval are
+undecidable. Their theorems do not apply to $\Li$, since $\YY\not\subseteq\Li$ (Proposition~\ref{prop:f4} and
+Remark~\ref{rem:jx}).
+
+\subsection{Organization}
+Sections~\ref{sec:def} and~\ref{sec:ck} introduce the notions and study the classes $\C_k$, and Section~\ref{sec:intervals} connects these classes with the
+intervals. Sections~\ref{sec:dec}, \ref{sec:undec} and~\ref{sec:axiom} contain the results on complexity, undecidability and axiomatizations. A reader who is
+interested only in the logics may take the classes $\C_k$ as the starting point and omit Section~\ref{sec:intervals}.
+
+\section{Preliminaries}\label{sec:def}
+
+We assume familiarity with partially ordered sets, Heyting algebras,
+graphs, intuitionistic propositional logic and recursive functions. Statements
+called \emph{Facts} are quoted from the literature.
+
+\subsection{Frames, formulas and logics}\label{ssec:frames}
+
+\begin{defi}\label{def:frame}
+A \emph{frame} is a finite nonempty partially ordered set $F$. For
+$x\in F$ let $\up x=\{y\in F:\ y\ge x\}$. An \emph{up-set} of $F$ is a
+subset $U$ with $\up x\subseteq U$ for all $x\in U$; $\Up(F)$ is the set
+of the up-sets of $F$, ordered by inclusion. A nonempty up-set of $F$ is
+regarded as a frame with the induced order. A frame is \emph{rooted} if
+it has a least element.
+\end{defi}
+
+\begin{defi}\label{def:formula}
+\emph{Formulas} are built from the variables $p_1,p_2,\dots$ and $\bot$ by
+$\wedge$, $\vee$ and $\to$; $\neg\varphi$ stands for $\varphi\to\bot$, and the
+empty conjunction is $\bot\to\bot$. Let
+$H$ be a Heyting algebra with least element $0$, greatest element $1$ and
+implication $\imp$. An \emph{assignment} in $H$ is a map $v$ from the
+variables to $H$. It extends to all formulas by interpreting $\bot$,
+$\wedge$, $\vee$, $\to$ as $0$, $\wedge$, $\vee$, $\imp$, and
+$v(\varphi)$ is called the \emph{value} of $\varphi$. The formula $\varphi$ is
+\emph{valid} in $H$ if $v(\varphi)=1$ for all assignments $v$ in $H$;
+otherwise it is \emph{refuted} in $H$. We denote by $\Lg(H)$ the set of the
+formulas valid in $H$.
+\end{defi}
+
+\begin{defi}\label{def:valid}
+For a frame $F$ the set $\Up(F)$ is a Heyting algebra, in which
+$\wedge,\vee$ are $\cap,\cup$ and
+\begin{equation}\label{eq:imp}
+U\imp U'=\{x\in F:\ \up x\cap U\subseteq U'\}.
+\end{equation}
+Assignments in $\Up(F)$ are called assignments in $F$. A formula is
+\emph{valid} in $F$ if it is valid in $\Up(F)$, and \emph{refuted} in $F$
+otherwise; and $\Lg(F)=\Lg(\Up(F))$. We say that
+$\varphi$ \emph{holds at} $x$ under $v$ if $x\in v(\varphi)$.
+\end{defi}
+
+In these terms \eqref{eq:imp} says that $\varphi\to\psi$ holds at $x$ if and only if
+$\psi$ holds at every $y\ge x$ at which $\varphi$ holds. In particular, whether a formula holds at $x$
+depends only on the sets $v(p_n)\cap\up x$.
+
+\begin{defi}\label{def:logic}
+A \emph{logic} is a set of formulas which contains the theorems of
+intuitionistic propositional logic and is closed under modus ponens and
+substitution. A set $\Gamma$ of formulas \emph{axiomatizes} a logic $L$ if
+$L$ is the least logic which contains $\Gamma$. A logic is \emph{finitely axiomatizable} if it is
+axiomatized by a finite set of formulas, and \emph{decidable} if it is a recursive set of
+formulas.
+\end{defi}
+
+For every Heyting algebra $H$ the set $\Lg(H)$ is a logic, and every
+intersection of logics is a logic.
+
+Refutations are transported from one frame to another by the following maps.
+
+\begin{defi}\label{def:pmor}
+Let $F,F'$ be frames. A map $f\colon F\to F'$ is a \emph{p-morphism} if it
+is monotone and for all $x\in F$ and $z\ge f(x)$ there is $y\ge x$ with
+$f(y)=z$ (the \emph{back condition}). We say that $F'$ is an \emph{image}
+of $F$ if there is a p-morphism from $F$ onto $F'$.
+\end{defi}
+
+\begin{fact}[{\cite[Corollaries~2.8(ii) and~2.17]{CZ}}]\label{fact:pm}
+If a frame $F'$ is an image of a nonempty up-set of a frame $F$, then
+$\Lg(F)\subseteq\Lg(F')$.
+\end{fact}
+
+For every rooted frame $F$ a single formula detects whether $F$ arises in this way from a given frame $F'$.
+
+\begin{fact}[Jankov, de Jongh; see {\cite[Proposition~9.41(i)]{CZ}}]\label{fact:jan}
+For every rooted frame $F$ there is a formula $\chi_F$ such that for every
+frame $F'$: $\chi_F\notin\Lg(F')$ if and only if $F$ is an image of a
+nonempty up-set of $F'$.
+\end{fact}
+
+We fix one such formula $\chi_F$ for every rooted frame $F$ and call it the
+\emph{Jankov formula} of $F$. Since $F$ is an image of itself, $\chi_F\notin\Lg(F)$.
+
+\subsection{The classes \texorpdfstring{$\C_k$}{C\_k}}\label{ssec:ck}
+
+For $k\ge1$ let $[k]=\{1,\dots,k\}$, and for a set $X$ let $\PP(X)$ be the
+set of the nonempty subsets of $X$. The following definition is the central one of the paper. Its
+origin in the intervals of $\G$ was described in the introduction, and
+Figure~\ref{fig:frames} shows examples.
+
+\begin{defi}\label{def:ck}
+Let $k\ge1$, and let $E$ be a rooted frame with exactly $k$ maximal
+elements, enumerated as $m_1,\dots,m_k$. For $x\in E$ let
+\[
+\mu(x)=\{i\in[k]:\ x\le m_i\}\in\PP([k]).
+\]
+The class $\C_k$ consists of the frames $E$ of this kind such that
+\begin{enumerate}
+\item[(C1)] for every $K\in\PP([k])$ the set $\{x\in E:\
+K\subseteq\mu(x)\}$ has a greatest element, denoted by $t_K$, and
+\item[(C2)] for every $x\in E$ and every $K\in\PP(\mu(x))$ the set
+$\{y\ge x:\ \mu(y)\subseteq K\}$ has a least element, denoted by $s_K(x)$.
+\end{enumerate}
+These conditions do not depend on the enumeration. We let
+\[
+\Lambda_k=\bigcap_{E\in\C_k}\Lg(E),\qquad
+\Li=\bigcap_{k\ge1}\Lambda_k .
+\]
+\end{defi}
+
+The sets $\Lambda_k$ and $\Li$ are logics. That $\Lambda_k$ is the logic of the
+intervals in Theorem~\ref{main:A} will be proved in Theorem~\ref{thm:interval}; until then
+the letter refers to Definition~\ref{def:ck}. For $k=1$ the conditions hold automatically: we have $\mu(x)=\{1\}$ for all $x$,
+so that $t_{\{1\}}=m_1$ and $s_{\{1\}}(x)=x$. Thus $\C_1$ consists of the frames with a least and a
+greatest element.
+
+\begin{defi}\label{def:ml}
+For $n\ge1$ let $M_n$ be the frame of the nonempty subsets of $[n]$,
+ordered by reverse inclusion: $X\le X'$ if and only if $X\supseteq X'$.
+\emph{Medvedev's logic} is $\ML=\bigcap_{n\ge1}\Lg(M_n)$. For a finite
+nonempty set $\Omega$ the frame $M_\Omega$ is defined in the same way with
+$\Omega$ in place of $[n]$; if $\Omega$ has $n$ elements, it is isomorphic
+to $M_n$.
+\end{defi}
+
+\begin{defi}\label{def:f4}
+$F_4$ is the frame with the four elements $0,c,m_1,m_2$ and the order
+generated by $0<c<m_1$ and $0<m_2$.
+\end{defi}
+
+\begin{figure}[ht]
+\begin{tikzpicture}[x=1.05cm,y=.88cm,font=\small,every node/.style={inner sep=2pt}]
+\begin{scope}
+\node (0) at (1,0) {$0$};
+\node (s) at (0,1.2) {$s_{\{1\}}(0)$};
+\node (t) at (1.6,1.2) {$t_{\{1,2\}}$};
+\node (a) at (0,2.4) {$m_1$};
+\node (b) at (2,2.4) {$m_2$};
+\draw (0)--(s)--(a) (0)--(t)--(a) (t)--(b);
+\node at (1,-.7) {a frame in $\C_2$};
+\end{scope}
+\begin{scope}[xshift=4.3cm]
+\node (0) at (.8,0) {$0$};
+\node (c) at (0,1.2) {$c$};
+\node (a) at (0,2.4) {$m_1$};
+\node (b) at (1.6,2.4) {$m_2$};
+\draw (0)--(c)--(a) (0)--(b);
+\node at (.8,-.7) {$F_4$};
+\end{scope}
+\begin{scope}[xshift=8cm]
+\node (0) at (1.6,0) {$\{1,2,3\}$};
+\node (x) at (0,1.2) {$\{1,2\}$};
+\node (y) at (1.6,1.2) {$\{1,3\}$};
+\node (z) at (3.2,1.2) {$\{2,3\}$};
+\node (a) at (0,2.4) {$\{1\}$};
+\node (b) at (1.6,2.4) {$\{2\}$};
+\node (c) at (3.2,2.4) {$\{3\}$};
+\draw (0)--(x) (0)--(y) (0)--(z) (x)--(a) (x)--(b) (y)--(a) (y)--(c)
+(z)--(b) (z)--(c);
+\node at (1.6,-.7) {$M_3$};
+\end{scope}
+\end{tikzpicture}
+\caption{Three frames; larger elements are drawn higher. In $F_4$ we have
+$s_{\{1\}}(0)=c$ and $t_{\{1,2\}}=0$. In $M_3$ we have $t_K=K$, and
+$s_K(X)=K$ for $\emptyset\ne K\subseteq X$.}\label{fig:frames}
+\end{figure}
+
+\subsection{Graphs}\label{ssec:graphs}
+
+\begin{defi}\label{def:graph}
+\emph{Graphs} are finite, nonempty and undirected, without multiple edges;
+loops are allowed. The \emph{product} $G\times G'$ has the pairs of
+vertices as vertices, and $(u,u')$, $(w,w')$ are adjacent if $u,w$ are
+adjacent in $G$ and $u',w'$ are adjacent in $G'$; $G+G'$ is the disjoint
+union. The graph $G'^{\,G}$ has all maps from the vertices of $G$ to the
+vertices of $G'$ as vertices, $f$ and $g$ being adjacent if $f(u)$ and
+$g(w)$ are adjacent in $G'$ for all adjacent $u,w$ in $G$. We write
+$G\to G'$ if there is a homomorphism from $G$ to $G'$, that is, a map of
+the vertices which preserves adjacency. Cycles have length at least $3$.
+\end{defi}
+
+\begin{defi}\label{def:order}
+Two graphs $G,G'$ are \emph{equivalent} if $G\to G'$ and $G'\to G$. $\G$ is
+the set of the equivalence classes, ordered by $G\le G'$ if and only if
+$G\to G'$. We denote a graph and its class by the same letter. Graphs
+$G,G'$ are \emph{incomparable} if $G\not\to G'$ and $G'\not\to G$.
+\end{defi}
+
+\begin{fact}[{\cite{DS}, \cite[Proposition~3.1.4]{Fon}}]\label{fact:heyting}
+$\G$ is a Heyting algebra with the operations $G\wedge G'=G\times G'$,
+$G\vee G'=G+G'$ and $G\imp G'=G'^{\,G}$. Its least element $\bot$ is the
+class of the graphs without edges, and its greatest element $\top$ is the
+class of the graphs with a loop.
+\end{fact}
+
+\begin{defi}\label{def:interval}
+For $a\in\G$ the \emph{interval} $[a,\top]=\{x\in\G:\ x\ge a\}$ is a
+Heyting algebra with the operations $\wedge,\vee,\imp$ of $\G$ and the
+least element $a$. The \emph{logic of the interval} is $\Lg([a,\top])$.
+\end{defi}
+
+
+
+\begin{defi}\label{def:adm}
+A graph is \emph{square-free} if it has no loops and no subgraph isomorphic
+to the cycle of length $4$. A graph is \emph{admissible} if it is
+square-free, connected and not bipartite. An
+\emph{antichain of admissible graphs} is a finite sequence
+$A_1,\dots,A_k$, $k\ge1$, of admissible graphs which are pairwise
+incomparable.
+\end{defi}
+
+We write $K_n$ for the complete graph without loops with $n$ vertices. For example, $K_3$
+is admissible, and so is every other cycle of odd length.
+
+We quote three facts on graphs. The first gives the simple formula for implications which was mentioned in the introduction, and the other two provide the sparse graphs which we need in Section~\ref{ssec:real}.
+
+\begin{fact}[Wrochna \cite{Wro}]\label{fact:mult}
+Every square-free graph $A$ is \emph{multiplicative}: for all graphs
+$G,G'$, if $G\times G'\to A$, then $G\to A$ or $G'\to A$.
+\end{fact}
+
+\begin{fact}[Erd\H{o}s {\cite[p.~35]{Erd}}]\label{fact:erd}
+For all $c,l\ge1$ there is a graph without loops and without cycles of
+length at most $l$ whose chromatic number is greater than $c$.
+\end{fact}
+
+
+\begin{fact}[Ne\v{s}et\v{r}il and Zhu \cite{NZ}]\label{fact:nz}
+For every graph $G$ and all $c,l\ge1$ there is a graph $G_0$ without
+cycles of length at most $l$ such that $G_0\to G$ and, for every graph
+$G'$ with at most $c$ vertices, $G_0\to G'$ if and only if $G\to G'$.
+\end{fact}
+
+If $G$ has no loops in Fact~\ref{fact:nz}, then $G_0$ has no loops,
+because $G_0\to G$. Facts~\ref{fact:mult} and~\ref{fact:nz} are stated in \cite{Wro} and \cite{NZ}
+for graphs without loops, but they extend immediately to our setting. In
+Fact~\ref{fact:mult}, if $G$ has a loop at $u$, then $w\mapsto(u,w)$ is a
+homomorphism $G'\to G\times G'$, so $G'\to A$; similarly for $G'$. In
+Fact~\ref{fact:nz}, if $G$ has a loop, let $G_0$ be a single vertex with a
+loop; and if $G'$ has a loop, then $G_0\to G'$ and $G\to G'$ hold.
+
+\section{Frames of the classes \texorpdfstring{$\C_k$}{C\_k}}\label{sec:ck}
+
+Graphs play no role in this section. We first
+collect the rules for calculating with $t_K$ and $s_K(x)$. Then we show that the classes are closed under some
+simple constructions, which gives $\Lambda_{k+1}\subseteq\Lambda_k$, and characterize the rooted
+frames in which all formulas of $\Lambda_k$ are valid. Finally we compare $\Li$ with $\ML$.
+
+\subsection{The elements \texorpdfstring{$t_K$}{t\_K} and
+\texorpdfstring{$s_K(x)$}{s\_K(x)}}\label{ssec:ts}
+
+The element $t_K$ is the greatest element which lies below all $m_i$ with $i\in K$, and $s_K(x)$ is
+the first element above $x$ from which only maximal elements $m_i$ with $i\in K$ can be reached. The next lemma shows that in both cases
+exactly the $m_i$ with $i\in K$ lie above. It will be used throughout.
+
+\begin{lem}\label{lem:ts}
+Let $E\in\C_k$, $x,y\in E$ and $K\in\PP(\mu(x))$.
+\begin{enumerate}
+\item If $x\le y$, then $\mu(y)\subseteq\mu(x)$.
+\item $x\le s_K(x)$ and $\mu(s_K(x))=K$; and $s_K(x)=x$ if $\mu(x)=K$.
+\item If $x\le y$, $K'\in\PP(\mu(y))$ and $K'\subseteq K$, then
+$s_K(x)\le s_{K'}(y)$.
+\item If $K'\in\PP(K)$, then $s_{K'}(s_K(x))=s_{K'}(x)$.
+\item $\mu(t_{K'})=K'$ for every $K'\in\PP([k])$; and $z\le t_{K'}$ if and only if
+$K'\subseteq\mu(z)$, for every $z\in E$.
+\item If $K',K''\in\PP([k])$, then $t_{K'}\le t_{K''}$ if and only if
+$K''\subseteq K'$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) is clear.
+
+(2) Let $S=\{z\ge x:\ \mu(z)\subseteq K\}$, so that $s_K(x)$ is the least
+element of $S$. For $i\in K$ we have $x\le m_i$ and $\mu(m_i)=\{i\}$, so
+$m_i\in S$ and $s_K(x)\le m_i$. Hence $K\subseteq\mu(s_K(x))\subseteq K$.
+If $\mu(x)=K$, then $x$ is the least element of $S$.
+
+(3) We have $s_{K'}(y)\ge y\ge x$ and $\mu(s_{K'}(y))=K'\subseteq K$.
+
+(4) By (2), $K'\subseteq\mu(s_K(x))$. By (3), applied to $x\le s_K(x)$ and
+$K'\subseteq K'$, we have $s_{K'}(x)\le s_{K'}(s_K(x))$. Conversely
+$s_K(x)\le s_{K'}(x)$ by (3), and $\mu(s_{K'}(x))=K'$; so
+$s_{K'}(s_K(x))\le s_{K'}(x)$.
+
+(5) By the definition of $t_{K'}$ we have $K'\subseteq\mu(t_{K'})$. By (2),
+$\mu(s_{K'}(t_{K'}))=K'$, so $s_{K'}(t_{K'})\le t_{K'}$. Hence $s_{K'}(t_{K'})=t_{K'}$ and
+$\mu(t_{K'})=K'$. If $z\le t_{K'}$, then $K'=\mu(t_{K'})\subseteq\mu(z)$ by (1); the
+converse is the definition of $t_{K'}$.
+
+(6) By (5), $t_{K'}\le t_{K''}$ if and only if $K''\subseteq\mu(t_{K'})=K'$.
+\end{proof}
+
+\subsection{Constructions}\label{ssec:constr}
+
+\begin{lem}\label{lem:mn}
+$M_n\in\C_n$ for every $n\ge1$; with $m_i=\{i\}$ we have $\mu(X)=X$,
+$t_K=K$, and $s_K(X)=K$ for $X\in M_n$ and $K\in\PP(X)$. The frame $F_4$
+belongs to $\C_2$.
+\end{lem}
+\begin{proof}
+The least element of $M_n$ is $[n]$, and the maximal elements are the sets
+$\{i\}$. We have $X\le\{i\}$ if and only if $i\in X$; so $\mu(X)=X$. The
+sets in (C1) and (C2) are $\{X:\ K\subseteq X\}$ and
+$\{X'\in\PP(X):\ X'\subseteq K\}$; the first has the greatest element
+$K$, and the second, for $K\subseteq X$, the least element $K$.
+
+In $F_4$ we have $\mu(0)=\{1,2\}$, $\mu(c)=\mu(m_1)=\{1\}$ and
+$\mu(m_2)=\{2\}$. So (C1) holds with $t_{\{1,2\}}=0$, $t_{\{1\}}=m_1$ and
+$t_{\{2\}}=m_2$, and (C2) holds with $s_{\{1\}}(0)=c$,
+$s_{\{2\}}(0)=m_2$ and $s_{\mu(x)}(x)=x$ for all $x$.
+\end{proof}
+
+Passing to the elements above a given one does not lead out of the classes.
+
+\begin{lem}\label{lem:above}
+Let $E\in\C_k$ and $x\in E$, and let $j$ be the number of elements of
+$\mu(x)$. Then $\up x\in\C_j$.
+\end{lem}
+\begin{proof}
+The least element of $\up x$ is $x$, and its maximal elements are the
+$m_i$ with $i\in\mu(x)$. For $y\in\up x$ we have $\mu(y)\subseteq\mu(x)$;
+so the set $\mu(y)$ is the same for $E$ and for $\up x$, up to the
+enumeration. For $K\in\PP(\mu(x))$ we have $x\le t_K$, so $t_K$ is the
+greatest element of $\{y\in\up x:\ K\subseteq\mu(y)\}$. For $y\in\up x$
+the set in (C2) is the same for $E$ and for $\up x$.
+\end{proof}
+
+Conversely, we can add a maximal element. The idea is to put a second copy of $E$ below the first one and to let
+the new maximal element be above the second copy only.
+
+\begin{lem}\label{lem:ext}
+Let $E\in\C_j$. There is a frame $E^{+}\in\C_{j+1}$ which has an up-set
+isomorphic to $E$.
+\end{lem}
+\begin{proof}
+Let $E^{+}$ consist of the elements $x^1$ and $x^0$ for $x\in E$ and one
+further element $m$, with the following order: for $x,y\in E$,
+\[
+x^1\le y^1,\quad x^0\le y^1,\quad x^0\le y^0\quad
+\text{if and only if } x\le y;\qquad x^0\le m,\quad m\le m;
+\]
+and there are no other relations. This is a partial order. (Let $E^{*}$ be
+$E$ with a new greatest element $*$. Then $E^{+}$ is
+$(E^{*}\times\{0<1\})\setminus\{(*,1)\}$, where $x^l=(x,l)$ and
+$m=(*,0)$.) The set $\{x^1:\ x\in E\}$ is an up-set isomorphic to $E$. If
+$r$ is the least element of $E$, then $r^0$ is the least element of
+$E^{+}$. The maximal elements are $m_1^1,\dots,m_j^1$ and $m$; we
+enumerate them in this order. With $\mu$ formed in $E$ and $\mu^{+}$ in
+$E^{+}$ we have
+\[
+\mu^{+}(x^1)=\mu(x),\qquad\mu^{+}(x^0)=\mu(x)\cup\{j+1\},\qquad
+\mu^{+}(m)=\{j+1\}.
+\]
+
+(C1) Let $K\in\PP([j+1])$ and $K_0=K\cap[j]$. If $K_0=\emptyset$, then
+$K=\{j+1\}$ and the elements $z$ with $K\subseteq\mu^{+}(z)$ are $m$ and
+the $x^0$; the greatest one is $m$. Let $K_0\ne\emptyset$. If
+$j+1\in K$, then the elements with $K\subseteq\mu^{+}(z)$ are the $x^0$
+with $K_0\subseteq\mu(x)$, and $(t_{K_0})^0$ is the greatest one. If
+$j+1\notin K$, they are the $x^0$ and the $x^1$ with
+$K_0\subseteq\mu(x)$, and $(t_{K_0})^1$ is the greatest one.
+
+(C2) Let $z\in E^{+}$, $K\in\PP(\mu^{+}(z))$ and $K_0=K\cap[j]$. If $z=m$,
+then $m$ is the only element above $z$. If $z=x^1$, then
+$j+1\notin K$, the elements $w\ge z$ with $\mu^{+}(w)\subseteq K$ are the
+$y^1$ with $y\ge x$ and $\mu(y)\subseteq K$, and the least one is
+$(s_K(x))^1$. Let $z=x^0$. If $K_0=\emptyset$, then
+$K=\{j+1\}$, and $m$ is the only element above $z$ with
+$\mu^{+}(m)\subseteq K$. Let $K_0\ne\emptyset$; then $K_0\subseteq\mu(x)$.
+If $j+1\notin K$, the elements in question are the $y^1$ with $y\ge x$ and
+$\mu(y)\subseteq K_0$, and the least one is $(s_{K_0}(x))^1$. If
+$j+1\in K$, they are the $y^0$ and $y^1$ with $y\ge x$ and
+$\mu(y)\subseteq K_0$, and $m$; the least one is $(s_{K_0}(x))^0$.
+\end{proof}
+
+\subsection{Rooted frames which validate
+\texorpdfstring{$\Lambda_k$}{Lambda\_k}}\label{ssec:images}
+
+With these constructions we can say which rooted frames validate all formulas of $\Lambda_k$: they are the
+images of the frames in $\C_1,\dots,\C_k$. The proof rests on the Jankov formulas.
+
+\begin{lem}\label{lem:rooted}
+Let the rooted frame $F$ be an image of a nonempty up-set of a frame $F'$.
+Then $F$ is an image of $\up x$ for some $x\in F'$.
+\end{lem}
+\begin{proof}
+Let $f$ be a p-morphism from an up-set $U$ of $F'$ onto $F$, and let
+$x\in U$ be such that $f(x)$ is the least element of $F$. The restriction
+of $f$ to $\up x\subseteq U$ is a p-morphism, and by the back condition for
+$x$ it is onto.
+\end{proof}
+
+\begin{prop}\label{prop:valid}
+\begin{enumerate}
+\item $\Lambda_k\subseteq\Lambda_j$ for $1\le j\le k$.
+\item Let $F$ be a rooted frame and $k\ge1$. Then
+$\Lambda_k\subseteq\Lg(F)$ if and only if $F$ is an image of a frame which
+belongs to $\C_j$ for some $j\le k$.
+\item Let $F$ be a rooted frame. Then $\Li\subseteq\Lg(F)$ if and only if
+$F$ is an image of a frame which belongs to $\C_j$ for some $j\ge1$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) It suffices to treat $k=j+1$. Let $E\in\C_j$, and let $E^{+}$ be as in
+Lemma~\ref{lem:ext}. By Fact~\ref{fact:pm},
+$\Lambda_{j+1}\subseteq\Lg(E^{+})\subseteq\Lg(E)$.
+
+(2) If $F$ is an image of $E\in\C_j$ with $j\le k$, then
+$\Lambda_k\subseteq\Lambda_j\subseteq\Lg(E)\subseteq\Lg(F)$ by (1) and
+Fact~\ref{fact:pm}. Conversely let $\Lambda_k\subseteq\Lg(F)$. As
+$\chi_F\notin\Lg(F)$, there is $E\in\C_k$ with $\chi_F\notin\Lg(E)$. By
+Fact~\ref{fact:jan} and Lemma~\ref{lem:rooted}, $F$ is an image of $\up x$
+for some $x\in E$, and $\up x\in\C_j$ for some $j\le k$ by
+Lemma~\ref{lem:above}.
+
+(3) If $F$ is an image of $E\in\C_j$, then
+$\Li\subseteq\Lambda_j\subseteq\Lg(F)$. Conversely, if $\Li\subseteq\Lg(F)$,
+then $\chi_F\notin\Lambda_k$ for some $k$, and we conclude as in (2).
+\end{proof}
+
+\subsection{The position of the logics
+\texorpdfstring{$\Lambda_k$}{Lambda\_k} and
+\texorpdfstring{$\Li$}{Lambda\_infinity}}\label{ssec:position}
+
+The logics $\Lambda_k$ are separated by the number of maximal elements.
+
+\begin{prop}\label{prop:strict}
+Let $k\ge1$. The formula $\chi_{M_{k+1}}$ belongs to $\Lambda_k$ and
+belongs neither to $\Lambda_{k+1}$ nor to $\ML$. Hence
+$\Lambda_{k+1}\subsetneq\Lambda_k$ and $\Lambda_k\not\subseteq\ML$.
+\end{prop}
+\begin{proof}
+A p-morphism maps maximal elements to maximal elements: if $x$ is maximal
+and $z\ge f(x)$, then $z=f(x)$ by the back condition. If $f$ is moreover
+onto, then every maximal element of the image is the value of a maximal
+element: for $z=f(x)$ maximal take a maximal $y\ge x$; then
+$f(y)\ge z$, so $f(y)=z$. So an image of a frame of $\C_j$ has at most $j$
+maximal elements, and $M_{k+1}$ is not an image of a frame of $\C_j$ with
+$j\le k$.
+
+If $\chi_{M_{k+1}}\notin\Lambda_k$, then, as in the proof of
+Proposition~\ref{prop:valid}(2), $M_{k+1}$ would be such an image. So
+$\chi_{M_{k+1}}\in\Lambda_k$. As $\chi_{M_{k+1}}\notin\Lg(M_{k+1})$ and
+$M_{k+1}\in\C_{k+1}$ by Lemma~\ref{lem:mn}, the formula belongs neither to
+$\Lambda_{k+1}$ nor to $\ML$. The inclusion
+$\Lambda_{k+1}\subseteq\Lambda_k$ is Proposition~\ref{prop:valid}(1).
+\end{proof}
+
+The frame $F_4$ separates $\Li$ from $\ML$. We show slightly more, namely that $\chi_{F_4}$ belongs to
+the logic $\YY$ of Ji and Xiao, which was mentioned in the introduction.
+
+\begin{defi}[\cite{JX}]\label{def:y}
+For a finite nonempty set $S\subseteq\mathbb R^n$, $n\ge1$, let $Y_S$ be
+the frame of the convex hulls $\conv(X)$ of the nonempty subsets $X$ of
+$S$, ordered by reverse inclusion. The logic $\YY$ is the intersection of
+the logics $\Lg(Y_S)$ for all such $S$ and all $n$.
+\end{defi}
+
+\begin{prop}\label{prop:f4}
+The formula $\chi_{F_4}$ belongs to $\ML$ and to $\YY$, and not to $\Li$.
+Hence $\Li\subsetneq\ML$ and $\YY\not\subseteq\Li$.
+\end{prop}
+\begin{proof}
+By Lemma~\ref{lem:mn}, $F_4\in\C_2$; so $\chi_{F_4}\notin\Lambda_2$ and
+$\chi_{F_4}\notin\Li$. By the same lemma $M_n\in\C_n$, so
+$\Li\subseteq\ML$.
+
+We show $\chi_{F_4}\in\YY$. The idea is to consider two points with the values $m_1$ and
+$m_2$ which are as close as possible. No other point lies on the segment between them, and so nothing can have the value $c$.
+
+Suppose that $\chi_{F_4}\notin\Lg(Y_S)$ for a
+finite nonempty set $S\subseteq\mathbb R^n$. By Fact~\ref{fact:jan} and
+Lemma~\ref{lem:rooted} there are an element $B$ of $Y_S$ and a
+p-morphism $f$ from $\up B$ onto $F_4$. Let $S'=S\cap B$. For every
+$a\in S'$ the element $\{a\}$ of $\up B$ is maximal, so $f(\{a\})$ is $m_1$
+or $m_2$. Both values occur: for $l=1,2$ choose $B_l\in\up B$ with
+$f(B_l)=m_l$; then $B_l$ contains a point $a\in S'$, and
+$f(\{a\})\ge m_l$.
+
+Choose $a,b\in S'$ with $f(\{a\})=m_1$ and
+$f(\{b\})=m_2$ and with the smallest possible Euclidean distance. The
+segment $B'=\conv(\{a,b\})$ contains no other point $d$ of $S'$, because
+one of the pairs $a,d$ and $d,b$ would have the values $m_1,m_2$ and a
+smaller distance. So the elements of $Y_S$ above $B'$ are $B'$, $\{a\}$
+and $\{b\}$. As $f(B')\le m_1$ and $f(B')\le m_2$, we have $f(B')=0$. By
+the back condition one of $B',\{a\},\{b\}$ has the value $c$, a
+contradiction.
+
+Finally $\YY\subseteq\ML$: if $S$ is the set of the vertices of a simplex
+of dimension $n-1$, then the frame $Y_S$ is isomorphic to $M_n$. (For
+$n=1$ let $S$ be a single point.) So $\chi_{F_4}\in\ML$.
+\end{proof}
+
+\begin{rem}\label{rem:jx}
+In Proposition~\ref{prop:f4} the comparison with $\Li$ is new. The
+inclusion $\YY\subseteq\ML$ is a part of \cite[Theorem~27]{JX}, and
+$\chi_{F_4}\in\YY$ also follows from \cite[Theorem~21]{JX} together with a
+result of Adam-Day, Bezhanishvili, Gabelaia and Marra quoted there as
+Lemma~19; our proof is direct.
+
+Ji and Xiao \cite{JX} show that no logic $L$ with
+$\YY\subseteq L\subseteq\ML$ is finitely axiomatizable
+\cite[Theorem~34]{JX}, and that all logics between $\YY'$ and $\ML$ are undecidable
+\cite[Theorem~44]{JX}, where $\YY'$ is a logic with
+$\YY\subseteq\YY'\subseteq\ML$ \cite[Definition~39 and Lemma~40]{JX}. By Proposition~\ref{prop:f4}, $\Li$ is in neither interval.
+\end{rem}
+
+\begin{rem}\label{rem:pos}
+The remaining statements in Figure~\ref{fig:logics} concern $\ML$ and the logics $\Lambda_k$. A frame with a least and a
+greatest element is an image of some $M_l$ by \cite[Lemmas~4 and~5]{MSS}; so
+$\ML\subseteq\Lambda_1$ by Fact~\ref{fact:pm}. By Proposition~\ref{prop:strict},
+$\Lambda_k\not\subseteq\ML$ for every $k\ge1$. Finally let $k\ge2$. As
+$F_4\in\C_2$, the formula $\chi_{F_4}$ is not in $\Lambda_2\supseteq\Lambda_k$,
+whereas $\chi_{F_4}\in\ML$; so $\ML\not\subseteq\Lambda_k$.
+\end{rem}
+
+\section{The intervals and the classes
+\texorpdfstring{$\C_k$}{C\_k}}\label{sec:intervals}
+
+In this section we return to graphs and prove that $\Lg([A_1\times\dots\times A_k,\top])=
+\Lambda_k$ for every antichain $A_1,\dots,A_k$ of admissible graphs
+(Theorem~\ref{thm:interval}).
+
+For the inclusion $\subseteq$ we have to find every frame $E\in\C_k$ in the interval, at least up to a
+p-morphism. This takes three steps. In Section~\ref{ssec:products} we suppose that a finite partially ordered set $P$ is
+represented by admissible graphs, and we embed the up-sets of a certain frame $F_{P,U_0}$ into an
+interval. In Section~\ref{ssec:real} we show that every $P$ can be represented, even with prescribed
+graphs at some of its maximal elements; these will be the given factors $A_1,\dots,A_k$. In
+Section~\ref{ssec:image} we choose $P$, depending on $E$, in such a way that $E$ is an image of $F_{P,U_0}$. The inclusion
+$\supseteq$ is proved in Section~\ref{ssec:thm}. There we approximate the interval by a finite
+sublattice and check that the corresponding frame belongs to $\C_k$.
+
+\subsection{Products of admissible graphs}\label{ssec:products}
+
+\begin{defi}\label{def:prime}
+An element $d$ of a lattice is \emph{join-prime} if $d\le x\vee y$ implies
+$d\le x$ or $d\le y$, and \emph{meet-prime} if $x\wedge y\le d$ implies
+$x\le d$ or $y\le d$.
+\end{defi}
+
+By Fact~\ref{fact:mult} the class of a square-free graph is meet-prime in
+$\G$. A graph with an edge admits a homomorphism from $K_2$, and exactly the bipartite graphs admit a homomorphism to $K_2$.
+
+\begin{lem}\label{lem:conn}
+\begin{enumerate}
+\item The class of a connected graph is join-prime in $\G$.
+\item If $G,G'$ are connected, not bipartite and without loops, then so is
+$G\times G'$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) The image of a connected graph under a homomorphism to $G+G'$ is
+contained in $G$ or in $G'$.
+
+(2) A loop of $G\times G'$ gives a loop of $G$. As $G$ is connected and not
+bipartite, every vertex of $G$ lies on a closed walk of length $2$ and on a
+closed walk of odd length; so two vertices of $G$ are joined by walks of
+every sufficiently large length. The
+same holds for $G'$. Hence two vertices of $G\times G'$ are joined by a
+walk. Closed walks of odd lengths $l,l'$ in $G,G'$ give, by repetition, a
+closed walk of the odd length $ll'$ in $G\times G'$.
+\end{proof}
+
+In every Heyting algebra
+$(d\imp y)\vee(d\imp z)\le d\imp(y\vee z)$. For the products $d$ considered here and for $y,z\ne\bot$ the two sides are equal; this is the property behind (C2).
+
+\begin{lem}\label{lem:dist}
+Let $d$ be a connected, not bipartite graph without loops, or $d=\top$, and
+let $y,z\in\G$ be different from $\bot$. Then
+$d\imp(y\vee z)=(d\imp y)\vee(d\imp z)$.
+\end{lem}
+\begin{proof}
+This is clear for $d=\top$. In general $\ge$ holds in every Heyting
+algebra. For $\le$ let $G$ be a connected component of a graph in the class
+$d\imp(y\vee z)$; then $G\times d\le y\vee z$, and we have to show
+$G\le(d\imp y)\vee(d\imp z)$. If $G$ has a loop, then
+$d\le G\times d\le y\vee z$; so $d\le y$ or $d\le z$ by
+Lemma~\ref{lem:conn}(1), and $d\imp y=\top$ or $d\imp z=\top$. If $G$ is
+bipartite, then $G\le K_2\le y\le d\imp y$. Otherwise $G\times d$ is
+connected by Lemma~\ref{lem:conn}(2), so $G\times d\le y$ or
+$G\times d\le z$, that is, $G\le d\imp y$ or $G\le d\imp z$.
+\end{proof}
+
+\begin{defi}\label{def:rep}
+Let $P$ be a finite partially ordered set. A \emph{representation} of $P$
+is a family $(A_i)_{i\in P}$ of admissible graphs such that, for all
+$i,j\in P$, $A_i\to A_j$ if and only if $i\le j$. For $V\subseteq P$ we
+write $a_V=\prod_{i\in V}A_i$ and $a_\emptyset=\top$.
+\end{defi}
+
+An antichain $A_1,\dots,A_k$ of admissible graphs is the same as a
+representation of the set $[k]$, ordered by equality.
+
+\begin{lem}\label{lem:prod}
+Let $(A_i)_{i\in P}$ be a representation of $P$, and let $U,V\subseteq P$.
+\begin{enumerate}
+\item $a_V$ is join-prime and different from $\bot$; for $V\ne\emptyset$ it
+is the class of a connected, not bipartite graph without loops.
+\item For $x\in\G$ we have $x\imp a_V=a_{V'}$ with
+$V'=\{i\in V:\ x\not\le A_i\}$.
+\item If $U$ is an up-set, then $a_U\le a_V$ if and only if
+$V\subseteq U$. If $U$ is the least up-set which contains $V$, then
+$a_V=a_U$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) follows from Lemma~\ref{lem:conn}; the class $\top$ contains the graph
+with one vertex and a loop, which is connected.
+
+(2) If $x\le A_i$, then $x\imp A_i=\top$. Otherwise let $w=x\imp A_i$. From
+$w\wedge x\le A_i$ and Fact~\ref{fact:mult} we get $w\le A_i$, and
+$A_i\le w$ always holds; so $w=A_i$. Now
+$x\imp\bigwedge_{i\in V}A_i=\bigwedge_{i\in V}(x\imp A_i)$.
+
+(3) If $V\subseteq U$, then $a_U\le a_V$. Conversely let $a_U\le a_V$ and
+$i\in V$. Then $a_U\le A_i$, so $U\ne\emptyset$ because $A_i$ has no loops,
+and by Fact~\ref{fact:mult} there is $j\in U$ with $A_j\le A_i$, that is,
+$j\le i$; so $i\in U$. For the second statement $a_U\le a_V$ is clear, and
+$a_V\le a_U$ holds because for every $j\in U$ there is $i\in V$ with
+$i\le j$, so that $a_V\le A_i\le A_j$.
+\end{proof}
+
+So the products $a_U$ of a representation, for up-sets $U$, are ordered by reverse inclusion of the sets $U$, and they are closed under
+$\wedge$ and $\imp$. Let $a$ be one of them. The products $a_U\not\le a$, taken in the reversed order, form the frame which we need. They do not
+lie in $[a,\top]$ in general, but the elements $a\vee a_U$ do, and the joins of these will give the embedding.
+
+\begin{defi}\label{def:fpu}
+Let $P$ be a finite partially ordered set and $U_0$ a nonempty up-set of
+$P$. Then $F_{P,U_0}$ is the frame of the up-sets $U$ of $P$ with
+$U_0\not\subseteq U$, ordered by inclusion. Its least element is
+$\emptyset$.
+\end{defi}
+
+For the set $[k]$, ordered by equality, $U\mapsto[k]\setminus U$ is an
+isomorphism from $F_{[k],[k]}$ onto $M_k$.
+
+\begin{prop}\label{prop:embed}
+Let $(A_i)_{i\in P}$ be a representation of $P$, let $U_0$ be a nonempty
+up-set of $P$ and $a=a_{U_0}$. Then
+\[
+\Phi\colon\Up(F_{P,U_0})\to[a,\top],\qquad
+\Phi(\mathcal U)=a\vee\bigvee_{U\in\mathcal U}a_U,
+\]
+is an injective homomorphism of Heyting algebras. In particular
+$\Lg([a,\top])\subseteq\Lg(F_{P,U_0})$.
+\end{prop}
+\begin{proof}
+Let $F=F_{P,U_0}$ and $\mathcal U,\mathcal V\in\Up(F)$. We use
+Lemma~\ref{lem:prod}(3) without mention; in particular, for an up-set $U$
+of $P$, $a_U\le a$ if and only if $U_0\subseteq U$, that is, if and only if
+$U\notin F$.
+
+\emph{Order.} $\Phi$ is monotone. Let $\Phi(\mathcal U)\le\Phi(\mathcal V)$
+and $U\in\mathcal U$. As $a_U$ is join-prime and $a_U\not\le a$, there is
+$V\in\mathcal V$ with $a_U\le a_V$, that is, $V\subseteq U$. So
+$U\in\mathcal V$. Hence $\Phi(\mathcal U)\le\Phi(\mathcal V)$ if and only if
+$\mathcal U\subseteq\mathcal V$, and $\Phi$ is injective.
+
+\emph{Lattice operations.} We have $\Phi(\emptyset)=a$, and
+$\Phi(F)=\top$ because $\emptyset\in F$ and $a_\emptyset=\top$. Clearly
+$\Phi(\mathcal U\cup\mathcal V)=\Phi(\mathcal U)\vee\Phi(\mathcal V)$. By
+distributivity $\Phi(\mathcal U)\wedge\Phi(\mathcal V)$ is the join of $a$
+and the elements $a_U\wedge a_V=a_{U\cup V}$ with $U\in\mathcal U$ and
+$V\in\mathcal V$. If $U\cup V\in F$, then
+$U\cup V\in\mathcal U\cap\mathcal V$; otherwise $a_{U\cup V}\le a$. So
+$\Phi(\mathcal U)\wedge\Phi(\mathcal V)\le\Phi(\mathcal U\cap\mathcal V)$,
+and the converse holds because $\Phi$ is monotone.
+
+\emph{Implication.} It suffices to show that
+$\Phi(\mathcal U)\imp\Phi(\mathcal V)$ belongs to the image of $\Phi$: then
+it is the greatest element $z$ of the image with
+$z\wedge\Phi(\mathcal U)\le\Phi(\mathcal V)$, and as $\Phi$ is an
+isomorphism of lattices onto its image, it is
+$\Phi(\mathcal U\imp\mathcal V)$. As $a\le\Phi(\mathcal V)$, we have
+\[
+\Phi(\mathcal U)\imp\Phi(\mathcal V)
+=\bigwedge_{U\in\mathcal U}\bigl(a_U\imp\Phi(\mathcal V)\bigr),\qquad
+a_U\imp\Phi(\mathcal V)=(a_U\imp a_{U_0})\vee\bigvee_{V\in\mathcal V}
+(a_U\imp a_V),
+\]
+the second equation by Lemma~\ref{lem:dist}, applied repeatedly. By
+Lemma~\ref{lem:prod}(2) and (3) every element $a_U\imp a_V$, and
+$a_U\imp a_{U_0}$, is $a_{V'}$ for an up-set $V'$ of $P$. Moreover
+$a\vee a_{V'}$ is $a$ or $\Phi(\up V')$, where $\up V'$ is formed in $F$. As
+$a_U\imp\Phi(\mathcal V)\ge a$, this element is a finite join of elements of
+the image. The image is closed under finite joins and meets, and contains
+$\top$; so it contains $\Phi(\mathcal U)\imp\Phi(\mathcal V)$.
+\end{proof}
+
+\subsection{Representations of finite partially ordered
+sets}\label{ssec:real}
+
+We now construct representations. As a first step we enlarge antichains, which is possible because a graph of large
+chromatic number and without short cycles is incomparable with any given admissible graph.
+
+\begin{lem}\label{lem:extend}
+Let $A_1,\dots,A_k$, $k\ge1$, be admissible graphs. There is an admissible
+graph which is incomparable with every $A_i$.
+\end{lem}
+\begin{proof}
+Let $c$ be the maximum of the chromatic numbers of the $A_i$, and $l$ the
+maximum of $4$ and the numbers of vertices of the $A_i$. By
+Fact~\ref{fact:erd} there is a graph without loops and without cycles of
+length at most $l$ of chromatic number greater than $c$; let $B$ be a
+connected component of it of chromatic number greater than $c$. As
+$c\ge3$, $B$ is not bipartite, so it is admissible, and $B\not\to A_i$. The
+graph $A_i$ contains a cycle of odd length at most $l$. A homomorphism
+$A_i\to B$ would map it to a closed walk of odd length at most $l$ in $B$,
+and this contains a cycle of odd length at most $l$. So $A_i\not\to B$.
+\end{proof}
+
+As $K_3$ is admissible, there are antichains of $k$ admissible graphs for
+every $k\ge1$.
+
+For the general case we proceed downwards from the maximal elements of $P$. The graph $A_i$ should lie
+below the graphs $A_j$ with $j>i$ and below no other graph of the family. The product of a new graph $B_i$ with these $A_j$ has this
+property, but it may contain cycles of length $4$. Fact~\ref{fact:nz} allows us to replace it by a sparse
+graph which behaves in the same way with respect to finitely many given graphs.
+
+\begin{prop}\label{prop:real}
+Let $P$ be a nonempty finite partially ordered set, $M$ a nonempty set of
+maximal elements of $P$, and $(B_i)_{i\in M}$ a family of pairwise incomparable
+admissible graphs. Then there is a representation $(A_i)_{i\in P}$ of $P$
+with $A_i=B_i$ for all $i\in M$.
+\end{prop}
+\begin{proof}
+By Lemma~\ref{lem:extend}, applied repeatedly, there are admissible graphs
+$B_i$ for $i\in P\setminus M$ such that all graphs $B_i$, $i\in P$, are
+pairwise incomparable. Let $c$ be the number of vertices of the disjoint
+union of $K_2$ and all $B_i$, $i\in P$. By recursion on the number of
+elements above $i$ we define admissible graphs $A_i$ such that
+\begin{equation}\label{eq:star}
+\text{for all }s\in P:\qquad A_i\to B_s\ \Longleftrightarrow\ i\le s .
+\end{equation}
+
+If $i$ is maximal in $P$, let $A_i=B_i$; then \eqref{eq:star} holds. Let
+$i$ be not maximal, and suppose that the $A_j$ with $j>i$ are defined. Let
+$G=B_i\times\prod_{j>i}A_j$. By Lemma~\ref{lem:conn}, $G$ is connected, not
+bipartite and without loops. Let $S=\{s\in P:\ i\not\le s\}$ and
+$s\in S$. If $G\to B_s$, then by Fact~\ref{fact:mult} either $B_i\to B_s$,
+so $i=s$, or $A_j\to B_s$ for some $j>i$, so $j\le s$ by \eqref{eq:star}; in
+both cases $i\le s$, a contradiction. So $G\not\to B_s$ for all $s\in S$,
+and $G\not\to K_2$. As $G$ is connected, it admits no homomorphism to the
+disjoint union $G'$ of $K_2$ and the graphs $B_s$, $s\in S$.
+
+Let $G_0$ be
+the graph given by Fact~\ref{fact:nz} for $G$, $c$ and $l=4$. As $G'$ has
+at most $c$ vertices, $G_0\not\to G'$. So $G_0$ has a connected component
+$A_i$ with $A_i\not\to G'$. Then $A_i$ is not bipartite, it has no cycle of
+length $4$, and it has no loops because $A_i\to G_0\to G$; so it is
+admissible.
+
+We verify \eqref{eq:star}. If $i\not\le s$, then
+$A_i\not\to B_s$ because $A_i\not\to G'$. If $s=i$, then
+$A_i\to G\to B_i$. If $s>i$, then $A_i\to G\to A_s\to B_s$ by
+\eqref{eq:star} for $A_s$.
+
+Let $i,j\in P$. If $i<j$, then $A_i\to A_j$, because $A_j$ is a factor of
+the graph $G$ used for $A_i$. If $i\not\le j$, then $A_i\not\to A_j$,
+because $A_j\to B_j$ and $A_i\not\to B_j$ by \eqref{eq:star}.
+\end{proof}
+
+\begin{cor}\label{cor:real}
+Let $A_1,\dots,A_k$ be an antichain of admissible graphs and
+$a=A_1\times\dots\times A_k$. Let $P$ be a finite partially ordered set in
+which $1,\dots,k$ are distinct maximal elements. Then
+$\Lg([a,\top])\subseteq\Lg(F_{P,[k]})$.
+\end{cor}
+\begin{proof}
+By Proposition~\ref{prop:real} with $M=[k]$ there is a representation of
+$P$ which extends the given antichain. The set $[k]$ is an up-set of $P$,
+and $a_{[k]}=a$. Now use Proposition~\ref{prop:embed}.
+\end{proof}
+
+\subsection{Frames of \texorpdfstring{$\C_k$}{C\_k} as
+images}\label{ssec:image}
+
+By Corollary~\ref{cor:real} the logic of the interval is contained in the logics of the frames
+$F_{P,[k]}$. It remains to obtain an arbitrary $E\in\C_k$ as an image of such a frame.
+
+\begin{prop}\label{prop:image}
+Let $E\in\C_k$. Let $P$ be the disjoint union of the sets $E$ and $[k]$,
+partially ordered by $x<i$ for $x\in E$ and $i\in[k]\setminus\mu(x)$, with
+no other relations between different elements. Then $1,\dots,k$ are distinct
+maximal elements of $P$, and $E$ is an image of $F_{P,[k]}$.
+\end{prop}
+
+The proof takes the rest of this subsection. Note that $P$ does not inherit the order of $E$: the elements of $E$ are pairwise
+incomparable in $P$, and only the sets $\mu(x)$ matter. An element of $F_{P,[k]}$ will be described by a set $V$ of elements of $E$ and a
+nonempty set $K\subseteq[k]$, and we must assign an element of $E$ to it.
+
+The idea is to read $V$ as a list of instructions. Starting from
+the least element of $E$, we go through the sets $J\in\PP([k])$, the large ones first, and at the stage $J$ we consider the elements of $V$
+with $\mu$-value $J$. If they form a chain which is compatible with our present position $x$, we move to the greatest of them. If there are such
+elements but they are not compatible in this sense, we move to $t_{\mu(x)\cap J}$, which lies above $x$ and above all of them. At
+the end we apply $s_K$ to reach an element with the $\mu$-value $K$. In this way larger sets $V$ lead to larger elements, and
+every element above the result can be reached by adding one more instruction and, if necessary, reducing $K$.
+
+Let $r$ be the least element of $E$, and for $K\in\PP([k])$ let
+$E_K=\{x\in E:\ \mu(x)=K\}$. By Lemma~\ref{lem:ts}, $t_K$ is the greatest
+element of $E_K$.
+
+An up-set $U$ of $P$ contains with $x\in E$ all $i\in[k]\setminus\mu(x)$. So
+the elements $U$ of $F_{P,[k]}$ correspond to the pairs $(K,V)$ with
+\[
+K=[k]\setminus U\in\PP([k]),\qquad V=U\cap E,\qquad
+K\subseteq\mu(x)\ \text{ for all }x\in V ,
+\]
+and we write $U=\langle K,V\rangle$. We have
+$\langle K,V\rangle\subseteq\langle K',V'\rangle$ if and only if
+$K'\subseteq K$ and $V\subseteq V'$.
+
+\emph{One step.} The function $\sigma_K$ describes how the instructions $V\subseteq E_K$ move an element $x$. Let $K\in\PP([k])$, $x\in E$ and $V\subseteq E_K$, and
+suppose that $\mu(x)\cap K\ne\emptyset$ if $V\ne\emptyset$. We define
+$\sigma_K(x,V)\in E$ by
+\[
+\sigma_K(x,V)=
+\begin{cases}
+x&\text{if }V=\emptyset,\\
+\max V&\text{if }V\ne\emptyset,\ K\subseteq\mu(x)\text{ and $V$ is a
+chain contained in }\up s_K(x),\\
+t_{\mu(x)\cap K}&\text{otherwise.}
+\end{cases}
+\]
+In the third case with $K\subseteq\mu(x)$ the value is $t_K$. For
+$V\ne\emptyset$ we have
+\begin{equation}\label{eq:musigma}
+\mu(\sigma_K(x,V))=\mu(x)\cap K .
+\end{equation}
+
+\begin{lem}\label{lem:sigma}
+Let $K\in\PP([k])$, $x\in E$ and $V\subseteq E_K$, and let
+$\mu(x)\cap K\ne\emptyset$ if $V\ne\emptyset$.
+\begin{enumerate}
+\item $x\le\sigma_K(x,V)$.
+\item Let $x\le x'$ and $V\subseteq V'\subseteq E_K$, and let
+$\mu(x')\cap K\ne\emptyset$ if $V'\ne\emptyset$. Then
+$\sigma_K(x,V)\le\sigma_K(x',V')$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) In the second case $x\le s_K(x)\le\max V$, and in the third case
+$\mu(x)\cap K\subseteq\mu(x)$, so $x\le t_{\mu(x)\cap K}$ by
+Lemma~\ref{lem:ts}(5).
+
+(2) If $V=\emptyset$, then $\sigma_K(x,V)=x\le x'\le\sigma_K(x',V')$ by
+(1). Let $V\ne\emptyset$. If $\sigma_K(x',V')$ is given by the third case,
+then it is $t_{\mu(x')\cap K}$, and
+$\mu(x')\cap K\subseteq\mu(x)\cap K=\mu(\sigma_K(x,V))$; so
+$\sigma_K(x,V)\le\sigma_K(x',V')$ by Lemma~\ref{lem:ts}(5). Otherwise
+$K\subseteq\mu(x')\subseteq\mu(x)$, and $V'$ is a chain contained in
+$\up s_K(x')\subseteq\up s_K(x)$. Then the same holds for $V$, and
+$\sigma_K(x,V)=\max V\le\max V'$.
+\end{proof}
+
+\emph{The map.} We now carry out these steps for all sets $K$, the large ones first. This order is chosen for the back condition: a new
+instruction $z$ does not affect the stages which precede the stage $\mu(z)$. We fix an enumeration $K_1,\dots,K_N$ of $\PP([k])$ in which
+the number of elements of $K_n$ does not increase with $n$. Let
+$U=\langle K,V\rangle$ be an element of $F_{P,[k]}$. We put
+\[
+x_0=r,\qquad x_n=\sigma_{K_n}(x_{n-1},V\cap E_{K_n})\quad(1\le n\le N),
+\qquad\varepsilon(V)=x_N .
+\]
+This is well defined, and $K\subseteq\mu(x_n)$ for all $n$: we have
+$\mu(r)=[k]$, and if $V\cap E_{K_n}\ne\emptyset$, then $K\subseteq K_n$, so
+$K\subseteq\mu(x_{n-1})\cap K_n=\mu(x_n)$ by \eqref{eq:musigma}. The
+elements $x_n$ depend only on $V$. By Lemma~\ref{lem:sigma}(2) and induction
+on $n$,
+\begin{equation}\label{eq:epsmono}
+\langle K,V\rangle\subseteq\langle K',V'\rangle\quad\Longrightarrow\quad
+\varepsilon(V)\le\varepsilon(V') .
+\end{equation}
+We define
+\[
+f\colon F_{P,[k]}\to E,\qquad
+f(\langle K,V\rangle)=s_K(\varepsilon(V)) .
+\]
+Then $\mu(f(\langle K,V\rangle))=K$, and
+$f(\emptyset)=s_{[k]}(r)=r$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:image}]
+The first statement is clear. The map $f$ is monotone by
+\eqref{eq:epsmono} and Lemma~\ref{lem:ts}(3). We show the back condition;
+then $f$ is onto because $f(\emptyset)=r$. Let $U=\langle K,V\rangle$ and
+$z\ge f(U)$, and let $K'=\mu(z)=K_b$. Then $K'\subseteq\mu(f(U))=K$. If
+$V\cap E_{K_n}\ne\emptyset$, then $K\subseteq K_n$. We look for
+$U'\supseteq U$ with $f(U')=z$.
+
+\emph{Case 1: $K'=K$ and $V\cap E_K\ne\emptyset$.} For $n>b$ the set $K_n$
+has at most as many elements as $K=K_b$ and is different from $K$; so
+$K\not\subseteq K_n$ and $V\cap E_{K_n}=\emptyset$. Hence
+$\varepsilon(V)=x_b=\sigma_K(x_{b-1},V\cap E_K)$, where
+$K\subseteq\mu(x_{b-1})$. So $\mu(\varepsilon(V))=K$ and
+$f(U)=\varepsilon(V)$ by Lemma~\ref{lem:ts}(2). If $\varepsilon(V)=t_K$,
+then $z\ge t_K$ and $\mu(z)=K$, so $z=t_K=f(U)$, and we take $U'=U$.
+
+Otherwise $V\cap E_K$ is a chain contained in $\up s_K(x_{b-1})$ with the
+greatest element $\varepsilon(V)\le z$. Let
+$U'=\langle K,V\cup\{z\}\rangle$. For $V\cup\{z\}$ the elements
+$x_0,\dots,x_{b-1}$ are the same as for $V$, the set $(V\cup\{z\})\cap E_K$
+is a chain contained in $\up s_K(x_{b-1})$ with the greatest element $z$,
+and the steps with $n>b$ change nothing. So $\varepsilon(V\cup\{z\})=z$ and
+$f(U')=s_K(z)=z$.
+
+\emph{Case 2: $K'\ne K$ or $V\cap E_K=\emptyset$.} If
+$V\cap E_{K_n}\ne\emptyset$, then $K'\subseteq K\subseteq K_n$, and
+$K_n\ne K'$. So $K_n$ has more elements than $K'=K_b$, and $n<b$. Hence
+$x_{b-1}=\varepsilon(V)$. Let $U'=\langle K',V\cup\{z\}\rangle$; this is an
+element of $F_{P,[k]}$ with $U\subseteq U'$. For $V\cup\{z\}$ the elements
+$x_0,\dots,x_{b-1}$ are the same as for $V$, and
+$(V\cup\{z\})\cap E_{K'}=\{z\}$. We have
+$K'\subseteq K\subseteq\mu(\varepsilon(V))$ and
+$z\ge f(U)\ge\varepsilon(V)$ with $\mu(z)=K'$; so
+$z\ge s_{K'}(\varepsilon(V))$, and $x_b=z$. The steps with $n>b$ change
+nothing. So $\varepsilon(V\cup\{z\})=z$ and $f(U')=s_{K'}(z)=z$.
+\end{proof}
+
+\subsection{The logic of an interval}\label{ssec:thm}
+
+For the remaining inclusion we pass from the interval to a finite sublattice which contains the values of all subformulas. A finite distributive lattice is a Heyting algebra, but its implication need not be the one of the interval. The following standard lemma shows that the values of the subformulas are nevertheless the same.
+
+\begin{lem}\label{lem:sublattice}
+Let $H$ be a Heyting algebra with least element $0$ and greatest element
+$1$, and let $H_0\subseteq H$ be finite, closed under $\wedge$ and $\vee$,
+with $0,1\in H_0$. Let $\imp_0$ be the implication of the finite
+distributive lattice $H_0$.
+\begin{enumerate}
+\item If $x,y,x\imp y\in H_0$, then $x\imp_0y=x\imp y$.
+\item Let $v$ be an assignment in $H$ and $\varphi$ a formula such that the
+values of all subformulas of $\varphi$ belong to $H_0$. Let $v_0$ be an
+assignment in $H_0$ which agrees with $v$ on the variables of $\varphi$.
+Then $v_0(\varphi)=v(\varphi)$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) $x\imp y$ is the greatest $z\in H$ with $z\wedge x\le y$. (2) follows by
+induction on the subformulas.
+\end{proof}
+
+\begin{thm}\label{thm:interval}
+Let $A_1,\dots,A_k$ be an antichain of admissible graphs and
+$a=A_1\times\dots\times A_k$. Then $\Lg([a,\top])=\Lambda_k$.
+\end{thm}
+
+\begin{figure}[ht]
+\begin{tikzcd}[column sep=large,row sep=small]
+\Up(E)\arrow[r,hook,"f^{-1}"]&\Up(F_{P,[k]})\arrow[r,hook,"\Phi"]&{[a,\top]}\\
+&&H_0\arrow[u,hook,"\text{sublattice}"']\arrow[r,"\psi","\cong"']&\Up(E')
+\end{tikzcd}
+\caption{The two inclusions of Theorem~\ref{thm:interval}. Upper row: for
+$E\in\C_k$, homomorphisms of Heyting algebras given by
+Propositions~\ref{prop:image} and~\ref{prop:embed}. Lower row: a formula
+refuted in $[a,\top]$ is refuted in a finite sublattice $H_0$, which gives a
+frame $E'\in\C_k$.}\label{fig:interval}
+\end{figure}
+
+\begin{proof}
+\emph{$\Lg([a,\top])\subseteq\Lambda_k$.} Let $E\in\C_k$, and let $P$ be as
+in Proposition~\ref{prop:image}. By Corollary~\ref{cor:real} and
+Fact~\ref{fact:pm},
+$\Lg([a,\top])\subseteq\Lg(F_{P,[k]})\subseteq\Lg(E)$.
+
+\emph{$\Lambda_k\subseteq\Lg([a,\top])$.} We enlarge the set of the values of the subformulas so that it is closed
+under the maps $x\mapsto a_V\imp x$, and then show that the three traces described in the introduction are visible in the resulting finite lattice. Let $H=[a,\top]$, and let
+$\varphi\notin\Lg(H)$; let $v$ be an assignment in $H$ with
+$v(\varphi)\ne\top$. We construct a frame of $\C_k$ in which $\varphi$ is
+refuted.
+
+For $V\subseteq[k]$ let $a_V=\prod_{i\in V}A_i$, as in
+Definition~\ref{def:rep}, and $j_V\colon H\to H$, $j_V(x)=a_V\imp x$. By
+Lemma~\ref{lem:prod},
+\begin{equation}\label{eq:av}
+a_V\le a_{V'}\Leftrightarrow V'\subseteq V,\qquad
+a_V\imp a=a_{[k]\setminus V},\qquad
+\{x\imp a:\ x\in H\}=\{a_V:\ V\subseteq[k]\}.
+\end{equation}
+The map $j_V$ preserves $\wedge$, and it preserves $\vee$ by
+Lemma~\ref{lem:dist}, as the elements of $H$ are different from $\bot$.
+Moreover $j_V\circ j_{V'}=j_{V\cup V'}$, because
+$a_V\wedge a_{V'}=a_{V\cup V'}$.
+
+Let $\Sigma$ be the finite set consisting
+of $a,\top,A_1,\dots,A_k$ and the values under $v$ of the subformulas of
+$\varphi$, let $\Sigma'=\bigcup_{V\subseteq[k]}j_V(\Sigma)$, and let $H_0$ be
+the set of the finite joins of finite nonempty meets of elements of
+$\Sigma'$, where the empty join is $a$. Then $H_0$ is finite, contains $a$
+and $\top$, and is closed under $\wedge$ and $\vee$. We have
+$\Sigma\subseteq\Sigma'$, since $j_\emptyset(x)=x$, and
+$j_V(\Sigma')\subseteq\Sigma'$; in particular $j_V(a)\in\Sigma'$,
+so the empty join causes no exception, and
+\begin{equation}\label{eq:jv}
+j_V(H_0)\subseteq H_0\qquad\text{for all }V\subseteq[k].
+\end{equation}
+
+By Birkhoff's theorem there are a frame $E'$ and an isomorphism
+$\psi\colon H_0\to\Up(E')$ of lattices, hence of Heyting algebras; $E'$ is
+nonempty because $a\ne\top$. By Lemma~\ref{lem:sublattice}, $\varphi$ is
+refuted in $H_0$, hence in $E'$. It remains to show $E'\in\C_k$.
+
+\emph{Least element.} By Lemma~\ref{lem:conn}, $\top$ is join-prime in $\G$,
+hence in $H_0$. So $E'$ is not the union of two up-sets different from $E'$.
+As $E'$ is the union of the sets $\up x$ for its minimal elements $x$, it has
+only one minimal element.
+
+\emph{Maximal elements.} By \eqref{eq:av} and since $a_V\in H_0$ (it is
+$j_{[k]\setminus V}(a)$), the elements $x\imp a$ with $x\in H_0$ are exactly
+the $a_V$; by Lemma~\ref{lem:sublattice}(1) they are the negations in the
+Heyting algebra $H_0$. In $\Up(E')$ the negation of $U$ is
+$\{x:\ \up x\cap U=\emptyset\}$, and this is the set of all $x$ such that no
+maximal element above $x$ belongs to $U$. So the negations in $\Up(E')$ are
+the sets
+\[
+N_M=\{x\in E':\ \text{all maximal elements above $x$ belong to }M\},
+\]
+where $M$ is a set of maximal elements of $E'$, and $N_M\subseteq N_{M'}$ if
+and only if $M\subseteq M'$. Hence $\psi$ induces an isomorphism from the
+partially ordered set of the $a_V$, $V\subseteq[k]$, onto that of the sets
+$M$ of maximal elements. By \eqref{eq:av} it follows that $E'$ has exactly
+$k$ maximal elements, and that they can be enumerated as $m_1,\dots,m_k$ in
+such a way that $\psi(a_V)=N_M$ with $M=\{m_i:\ i\notin V\}$. With $\mu$ as in
+Definition~\ref{def:ck} this means
+\begin{equation}\label{eq:psi}
+\psi(a_V)=\{x\in E':\ \mu(x)\cap V=\emptyset\},\qquad
+\psi(A_i)=\{x\in E':\ i\notin\mu(x)\}.
+\end{equation}
+
+\emph{\textup{(C1)}.} Let $K\in\PP([k])$, $T=\{x\in E':\ K\subseteq\mu(x)\}$
+and $d=\bigvee_{i\in K}A_i$. By \eqref{eq:psi},
+$\psi(d)=E'\setminus T$. The disjoint union of the graphs $A_i$, $i\in K$, is
+square-free; so $d$ is meet-prime in $\G$ by Fact~\ref{fact:mult}, hence in
+$H_0$; so $E'\setminus T$ is meet-prime in $\Up(E')$. The set
+$T$ contains the least element of $E'$. Suppose that $T$ has two different
+maximal elements $u,u'$. The up-sets $(E'\setminus T)\cup\up u$ and
+$(E'\setminus T)\cup\up u'$ are not contained in $E'\setminus T$, but their
+intersection is $E'\setminus T$, because $\up u\cap T=\{u\}$ and
+$\up u'\cap T=\{u'\}$. This is a contradiction. So $T$ has a greatest
+element.
+
+\emph{\textup{(C2)}.} Let $x\in E'$, $K\in\PP(\mu(x))$ and
+$V=[k]\setminus K$. By \eqref{eq:psi},
+$\psi(a_V)=\{y:\ \mu(y)\subseteq K\}$. So we have to show that
+$Y=\up x\cap\psi(a_V)$ has a least element. It is nonempty, because it
+contains $m_i$ for $i\in K$. By \eqref{eq:jv} and
+Lemma~\ref{lem:sublattice}(1), $a_V\imp_0y=j_V(y)$ for $y\in H_0$, and $j_V$
+preserves $\vee$. Hence
+$\psi(a_V)\imp(U\cup U')=(\psi(a_V)\imp U)\cup(\psi(a_V)\imp U')$ for all
+$U,U'\in\Up(E')$. By \eqref{eq:imp} this means: if $Y\subseteq U\cup U'$,
+then $Y\subseteq U$ or $Y\subseteq U'$. Let $y$ be a minimal element of $Y$,
+$U=\up y$, and let $U'$ be the union of the sets $\up y'$ for the other
+minimal elements $y'$ of $Y$. Then $Y\subseteq U\cup U'$ and
+$y\notin U'$, so $Y\subseteq\up y$.
+\end{proof}
+
+\begin{cor}\label{cor:all}
+\begin{enumerate}
+\item Let $a$ be the product of a nonempty finite family of admissible
+graphs, and let $k$ be the number of the minimal elements of the set of the
+classes of its members in $\G$. Then $\Lg([a,\top])=\Lambda_k$.
+\item $\Li$ is the set of the formulas which are valid in $[a,\top]$ for all
+products $a$ of nonempty finite families of admissible graphs.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(1) If $G\le G'$, then $G\times G'$ and $G$ are equivalent. So $a$ is the
+product of the members of the family which represent the $k$ minimal
+classes, one for each class. They form an antichain of admissible graphs, and
+Theorem~\ref{thm:interval} applies. (2) By (1), and because there is an
+antichain of $k$ admissible graphs for every $k\ge1$.
+\end{proof}
+
+\begin{rem}\label{rem:st}
+Sorbi and Terwijn \cite{ST} study the logics of the initial segments of the
+Medvedev lattice. Proposition~\ref{prop:embed}, for the set $[k]$ ordered by
+equality, is an analogue, with the order reversed, of
+\cite[Theorem~5.1]{ST}.
+\end{rem}
+
+\section{The complexity of the logics
+\texorpdfstring{$\Lambda_k$}{Lambda\_k}}\label{sec:dec}
+
+From now on we work with the classes $\C_k$ only. In this section we determine the complexity of the logics
+$\Lambda_k$. Hardness, like completeness, refers to polynomial-time many-one reductions, and a complement is formed in the set of all formulas or of all pairs $(\varphi,k)$. In the input of an algorithm a number $k$ is given in unary notation.
+
+\begin{thm}\label{thm:decidable}
+\begin{enumerate}
+\item For every $k\ge1$ the logic $\Lambda_k$ is $\mathrm{PSPACE}$-complete.
+\item The set of the pairs $(\varphi,k)$ with $k\ge1$ and $\varphi\in\Lambda_k$ is
+$\mathrm{coNEXPTIME}$-complete.
+\item There is an algorithm which decides, for a formula $\varphi$ and a nonempty
+finite family of admissible graphs with product $a$, whether $\varphi$ is valid
+in $[a,\top]$.
+\end{enumerate}
+\end{thm}
+
+For $k=1$ part~(1) is known \cite[Theorem~5]{Sve}. The problem seems to become harder when $k$ is a
+part of the input. The reason is that a frame of $\C_k$ contains the $2^k-1$ elements $t_K$. For fixed $k$ their number is a
+constant, but in general it is exponential, and there is then enough room to describe a tiling of a torus of exponential
+size. 
+
+\subsection{Selecting elements of a frame}\label{ssec:select}
+
+A formula which is refuted in a frame of $\C_k$ is refuted in a small one. To see this, we keep only the elements of the given frame which serve as witnesses. 
+
+\begin{lem}\label{lem:sub}
+Let $E\in\C_k$, and let $E'\subseteq E$ contain the least element of $E$, all elements
+$t_K$ for $K\in\PP([k])$, and with every $x\in E'$ all elements $s_K(x)$ for $K\in\PP(\mu(x))$.
+Then $E'$, with the induced order, belongs to $\C_k$, and the maximal elements, the
+elements $t_K$, and the sets $\mu(x)$ and the elements $s_K(x)$ for $x\in E'$ are the same for $E'$ and for $E$.
+\end{lem}
+\begin{proof}
+We have $t_{\{i\}}=m_i$, since $m_i\le t_{\{i\}}$ and $m_i$ is maximal. So
+$m_1,\dots,m_k\in E'$, and every element of $E'$ is below one of them; so they are the
+maximal elements of $E'$, and $\mu$ is the same. The greatest element $t_K$ of the set in
+(C1) and the least element $s_K(x)$ of the set in (C2) belong to $E'$, so they are the
+greatest and the least element of the intersections of these sets with $E'$.
+\end{proof}
+
+\begin{lem}\label{lem:count}
+Let $E\in\C_k$, $N\ge0$ and $c\ge1$, and let $d:E\to\{0,\dots,N\}$ be a map with
+$d(y)\le d(x)$ for $x\le y$. For
+every $x\in E$ let $R(x)$ be a set of at most $c$ elements $y>x$ with $d(y)<d(x)$. Then
+there is a set $E'$ as in Lemma~\ref{lem:sub} which contains $R(x)$ for all $x\in E'$ and
+has at most $(2^k+c)^{N+k+2}$ elements.
+\end{lem}
+\begin{proof}
+Let $E'$ be the least set which contains the least element $e$ and all $t_K$, and with
+every $x$ all $s_K(x)$ and the set $R(x)$. For $x\in E$ let $d'(x)=d(x)+|\mu(x)|$, where
+$|\mu(x)|$ is the number of elements; so $1\le d'(x)\le N+k$. If $y=s_K(x)\ne x$, then
+$\mu(y)=K$ is a proper subset of $\mu(x)$ and $d(y)\le d(x)$; and if $y\in R(x)$, then
+$d(y)<d(x)$ and $\mu(y)\subseteq\mu(x)$. In both cases $d'(y)<d'(x)$. So every element of
+$E'$ is obtained from one of the at most $2^k$ elements $e,t_K$ in less than $N+k$ steps,
+and in every step there are at most $b=2^k+c$ possibilities. Hence $E'$ has at most
+$2^k\sum_{i<N+k}b^i\le b^{N+k+2}$ elements.
+\end{proof}
+
+\begin{thm}\label{thm:bounded}
+Let $\varphi$ have $n$ different subformulas. If $\varphi$ is refuted in a frame of $\C_k$, then
+it is refuted in a frame of $\C_k$ with at most $(2^k+n)^{n+k+2}$ elements.
+\end{thm}
+\begin{proof}
+Let $v$ be an assignment in $E\in\C_k$ with $v(\varphi)\ne E$, and let $\Sigma$ be the set
+of the subformulas of $\varphi$. For $x\in E$ let $d(x)$ be the number of the
+$\sigma\in\Sigma$ which do not hold at $x$. For every
+$\sigma=\sigma_1\to\sigma_2$ in $\Sigma$ such that neither $\sigma$ nor $\sigma_1$ holds at
+$x$ we choose an element $y\ge x$ at which $\sigma_1$ holds and $\sigma_2$ does not hold,
+and we let $R(x)$ be the set of these elements. Then $d(y)<d(x)$ for $y\in R(x)$, and
+Lemma~\ref{lem:count} applies with $N=c=n$. Let $E'$ be the set given by it, and let
+$v'(p)=v(p)\cap E'$.
+
+We show $v'(\sigma)=v(\sigma)\cap E'$ for $\sigma\in\Sigma$ by
+induction. Only the case $\sigma=\sigma_1\to\sigma_2$ is to be considered. If
+$x\in v(\sigma)\cap E'$, then $x\in v'(\sigma)$ by the induction hypothesis. Let
+$x\in E'\setminus v(\sigma)$. If $\sigma_1$ holds at $x$, then $\sigma_2$ does not hold at
+$x$, and $x\notin v'(\sigma)$. If not, there is $y\in R(x)\subseteq E'$ for $\sigma$, and
+again $x\notin v'(\sigma)$. As $\varphi$ does not hold at the least element of $E$, which
+is in $E'$, the formula $\varphi$ is refuted in $E'$.
+\end{proof}
+
+\begin{prop}\label{prop:nexp}
+The set of the pairs $(\varphi,k)$ with $\varphi\notin\Lambda_k$ belongs to
+$\mathrm{NEXPTIME}$. In particular the set of the pairs $(\varphi,k)$ with $\varphi\in\Lambda_k$ is recursive.
+\end{prop}
+\begin{proof}
+Let $B=(2^k+n)^{n+k+2}$ be the bound in Theorem~\ref{thm:bounded}; its logarithm is bounded by a polynomial in $n$
+and $k$. One guesses a partially ordered set with at most $B$ elements and an assignment of the variables of $\varphi$ in it. Then one checks that the partially ordered set belongs to $\C_k$, by going through
+all $K$ and all pairs $(x,K)$, and that $\varphi$ does not hold at some element. This takes time polynomial
+in $2^k$, the size of the set and the length of $\varphi$.
+\end{proof}
+
+\subsection{Polynomial space for fixed \texorpdfstring{$k$}{k}}\label{ssec:pspace}
+
+The frames of the last subsection have exponential size, so they cannot be written down in polynomial space. As for intuitionistic logic, the remedy is to search for witnesses depth first and to store only the current branch. Since (C1) and (C2) tie
+an element $x$ to the elements $t_K$ and $s_K(x)$, it is not enough to know which formulas hold at $x$. We therefore represent $x$ by a \emph{row}: the family which contains, for every nonempty $K\subseteq\mu(x)$, the set of the subformulas
+which hold at $s_K(x)$. For fixed $k$ a row is small.
+
+In this subsection we fix $k\ge1$ and a formula $\varphi$ with the set $\Sigma$ of subformulas, and $n$ is the number of elements of $\Sigma$.
+
+\begin{defi}\label{def:row}
+A \emph{type} is a set $\tau\subseteq\Sigma$ with $\bot\notin\tau$ such that for all
+$\sigma_1,\sigma_2$: if $\sigma_1\wedge\sigma_2\in\Sigma$, it is in $\tau$ if and only if
+$\sigma_1,\sigma_2\in\tau$; if $\sigma_1\vee\sigma_2\in\Sigma$, it is in $\tau$ if and only
+if $\sigma_1\in\tau$ or $\sigma_2\in\tau$; and if $\sigma_1\to\sigma_2\in\tau$ and
+$\sigma_1\in\tau$, then $\sigma_2\in\tau$.
+
+A \emph{row} is a map $\rho$ which assigns to every element of $\PP(K)$ a type, for some
+$K\in\PP([k])$, such that $\rho(J)\subseteq\rho(J')$ for $J'\subseteq J$ in $\PP(K)$. We
+write $|\rho|=K$. For $L\in\PP(K)$ let $\rho_L$ be the restriction of $\rho$ to
+$\PP(L)$; this is a row with $|\rho_L|=L$. For rows $\rho,\eta$ let
+\[
+\rho\le\eta\ :\Longleftrightarrow\ |\eta|\subseteq|\rho|\text{ and }
+\rho(J)\subseteq\eta(J)\text{ for all }J\in\PP(|\eta|).
+\]
+\end{defi}
+
+The relation $\le$ is a partial order on the set of the rows, and $\rho\le\rho_L$. If
+$\rho\le\eta$, $|\eta|\subseteq L\subseteq|\rho|$, then $\rho_L\le\eta$.
+
+Next we say when a row can be the row of an element of a frame of $\C_k$. The rows of the elements $t_K$ are guessed in
+advance; they form the \emph{base}. An implication which is missing in a row needs a witness further up, and this witness must have a suitable row in
+its turn.
+
+\begin{defi}\label{def:good}
+A \emph{base} is a family $\theta=(\theta_K)_{K\in\PP([k])}$ of rows with $|\theta_K|=K$
+and $\theta_K\le\theta_L$ for all $L\subseteq K$ in $\PP([k])$. Let $\theta$ be a base. A \emph{defect} of a row
+$\rho$ is a pair $(K,\sigma)$ with $K\in\PP(|\rho|)$ and
+$\sigma=\sigma_1\to\sigma_2\in\Sigma\setminus\rho(K)$. A row $\eta\ge\rho$ \emph{answers}
+this defect if there is $J\in\PP(K\cap|\eta|)$ with $\sigma_1\in\eta(J)$ and
+$\sigma_2\notin\eta(J)$. There are only finitely many rows, and we
+define by recursion, from larger to smaller rows: $\rho$ is
+\emph{good} for $\theta$ if $\rho\le\theta_{|\rho|}$ and every defect of $\rho$ is answered by $\rho$ or by a
+row $\eta>\rho$ which is good for $\theta$.
+\end{defi}
+
+The actual witness for the defect is the restricted row $\eta_J$; the condition $J\subseteq K$ ensures that it lies above $\rho_K$, the row
+in which the implication is missing.
+
+\begin{lem}\label{lem:restrict}
+If $\rho$ is good for $\theta$ and $L\in\PP(|\rho|)$, then $\rho_L$ is good for $\theta$.
+\end{lem}
+\begin{proof}
+We use induction, from larger to smaller rows $\rho$. For $J\in\PP(L)$ we have
+$\rho(J)\subseteq\theta_{|\rho|}(J)\subseteq\theta_L(J)$; so $\rho_L\le\theta_L$. Let
+$(K,\sigma)$ be a defect of $\rho_L$. Then $K\subseteq L$, and $(K,\sigma)$ is a defect of
+$\rho$. If $\rho$ answers it with $J\in\PP(K)$, then $\rho_L$ answers it with $J$.
+Otherwise a good row $\eta>\rho$ answers it with some $J\in\PP(K\cap|\eta|)$. By the
+induction hypothesis $\eta'=\eta_{L\cap|\eta|}$ is good. We have $J\in\PP(|\eta'|)$ and
+$\rho_L\le\eta'$, and $\eta'$ answers the defect with $J$. If $\eta'=\rho_L$, then
+$\rho_L$ answers it.
+\end{proof}
+
+Conversely, if all rows of
+the base are good and $\rho^0$ is a good row with $|\rho^0|=[k]$, then the good rows above $\rho^0$ form a frame of $\C_k$, in
+which $t_K$ is given by the base and $s_K$ by restriction. This is the content of the next proposition.
+
+\begin{prop}\label{prop:rows}
+$\varphi\notin\Lambda_k$ if and only if there are a base $\theta$ and a row $\rho^0$ with
+$|\rho^0|=[k]$ and $\varphi\notin\rho^0([k])$ such that $\rho^0$ and all rows $\theta_K$,
+$K\in\PP([k])$, are good for $\theta$.
+\end{prop}
+\begin{proof}
+($\Rightarrow$) Let $v$ be an assignment in $E\in\C_k$, and let $e$ be the least element of
+$E$, with $e\notin v(\varphi)$. For $x\in E$ let $\ty(x)$ be the set of the $\sigma\in\Sigma$
+which hold at $x$; this is a type. Let $\rho^x(K)=\ty(s_K(x))$ for $K\in\PP(\mu(x))$. By
+Lemma~\ref{lem:ts}, $\rho^x$ is a row with $|\rho^x|=\mu(x)$ and
+$\rho^x(\mu(x))=\ty(x)$, and $\rho^x\le\rho^y$ for $x\le y$. Let $\theta_K=\rho^{t_K}$; this is a base, because
+$t_K\le t_L$ for $L\subseteq K$.
+
+We show by induction, from larger to smaller rows, that
+all rows $\rho^x$ are good for $\theta$. As $x\le t_{\mu(x)}$, we have
+$\rho^x\le\theta_{\mu(x)}$. Let $(K,\sigma)$ be a defect of $\rho^x$. Then $\sigma$ does
+not hold at $s_K(x)$, so there is $y\ge s_K(x)$ with $\sigma_1\in\ty(y)$ and
+$\sigma_2\notin\ty(y)$. We have $J=\mu(y)\subseteq K$ and $\rho^y(J)=\ty(y)$. So
+$\rho^y\ge\rho^x$ answers the defect, and $\rho^y=\rho^x$ or $\rho^y$ is good by the induction
+hypothesis. The claim follows with $\rho^0=\rho^e$.
+
+($\Leftarrow$) Let $E$ be the set of all rows $\rho\ge\rho^0$ which are good for $\theta$,
+with the order $\le$. The least element is $\rho^0$, and $\theta_K\in E$ for all $K$, since
+$\rho^0\le\theta_{[k]}\le\theta_K$. For $\rho\in E$ and $K\in\PP(|\rho|)$ we have
+\begin{equation}\label{eq:below}
+\rho\le\theta_{|\rho|}\le\theta_K ,
+\end{equation}
+and $\rho\le\theta_K$ holds only if $K\subseteq|\rho|$. So every element of $E$ is below
+some $\theta_{\{i\}}$, and these rows are pairwise incomparable. So they are the maximal
+elements of $E$, and with $m_i=\theta_{\{i\}}$ we have $\mu(\rho)=|\rho|$. By
+\eqref{eq:below}, (C1) holds with $t_K=\theta_K$. Let $\rho\in E$ and $K\in\PP(|\rho|)$.
+Then $\rho_K\in E$ by Lemma~\ref{lem:restrict}, and it is the least element of
+$\{\eta\ge\rho:\ |\eta|\subseteq K\}$. This is (C2). So $E\in\C_k$.
+
+Let $v(p)=\{\rho\in E:\ p\in\rho(|\rho|)\}$ for variables $p\in\Sigma$, and
+$v(p)=\emptyset$ for all other variables. If $\rho\le\eta$, then
+\begin{equation}\label{eq:mono}
+\rho(|\rho|)\subseteq\rho(|\eta|)\subseteq\eta(|\eta|);
+\end{equation}
+so these sets are up-sets. We show by induction that, for $\sigma\in\Sigma$ and $\rho\in E$, the formula $\sigma$
+holds at $\rho$ if and only if $\sigma\in\rho(|\rho|)$. Only the case
+$\sigma=\sigma_1\to\sigma_2$ is to be considered. Let $\sigma\in\rho(|\rho|)$, and let $\sigma_1$ hold at $\eta\ge\rho$. By \eqref{eq:mono} and the
+induction hypothesis $\sigma,\sigma_1\in\eta(|\eta|)$, so
+$\sigma_2\in\eta(|\eta|)$, and $\sigma_2$ holds at $\eta$.
+
+Let $\sigma\notin\rho(|\rho|)$. The defect
+$(|\rho|,\sigma)$ is answered by a row $\eta\ge\rho$ in $E$ with some $J\in\PP(|\eta|)$.
+By Lemma~\ref{lem:restrict}, $\eta_J\in E$, and $\eta_J\ge\rho$. By the induction
+hypothesis $\sigma_1$ holds at $\eta_J$ and $\sigma_2$ does not. So $\sigma$ does not hold at
+$\rho$. As $\varphi\notin\rho^0([k])$, the formula $\varphi$ is refuted in $E$.
+\end{proof}
+
+Whether a row is good can be checked by a recursion which always moves to a larger row, and chains of rows are short.
+
+\begin{prop}\label{prop:pspace}
+For every $k\ge1$ the set $\Lambda_k$ belongs to $\mathrm{PSPACE}$.
+\end{prop}
+\begin{proof}
+For a row $\rho$ let $d(\rho)$ be the sum of the numbers $1+|\Sigma\setminus\rho(J)|$ for
+$J\in\PP(|\rho|)$. So $1\le d(\rho)\le2^k(n+1)$, and $\rho<\eta$ implies $d(\eta)<d(\rho)$. A row is given by fewer than $2^k$ subsets of $\Sigma$, and a base by fewer than $2^k$ rows.
+
+A nondeterministic algorithm guesses $\theta$ and $\rho^0$ and verifies the condition of
+Proposition~\ref{prop:rows}. To verify that $\rho$ is good, it first checks $\rho\le\theta_{|\rho|}$. Then it goes through the defects of $\rho$ one after the
+other. For each defect which is not answered by $\rho$ it guesses a row $\eta>\rho$ which answers it, and verifies recursively that $\eta$ is good. The depth of the recursion is less than
+$2^k(n+1)$. As $k$ is fixed, the algorithm needs polynomial space. So the complement of
+$\Lambda_k$ is in $\mathrm{NPSPACE}=\mathrm{PSPACE}$, by Savitch's theorem, and $\mathrm{PSPACE}$ is closed under
+complements.
+\end{proof}
+
+\subsection{Lower bounds}\label{ssec:hard}
+
+For fixed $k$ the lower bound is known; we include the short proof.
+
+\begin{prop}[Statman \cite{Sta}, \v{S}vejdar \cite{Sve}]\label{prop:hard}
+Every logic $L\subseteq\Lambda_1$ is $\mathrm{PSPACE}$-hard.
+\end{prop}
+\begin{proof}
+Let $\varphi$ be a formula in which only variables and $\to$ occur. We show that
+$\varphi\in L$ if and only if $\varphi$ is a theorem of intuitionistic logic; the set of these
+formulas is $\mathrm{PSPACE}$-hard by \cite{Sta}.
+
+Suppose that $\varphi$ is not a theorem
+of intuitionistic logic. Then it does not hold at an element $x$ of a frame $F$ under some assignment $v$.
+Let $E$ be $\up x$ with a new greatest element $*$. Then $E\in\C_1$. Let
+$v'(p)=(v(p)\cap\up x)\cup\{*\}$. Every formula which is built from variables and $\to$ alone holds at $*$, and by induction such a formula holds at $y\in\up x$ under $v'$ if and only if it holds at $y$ under $v$. So
+$\varphi\notin\Lambda_1$, and $\varphi\notin L$. This is the proof of \cite[Theorem~5]{Sve}, which is the
+case $L=\Lambda_1$.
+\end{proof}
+
+For the second lower bound we use tilings. They will also be needed in Section~\ref{sec:undec}.
+
+\begin{defi}\label{def:tile}
+A \emph{tile system} is a triple $\mathcal D=(D,D_h,D_v)$ with a finite
+nonempty set $D$ and $D_h,D_v\subseteq D\times D$. A \emph{torus tiling} of
+$\mathcal D$ is a map $\tau\colon\Z_\ell\times\Z_{\ell'}\to D$ with $\ell,\ell'\ge1$ such
+that $(\tau(a,b),\tau(a+1,b))\in D_h$ and $(\tau(a,b),\tau(a,b+1))\in D_v$
+for all $a\in\Z_\ell$ and $b\in\Z_{\ell'}$, where $\Z_\ell=\Z/\ell\Z$.
+\end{defi}
+
+\begin{defi}\label{def:torus}
+Let $\mathcal D$ be a tile system, $m\ge1$, and let $w=(w_0,\dots,w_{l-1})$ be a sequence of elements of
+$D$ with $l\le2^m$. A \emph{tiling of size $2^m$ with initial condition $w$} is a torus tiling $\tau$ of
+$\mathcal D$ with $\ell=\ell'=2^m$ and $\tau(a,0)=w_a$ for $0\le a<l$.
+\end{defi}
+
+\begin{fact}[Tobies {\cite[Corollary~3.3]{Tob}}]\label{fact:tob}
+There is a tile system $\mathcal D$ for which the following problem is
+$\mathrm{NEXPTIME}$-hard: given a sequence $w$ of length $l\ge1$, is there a tiling of
+size $2^{l+1}$ with initial condition $w$?
+\end{fact}
+
+The formulas in the next theorem can be refuted if and only if a torus with $2^m\times2^m$ places can be tiled.
+
+\begin{thm}\label{thm:grid}
+Let $\mathcal D$ be a tile system. There is a polynomial-time algorithm which assigns to
+$m\ge1$, given in unary, and a sequence $w\in D^l$ with $0\le l\le2^m$ a formula $\alpha$ such that, with $k=8m$, the
+following are equivalent:
+\begin{enumerate}
+\item[(i)] there is a tiling of size $2^m$ with initial condition $w$;
+\item[(ii)] $\alpha$ is refuted in $M_k$;
+\item[(iii)] $\alpha\notin\Lambda_k$.
+\end{enumerate}
+\end{thm}
+
+The idea is as follows. A tiling corresponds to a refutation of $\alpha$, and accordingly the tile of a place is encoded by the
+one variable $p^s_\delta$, $\delta\in D$, which \emph{fails} at the element representing this place. The formula $\alpha$ will ensure that, wherever it fails, all $k$ maximal elements are
+visible and can be told apart by $k$ variables.
+
+A place of the torus is given by $2m$ binary digits. We reserve two
+maximal elements for every digit, one for each of its values, so that a place corresponds to a set $K$ of $2m$ maximal elements; its tile is read off at
+$t_K$.
+
+To compare the tiles of two neighbouring places with the sets $K$ and $K'$, we look at the element $t_{K\cup K'}$, which is below $t_K$ and $t_{K'}$. Here a
+difficulty arises: from $K\cup K'$ alone one could not recover $K$ and $K'$, since the digits would be mixed. For this reason we
+use two copies of the torus, with separate maximal elements, take $K$ from the first and $K'$ from the second copy, and force
+both copies to carry the same tiling. This leads to $k=2\cdot2m\cdot2=8m$ (Figure~\ref{fig:grid}).
+
+\begin{defi}\label{def:grid}
+Let $\mathcal D$, $m$, $w$ and $l$ be as in Theorem~\ref{thm:grid}. Let $A=\{1,2\}\times\{1,\dots,2m\}\times\{0,1\}$; this set has $k=8m$ elements. We write
+$\bar\beta=1-\beta$ for $\beta\in\{0,1\}$. A place $(a,b)$ of the torus is given by the
+sequence $z\in\{0,1\}^{2m}$ such that $a=\sum_{i=1}^m z_i2^{i-1}$ and
+$b=\sum_{i=1}^m z_{m+i}2^{i-1}$. For $s\in\{1,2\}$ and $z\in\{0,1\}^{2m}$ let
+\[
+K_s(z)=\{(s,i,z_i):\ 1\le i\le2m\}\subseteq A .
+\]
+The formula $\alpha$ has the variables $c_a$ for $a\in A$ and $p^s_\delta$ for
+$s\in\{1,2\}$, $\delta\in D$. We use the following abbreviations, where $1\le i\le2m$ and
+$\beta,\gamma\in\{0,1\}$:
+\begin{align*}
+\Ad_s&=\bigwedge_{i=1}^{2m}(\neg c_{(s,i,0)}\vee\neg c_{(s,i,1)}),&
+e_{i,\beta,\gamma}&=\neg c_{(1,i,\bar\beta)}\wedge\neg c_{(2,i,\bar\gamma)},&
+\Eq_i&=e_{i,0,0}\vee e_{i,1,1},
+\end{align*}
+\[
+\Su_0=\bigvee_{j=1}^{m}\Bigl(\bigwedge_{i=1}^{j-1}e_{i,1,0}\wedge e_{j,0,1}\wedge\bigwedge_{i=j+1}^{m}\Eq_i\Bigr)
+\vee\bigwedge_{i=1}^{m}e_{i,1,0},
+\]
+and $\Su_1$ is the same formula with the indices $m+1,\dots,2m$ in place of
+$1,\dots,m$. Let $\Delta$ be the conjunction of the following formulas, where
+$s\in\{1,2\}$ and $\delta,\delta'\in D$.
+\begin{enumerate}
+\item[($\Delta1$)] $\neg(c_a\wedge c_{a'})$ for $a\ne a'$ in $A$.
+\item[($\Delta2$)] $\Ad_s\to p^s_\delta\vee p^s_{\delta'}$ for $\delta\ne\delta'$.
+\item[($\Delta3$)] $\bigwedge_{\delta\in D}p^s_\delta\to
+\bigvee_{i=1}^{2m}(\neg c_{(s,i,0)}\wedge\neg c_{(s,i,1)})$.
+\item[($\Delta4$)] $\Ad_1\wedge\Ad_2\wedge\bigwedge_{i=1}^{2m}\Eq_i\to p^1_\delta\vee p^2_{\delta'}$ for
+$\delta\ne\delta'$.
+\item[($\Delta5$)] $\Ad_1\wedge\Ad_2\wedge\Su_0\wedge\bigwedge_{i=m+1}^{2m}\Eq_i\to p^1_\delta\vee p^2_{\delta'}$ for
+$(\delta,\delta')\notin D_h$, and
+$\Ad_1\wedge\Ad_2\wedge\Su_1\wedge\bigwedge_{i=1}^{m}\Eq_i\to p^1_\delta\vee p^2_{\delta'}$ for
+$(\delta,\delta')\notin D_v$.
+\item[($\Delta6$)] $\Ad_1\wedge\bigwedge_{i=1}^{2m}\neg c_{(1,i,\bar z_i)}\to p^1_\delta$ for $0\le a<l$ and
+$\delta\ne w_a$, where $z$ is the sequence of the place $(a,0)$.
+\end{enumerate}
+Let $\alpha=\Delta\to\bigvee_{a\in A}\neg c_a$.
+\end{defi}
+
+The variable $c_a$ marks the maximal element which belongs to $a$. In the refutation obtained from a tiling, $p^s_\delta$ holds at an
+element if no place with the tile $\delta$ is visible from it in the copy $s$. The formula $\Ad_s$ says that at most one value is visible for every digit in the copy
+$s$; if in addition one place is visible in each copy, then $\Eq_i$ says that the $i$-th digits of the two places agree, and
+$\Su_0$ and $\Su_1$ say that the first or the second coordinate increases by $1$. With this reading, ($\Delta2$) and ($\Delta3$) give every
+place exactly one tile, ($\Delta4$) makes the two copies agree, ($\Delta5$) is the condition on
+neighbouring tiles, and ($\Delta6$) is the initial condition.
+
+\begin{figure}[ht]
+\begin{tikzpicture}[x=1cm,y=.8cm,font=\small,every node/.style={inner sep=3pt}]
+\node (r) at (4,0) {least element};
+\node (u) at (4,1.2) {$t_{K_1(z)\cup K_2(z')}$};
+\node (l) at (1.3,2.4) {$t_{K_1(z)}$};
+\node (q) at (6.7,2.4) {$t_{K_2(z')}$};
+\node (a) at (0,3.7) {$m_{(1,1,z_1)}$};\node at (1.3,3.7) {$\cdots$};\node (b) at (2.7,3.7) {$m_{(1,2m,z_{2m})}$};
+\node (c) at (5.4,3.7) {$m_{(2,1,z'_1)}$};\node at (6.7,3.7) {$\cdots$};\node (d) at (8.2,3.7) {$m_{(2,2m,z'_{2m})}$};
+\draw (r)--(u) (u)--(l) (u)--(q) (l)--(a) (l)--(b) (q)--(c) (q)--(d);
+\node[right] at (7.6,2.4) {tile of the place $z'$};\node[left] at (.4,2.4) {tile of the place $z$};
+\end{tikzpicture}
+\caption{Two places are compared at $t_{K_1(z)\cup K_2(z')}$. Lines denote the relation $\le$.}\label{fig:grid}
+\end{figure}
+
+\begin{lem}\label{lem:read}
+Let $F$ be a frame with maximal elements $m_a$, $a\in A$, pairwise different, and let $v$ be
+an assignment such that $m_a\in v(c_{a'})$ if and only if $a=a'$. For $x\in F$ let
+$\mu(x)=\{a\in A:\ x\le m_a\}$. Let every element of $F$ be below some $m_a$.
+\begin{enumerate}
+\item $\neg c_a$ holds at $x$ if and only if $a\notin\mu(x)$.
+\item Let $K_1(z)\cup K_2(z')\subseteq\mu(x)$. If $\Ad_1\wedge\Ad_2$ holds at $x$, then the
+following is true: $\Eq_i$ holds at $x$ if and only if $z_i=z'_i$, for $1\le i\le2m$; and
+$\Su_0$ \textup{(}$\Su_1$\textup{)} holds at $x$ if and only if the first \textup{(}second\textup{)} coordinate of the place
+$z'$ is the successor modulo $2^m$ of the first \textup{(}second\textup{)} coordinate of $z$.
+\item $\Ad_1\wedge\Ad_2$ holds at $x$ if $\mu(x)=K_1(z)\cup K_2(z')$, and
+$\Ad_s$ holds at $x$ if $\mu(x)=K_s(z)$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) If $a\in\mu(x)$, then $c_a$ holds at $m_a\ge x$. If $\neg c_a$ does not hold at $x$,
+then $c_a$ holds at some $y\ge x$, and at every $m_{a'}\ge y$; so $a'=a$ and $x\le m_a$.
+
+(2) By (1) and $\Ad_1\wedge\Ad_2$, for each $s$ and $i$ at most one of $(s,i,0)$, $(s,i,1)$
+is in $\mu(x)$; so these are $(1,i,z_i)$ and $(2,i,z'_i)$. Hence $e_{i,\beta,\gamma}$ holds
+at $x$ if and only if $z_i=\beta$ and $z'_i=\gamma$. The statements follow, because the
+binary representation of $a+1$ modulo $2^m$ is obtained from the one of $a$ by changing the
+digits $1$ before the first digit $0$ into $0$ and this digit $0$ into $1$; if all digits are $1$,
+then $a+1$ is $0$ modulo $2^m$.
+
+(3) is clear by (1).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grid}]
+The formula $\alpha$ is computed in polynomial time, since $D$ is fixed. (ii) implies (iii)
+because $M_k\in\C_k$.
+
+(i)$\Rightarrow$(ii): Let $\tau$ be a tiling; we write $\tau(z)$ for the tile of the place
+given by $z$. In $\PP(A)$, ordered by reverse inclusion, let $m_a=\{a\}$, so that
+$\mu(X)=X$, let $v(c_a)=\{\{a\}\}$, and let $v(p^s_\delta)$ be the set of the $X$ which
+contain no set $K_s(z)$ with $\tau(z)=\delta$. These are up-sets, and
+Lemma~\ref{lem:read} applies. At $A$ no formula $\neg c_a$ holds.
+
+We show that $\Delta$
+holds at every $X\in\PP(A)$; then $\alpha$ is refuted. ($\Delta1$) is clear. For an implication it suffices to show at every $X$ that
+the conclusion holds if the premise holds. ($\Delta2$): If $\Ad_s$ holds at
+$X$, then $X$ contains at most one set $K_s(z)$; so $p^s_\delta$ or $p^s_{\delta'}$ holds at
+$X$. ($\Delta3$): If all $p^s_\delta$ hold at $X$, then $X$ contains no set $K_s(z)$. So
+there is $i$ such that $X$ contains neither $(s,i,0)$ nor $(s,i,1)$.
+
+($\Delta4$),
+($\Delta5$): Suppose that the premise holds at $X$ and that neither $p^1_\delta$ nor
+$p^2_{\delta'}$ holds at $X$. Then there are $z,z'$ with
+$K_1(z)\cup K_2(z')\subseteq X$, $\tau(z)=\delta$ and $\tau(z')=\delta'$. By
+Lemma~\ref{lem:read}(2), $z=z'$ in the case of ($\Delta4$), so $\delta=\delta'$; and in the
+case of ($\Delta5$) the place $z'$ is the right or the upper neighbour of $z$, so
+$(\delta,\delta')\in D_h$ or $(\delta,\delta')\in D_v$. ($\Delta6$): If the premise holds at $X$ and
+$p^1_\delta$ does not, then $X$ contains a set $K_1(z')$ with $\tau(z')=\delta$. By the premise
+$z'=z$, so $\delta=w_a$.
+
+(iii)$\Rightarrow$(i): Let $E\in\C_k$, let $v$ be an assignment in $E$ and let $x\in E$ be
+an element at which $\Delta$ holds and $\bigvee_a\neg c_a$ does not. We replace $E$ by $\up x$, which belongs
+to $\C_j$ for some $j\le k$. For every $a\in A$ there is an element $y\ge x$ at which $c_a$
+holds, and hence a maximal element $m_a$ at which $c_a$ holds. By ($\Delta1$), $c_{a'}$ does
+not hold at $m_a$ for $a'\ne a$. So the $k$ elements $m_a$ are different, $j=k$, and these
+are all maximal elements. We enumerate them by $A$ in place of $[k]$. So
+Lemma~\ref{lem:read} applies, and the elements $t_K$ exist for all $K\in\PP(A)$, with $\mu(t_K)=K$.
+
+Let $s\in\{1,2\}$ and $z\in\{0,1\}^{2m}$, and let $y=t_{K_s(z)}$. The conclusion of ($\Delta3$)
+does not hold at $y$, by Lemma~\ref{lem:read}(1). So there is $\delta$ such that $p^s_\delta$ does not hold at $y$. As
+$\Ad_s$ holds at $y$, there is exactly one such $\delta$ by ($\Delta2$); we denote it by
+$\tau_s(z)$.
+
+For $z,z'$ let $u=t_{K_1(z)\cup K_2(z')}$. Then $u\le t_{K_1(z)}$ and
+$u\le t_{K_2(z')}$; so neither $p^1_{\tau_1(z)}$ nor $p^2_{\tau_2(z')}$ holds at $u$, and
+$\Ad_1\wedge\Ad_2$ holds at $u$. For $z=z'$ all formulas $\Eq_i$ hold at $u$, and ($\Delta4$) gives
+$\tau_1(z)=\tau_2(z)$. Let $\tau=\tau_1=\tau_2$. If $z'$ is the right neighbour of $z$, then
+the premise of the first formula in ($\Delta5$) holds at $u$ by Lemma~\ref{lem:read}(2), and
+so $(\tau(z),\tau(z'))\in D_h$. In the same way $(\tau(z),\tau(z'))\in D_v$ if $z'$ is the
+upper neighbour of $z$. If $z$ is the sequence of the place $(a,0)$ with $a<l$, then the
+premise of ($\Delta6$) holds at $t_{K_1(z)}$, and so $\tau(z)=w_a$. Hence $\tau$ is a tiling with initial condition $w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decidable}]
+(1) follows from Propositions~\ref{prop:pspace} and~\ref{prop:hard}, since $\Lambda_k\subseteq\Lambda_1$.
+
+(2) The upper bound is Proposition~\ref{prop:nexp}. For the lower bound let $\mathcal D$ be the tile
+system of Fact~\ref{fact:tob}. We map a sequence $w$ of length $l$ to the pair $(\alpha,8(l+1))$, where $\alpha$ is the
+formula of Theorem~\ref{thm:grid} for $m=l+1$.
+
+(3) The existence of a homomorphism between two finite graphs is decidable. So
+the number $k$ of Corollary~\ref{cor:all}(1) can be computed, and
+$\Lg([a,\top])=\Lambda_k$. The claim follows from (2).
+\end{proof}
+
+\section{Undecidability between \texorpdfstring{$\Li$}{Lambda\_infinity} and
+\texorpdfstring{$\ML$}{ML}}\label{sec:undec}
+
+We now turn to the logics between $\Li$ and $\ML$, where $\Li\subsetneq\ML$ by
+Proposition~\ref{prop:f4}. In the last section the size of the torus was fixed in advance. If we ask whether there is a torus tiling
+of any size, we obtain an undecidable problem.
+
+\begin{fact}[Gurevich and Koryakov {\cite[Theorem~1 and Lemma~2]{GK}}]\label{fact:gk}
+The set of the tile systems which have a torus tiling is recursively
+enumerable, and every recursively enumerable set is many-one reducible to
+it. In particular it is not recursive.
+\end{fact}
+
+Fact~\ref{fact:gk} is usually stated for square tiles with coloured edges and for
+periodic tilings of the plane. For a finite set $D$ of such tiles let
+$D_h$ and $D_v$ consist of the pairs of tiles which may be placed next to
+each other horizontally and vertically; a tiling with two linearly
+independent periods has a horizontal and a vertical period, and so it is
+the same as a torus tiling.
+
+We prove the following theorem; the formula $\alpha_{\mathcal D}$ is given in Definition~\ref{def:alpha}.
+
+\begin{thm}\label{thm:reduction}
+There is a computable map which assigns to every tile system $\mathcal D$ a
+formula $\alpha_{\mathcal D}$ such that
+\begin{enumerate}
+\item[(a)] if $\mathcal D$ has a torus tiling, then
+$\alpha_{\mathcal D}\notin\ML$;
+\item[(b)] if $\mathcal D$ has no torus tiling, then
+$\alpha_{\mathcal D}\in\Li$.
+\end{enumerate}
+\end{thm}
+
+Note that $\alpha_{\mathcal D}$ lies outside the largest logic $\ML$ in the first case and inside the smallest logic $\Li$ in the second.
+
+\begin{cor}\label{cor:undec}
+Let $L$ be a logic with $\Li\subseteq L\subseteq\ML$. Then $L$ is not
+recursively enumerable. In particular $L$ is undecidable and has no recursively enumerable axiomatization.
+\end{cor}
+\begin{proof}
+By Theorem~\ref{thm:reduction}, $\alpha_{\mathcal D}\in L$ if and only if
+$\mathcal D$ has no torus tiling. If $L$ were recursively enumerable, then so
+would be the set of the tile systems without a torus tiling, and the set in
+Fact~\ref{fact:gk} would be recursive. The least logic containing a recursively
+enumerable set of formulas is recursively enumerable.
+\end{proof}
+
+A set of formulas is \emph{$\Pi^0_1$-complete} if
+its complement is recursively enumerable and every recursively enumerable set is
+many-one reducible to this complement.
+
+\begin{cor}\label{cor:pi}
+\begin{enumerate}
+\item $\Li$ is $\Pi^0_1$-complete.
+\item There is no total computable function $\beta$ from the set of all formulas to
+the positive integers such that $\varphi\notin\Lambda_{\beta(\varphi)}$ for all
+formulas $\varphi\notin\Li$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(1) By Proposition~\ref{prop:nexp} the set of the formulas $\varphi$ with
+$\varphi\notin\Lambda_k$ for some $k$ is recursively enumerable; this is the
+complement of $\Li$. By Theorem~\ref{thm:reduction} and Fact~\ref{fact:gk},
+every recursively enumerable set is many-one reducible to this complement.
+
+(2) Suppose that $\beta$ is such a function. As
+$\Li\subseteq\Lambda_{\beta(\varphi)}$, we have $\varphi\in\Li$ if and only if
+$\varphi\in\Lambda_{\beta(\varphi)}$. By Proposition~\ref{prop:nexp} this
+is decidable, which contradicts Corollary~\ref{cor:undec}.
+\end{proof}
+
+\subsection{Labels and formulas}\label{ssec:labels}
+
+We follow the approach of Almeida and Knudstorp \cite{AK} and Pawlowski \cite{P}, with changes that are explained in
+Remark~\ref{rem:ak}. The intended refutation of $\alpha_{\mathcal D}$ lives in a frame $M_\Omega$, where the set $\Omega$
+consists of the columns and the rows of a torus, with an even number of each. A pair of a column and a row is a place of the torus,
+and it is labelled with the tile at this place. A pair of two columns, or of two rows, is labelled with the information whether
+they are neighbours. Since the numbers of columns and of rows are even, neighbours have different parity, and the label of two neighbours also records the parity of the first one; this gives the torus a direction.
+
+A few larger subsets of $\Omega$ also get labels ($\dH_i$ and $\dV_j$ below), and by means of (C2) they will force every column and every row to have a successor.
+
+The argument in \cite{AK} uses that an element of $M_\Omega$ which is below only one maximal element is itself maximal. As $F_4$ shows, this fails
+in the classes $\C_k$, and for this reason we choose the labels in such a way that none of them has exactly one immediate successor. We first define the set of the labels, with an order which tells which labels are visible from which.
+
+Let $\mathcal D=(D,D_h,D_v)$ be a tile system. Indices $i,j$ are in
+$\{0,1\}$, and $\bar\imath=1-i$, $\bar\jmath=1-j$. Let
+$W=(W_{ij})_{i,j\in\{0,1\}}$ be a family of nonempty subsets of $D$. The set $W_{ij}$ is intended to consist of the
+tiles which occur at the places of parity $(i,j)$. These sets are not known in advance, and so we shall treat all families $W$
+simultaneously.
+
+\begin{defi}\label{def:pw}
+$Q_W$ is the frame with the following elements, called \emph{labels}.
+\begin{enumerate}
+\item[(i)] The \emph{colours} $\Ho_0,\Ho_1,\Ve_0,\Ve_1$; these are the
+maximal elements.
+\item[(ii)] The \emph{edge labels}: $\Rr_0,\Rr_1,\Rr_*$, below $\Ho_0$
+and $\Ho_1$; $\Ss_0,\Ss_1,\Ss_*$, below $\Ve_0$ and $\Ve_1$; and
+$\Tt_{ij\delta}$ for $i,j\in\{0,1\}$, $\delta\in W_{ij}$, below $\Ho_i$ and
+$\Ve_j$. An edge label is strictly below exactly two labels, and
+these are colours $X,Y$; we say that it is an edge label \emph{over} $X,Y$.
+\item[(iii)] The labels $\dH_0,\dH_1$, where $\dH_i$ is below
+$\Ss_0,\Ss_1,\Ss_*$ and all $\Tt_{ij\delta}$ ($j\in\{0,1\}$, $\delta\in W_{ij}$)
+and the colours above these; and $\dV_0,\dV_1$, where $\dV_j$ is below
+$\Rr_0,\Rr_1,\Rr_*$ and all $\Tt_{ij\delta}$ ($i\in\{0,1\}$, $\delta\in W_{ij}$)
+and the colours above these.
+\item[(iv)] The least element $\rt$.
+\end{enumerate}
+Apart from $q\le q$ there are no other relations.
+\end{defi}
+
+\begin{figure}[ht]
+\begin{tikzpicture}[x=1.15cm,y=.95cm,font=\small,every node/.style={inner sep=2pt}]
+\node (H0) at (0,3) {$\Ho_0$};\node (H1) at (3,3) {$\Ho_1$};
+\node (V0) at (6,3) {$\Ve_0$};\node (V1) at (9,3) {$\Ve_1$};
+\node (R) at (1.5,2) {$\Rr_0,\Rr_1,\Rr_*$};
+\node (T) at (4.5,2) {$\Tt_{ij\delta}$};
+\node (S) at (7.5,2) {$\Ss_0,\Ss_1,\Ss_*$};
+\node (dH) at (6,1) {$\dH_0,\dH_1$};
+\node (dV) at (3,1) {$\dV_0,\dV_1$};
+\node (r) at (4.5,0) {$\rt$};
+\draw (R)--(H0) (R)--(H1) (S)--(V0) (S)--(V1);
+\draw[dashed] (T)--(H0) (T)--(H1) (T)--(V0) (T)--(V1);
+\draw (dH)--(S) (dV)--(R);
+\draw[dashed] (dH)--(T) (dV)--(T);
+\draw (r)--(dH) (r)--(dV);
+\end{tikzpicture}
+\caption{The frame $Q_W$. A dashed line indicates that only labels with matching
+indices are related: $\Tt_{ij\delta}$ is below $\Ho_i$ and $\Ve_j$ only,
+$\dH_i$ is below $\Tt_{ij\delta}$ for this $i$ and all $j,\delta$, and $\dV_j$ is
+below $\Tt_{ij\delta}$ for this $j$ and all $i,\delta$.}\label{fig:labels}
+\end{figure}
+
+So $\Ho_{\bar\imath}$ is not above $\dH_i$, and $\Ve_{\bar\jmath}$ is not
+above $\dV_j$. In the intended meaning $\Ho_i$ and $\Ve_j$ are the colours of the columns of parity $i$ and of the rows of
+parity $j$, and $\Tt_{ij\delta}$ says that a column and a row of these parities meet in the tile
+$\delta$. The label $\Rr_i$ marks a pair of a column of parity $i$ and the
+next column, and $\Rr_*$ the other pairs of columns of different parity;
+the labels $\Ss$ do the same for rows. The label $\dH_i$ belongs to the
+set of all columns of parity $i$ and all rows.
+
+\begin{defi}\label{def:alpha}
+We choose pairwise different variables, one for every label $q$, and denote
+the variable chosen for $q$ by $p_q$; it holds at an element if the label $q$ is not visible from it. The purpose of ($\Delta2$) is that every
+visible label $q$ is the least visible label of some element further up. Let $\Delta_W$ be the conjunction of the following
+formulas.
+\begin{enumerate}
+\item[($\Delta1$)] $p_u\to p_q$ for labels $q<u$.
+\item[($\Delta2$)] $\bigl(\bigwedge_{u\not\ge q}p_u\to p_q\bigr)\to p_q$
+for every label $q$.
+\item[($\Delta3$)]
+$\neg(p_{\Ho_0}\wedge p_{\Ho_1}\wedge p_{\Ve_0}\wedge p_{\Ve_1})$.
+\item[($\Delta4$)] $\bigwedge_{\lambda}p_\lambda\to p_X\vee p_Y$ for
+every two different colours $X,Y$, where $\lambda$ ranges over the edge
+labels over $X,Y$.
+\item[($\Delta5$)] $p_{\Rr_i}\to p_{\dH_{\bar\imath}}\vee p_\lambda$ for
+$\lambda\in\{\Rr_*,\Rr_{\bar\imath}\}$, and
+$p_{\Ss_j}\to p_{\dV_{\bar\jmath}}\vee p_\lambda$ for
+$\lambda\in\{\Ss_*,\Ss_{\bar\jmath}\}$.
+\item[($\Delta6$)] For all $i,j$ and $\delta\in W_{ij}$:
+$\bigwedge_{\lambda}p_\lambda\to p_{\Rr_i}\vee p_{\Tt_{ij\delta}}$, where
+$\lambda$ ranges over $\Rr_*,\Rr_{\bar\imath}$ and the labels
+$\Tt_{\bar\imath j\delta'}$ with $\delta'\in W_{\bar\imath j}$ and
+$(\delta,\delta')\in D_h$; and
+$\bigwedge_{\lambda}p_\lambda\to p_{\Ss_j}\vee p_{\Tt_{ij\delta}}$, where
+$\lambda$ ranges over $\Ss_*,\Ss_{\bar\jmath}$ and the labels
+$\Tt_{i\bar\jmath\delta'}$ with $\delta'\in W_{i\bar\jmath}$ and
+$(\delta,\delta')\in D_v$.
+\end{enumerate}
+Let $\alpha_W=\Delta_W\to p_\rt$, and let $\alpha_{\mathcal D}$ be the
+conjunction of the formulas $\alpha_W$ for all families $W$ of four
+nonempty subsets of $D$. It is computed from $\mathcal D$.
+\end{defi}
+
+These formulas are easier to read in terms of the labels which are visible from an element.
+
+\begin{defi}\label{def:theta}
+Let $E$ be a frame and $v$ an assignment in $E$. For $x\in E$ let
+$\Theta(x)=\{q\in Q_W:\ x\notin v(p_q)\}$.
+\end{defi}
+
+The following lemma translates ($\Delta1$)--($\Delta6$) into conditions on $\Theta$. By (L2) every label which is visible from $x$ is the least visible label
+of some $y\ge x$; (L5) will produce neighbours, and (L6) will make neighbouring tiles match.
+
+\begin{lem}\label{lem:theta}
+Let $E$ be a rooted frame with least element $e$, and let $v$ be an
+assignment in $E$. Then $e\in v(\Delta_W)$ if and only
+if the following holds for all $x\in E$.
+\begin{enumerate}
+\item[(L1)] $\Theta(x)$ is an up-set of $Q_W$.
+\item[(L2)] If $q\in \Theta(x)$, then there is $y\ge x$ with $\Theta(y)=\up q$.
+\item[(L3)] $\Theta(x)$ contains a colour.
+\item[(L4)] If two different colours $X,Y$ are in $\Theta(x)$, then $\Theta(x)$
+contains an edge label over $X,Y$.
+\item[(L5)] If $\dH_{\bar\imath}\in \Theta(x)$ and $\Rr_*$ or
+$\Rr_{\bar\imath}$ is in $\Theta(x)$, then $\Rr_i\in \Theta(x)$. If
+$\dV_{\bar\jmath}\in \Theta(x)$ and $\Ss_*$ or $\Ss_{\bar\jmath}$ is in
+$\Theta(x)$, then $\Ss_j\in \Theta(x)$.
+\item[(L6)] If $\Rr_i,\Tt_{ij\delta}\in \Theta(x)$, then $\Theta(x)$ contains $\Rr_*$ or
+$\Rr_{\bar\imath}$ or a label $\Tt_{\bar\imath j\delta'}$ with $(\delta,\delta')\in D_h$.
+If $\Ss_j,\Tt_{ij\delta}\in \Theta(x)$, then $\Theta(x)$ contains $\Ss_*$ or
+$\Ss_{\bar\jmath}$ or a label $\Tt_{i\bar\jmath\delta'}$ with $(\delta,\delta')\in D_v$.
+\end{enumerate}
+Moreover $\Theta(y)\subseteq \Theta(x)$ for $x\le y$, for every assignment $v$.
+\end{lem}
+\begin{proof}
+The last statement holds because the sets $v(p_q)$ are up-sets. An implication holds at $e$ if and only if its conclusion holds at every $x\in E$ at which its premise holds. For ($\Delta1$) and
+($\Delta3$)--($\Delta6$) this gives (L1) and (L3)--(L6), by contraposition.
+($\Delta2$) for $q$ holds at $e$ if and only if for every $x$ with
+$q\in \Theta(x)$ the formula $\bigwedge_{u\not\ge q}p_u\to p_q$ does not hold
+at $x$, that is, there is $y\ge x$ with $q\in \Theta(y)$ and
+$\Theta(y)\subseteq\up q$. Together with (L1) this means $\Theta(y)=\up q$.
+\end{proof}
+
+\subsection{Tilings give refutations in \texorpdfstring{$\ML$}{ML}}\label{ssec:a}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}\textup{(a)}]
+Let $\tau$ be a torus tiling of $\mathcal D$. Replacing $\ell,\ell'$ by $6\ell,6\ell'$
+and extending $\tau$ periodically, we may assume that $\ell$ and $\ell'$ are
+even and at least $6$. Let $\Omega$ be the disjoint union of $\Z_\ell$ (the
+\emph{columns}) and $\Z_{\ell'}$ (the \emph{rows}). The colour of a column $a$
+is $\Ho_i$, where $i$ is the parity of $a$; the colour of a row $b$ is
+$\Ve_j$, where $j$ is the parity of $b$. Let $\Omega(X)$ be the set of the
+elements of colour $X$, and
+$W_{ij}=\{\tau(a,b):\ a\in\Omega(\Ho_i),\ b\in\Omega(\Ve_j)\}$.
+
+Every subset of $\Omega$ consisting of two elements of different colours
+gets an edge label over their colours. A column $a$ of parity $i$ and a
+row $b$ of parity $j$ get $\Tt_{ij\delta}$ with $\delta=\tau(a,b)$. Two columns
+$a,a'$ of different parity get $\Rr_i$ if $a'=a+1$ and $a$ has the parity
+$i$, and $\Rr_*$ if neither $a'=a+1$ nor $a=a'+1$. This is unambiguous,
+since $\ell\ge3$. For rows the labels $\Ss_0,\Ss_1,\Ss_*$ are defined similarly.
+
+The \emph{basic sets} are the following sets, each with a label: the
+sets $\{\omega\}$ with the colour of $\omega$; the pairs just described
+with their edge labels; the sets
+$\Omega(\Ho_i)\cup\Omega(\Ve_0)\cup\Omega(\Ve_1)$ with $\dH_i$; the sets
+$\Omega(\Ve_j)\cup\Omega(\Ho_0)\cup\Omega(\Ho_1)$ with $\dV_j$; and
+$\Omega$ with $\rt$. For $A\in M_\Omega$ let $\Theta(A)$ be the set of the
+labels of the basic sets contained in $A$. We have $\Theta(B)\subseteq \Theta(A)$
+if $B\subseteq A$. So $v(p_q)=\{A:\ q\notin \Theta(A)\}$ defines an assignment
+for which $\Theta$ is the map of Definition~\ref{def:theta}. We verify
+(L1)--(L6).
+
+\emph{If $A$ is a basic set with label $q$, then $\Theta(A)=\up q$.} This is
+clear for the sets with one or two elements and for $\Omega$, since every
+label is the label of a basic set. (For $\Rr_*$ and $\Ss_*$ this uses
+$\ell,\ell'\ge6$, for the labels $\Tt_{ij\delta}$ the definition of $W_{ij}$.) Let
+$A=\Omega(\Ho_i)\cup\Omega(\Ve_0)\cup\Omega(\Ve_1)$. The basic sets
+contained in $A$ are $A$, sets with one element, and pairs, and the
+labels of these pairs are $\Ss_0,\Ss_1,\Ss_*$ and all $\Tt_{ij\delta}$ with
+$j\in\{0,1\}$, $\delta\in W_{ij}$. So $\Theta(A)=\up\dH_i$. The case of $\dV_j$ is
+the same.
+
+This gives (L1) and (L2): if $q\in \Theta(A)$, there is a basic set
+$B\subseteq A$ with label $q$, and $\up q=\Theta(B)\subseteq \Theta(A)$. (L3) and
+(L4) are clear.
+
+(L5): Let $\dH_{\bar\imath}\in \Theta(A)$ and let $A$ contain two columns with
+the label $\Rr_*$ or $\Rr_{\bar\imath}$. One of them is a column $a$ of
+parity $i$. As $\dH_{\bar\imath}\in \Theta(A)$, all columns of parity
+$\bar\imath$ are in $A$, in particular $a+1$. So $\Rr_i\in \Theta(A)$. The
+case of rows is the same.
+
+(L6): Let $\{a,a+1\}\subseteq A$ have the label $\Rr_i$, so $a$ has the
+parity $i$, and let $\{c,b\}\subseteq A$ have the label $\Tt_{ij\delta}$,
+where $c$ is a column of parity $i$ and $b$ a row. If $c\ne a$, then the
+columns $c$ and $a+1$ have different parities and $a+1\ne c+1$; so the
+label of $\{c,a+1\}$ is $\Rr_*$ or $\Rr_{\bar\imath}$. If $c=a$, then
+$\delta=\tau(a,b)$, and $\{a+1,b\}$ has the label $\Tt_{\bar\imath j\delta'}$ with
+$\delta'=\tau(a+1,b)$ and $(\delta,\delta')\in D_h$. The case of rows is the same.
+
+By Lemma~\ref{lem:theta}, $\Omega\in v(\Delta_W)$. As $\rt\in \Theta(\Omega)$, we
+have $\Omega\notin v(p_\rt)$. So $\alpha_W\notin\Lg(M_\Omega)$, and
+$\alpha_{\mathcal D}\notin\ML$.
+\end{proof}
+
+
+
+\subsection{Refutations in frames of \texorpdfstring{$\C_k$}{C\_k} give tilings}\label{ssec:b}
+
+For the converse direction we start with an arbitrary refutation in a frame of $\C_k$ and have to recover a torus. The columns
+and rows will be the maximal elements of the frame, coloured by their labels, and the label of a pair $a,b$ is read off at the element $t_{\{a,b\}}$. Condition (C2) gives every
+column a successor of the other parity (Lemma~\ref{lem:succ}), and (C1), for sets with three elements, shows that neighbouring tiles match
+(Lemma~\ref{lem:match}). Since the frame is finite, the sequence of the successors runs into a cycle, and this closes the
+torus.
+
+Let $E\in\C_k$ with least element $e$, and let $v$ be an assignment in $E$ with $e\in v(\Delta_W)$ and
+$e\notin v(p_\rt)$. Let $\Theta$ be the map of Definition~\ref{def:theta}. So
+(L1)--(L6) hold, and $\Theta(e)=Q_W$ by (L1). This setting is fixed in
+Lemmas~\ref{lem:col}--\ref{lem:match}. We construct a torus tiling of
+$\mathcal D$.
+
+We use that $\mu(t_K)=K$ and $\mu(s_K(x))=K$, and that $K\subseteq\mu(y)$
+implies $y\le t_K$ (Lemma~\ref{lem:ts}). We write $t_{ab}$ for $t_{\{a,b\}}$.
+As above, $i$ and $j$ are in $\{0,1\}$; elements of $[k]$ are denoted by
+$a,b,c$.
+
+\begin{lem}\label{lem:col}
+For every $a\in[k]$ there is a colour $\kappa(a)$ with
+$\Theta(m_a)=\{\kappa(a)\}$. For $y\in E$, the colours in $\Theta(y)$ are the
+colours $\kappa(a)$ with $a\in\mu(y)$.
+\end{lem}
+\begin{proof}
+By (L3) there is a colour $X\in \Theta(m_a)$, and by (L2), since $m_a$ is
+maximal, $\Theta(m_a)=\up X=\{X\}$. If $a\in\mu(y)$, then
+$\Theta(m_a)\subseteq \Theta(y)$. Conversely let $X\in \Theta(y)$ be a colour. By (L2)
+there is $z\ge y$ with $\Theta(z)=\{X\}$. For $a\in\mu(z)$ we have
+$a\in\mu(y)$ and $\Theta(m_a)\subseteq \Theta(z)$, so $\kappa(a)=X$.
+\end{proof}
+
+\begin{lem}\label{lem:edge}
+Let $a,b\in[k]$, and let $X=\kappa(a)$ and $Y=\kappa(b)$ be different.
+Then there is exactly one edge label $\lambda$ in $\Theta(t_{ab})$, it is an
+edge label over $X,Y$, and $\Theta(t_{ab})=\up\lambda$. We write
+$\lambda=\lambda(a,b)$.
+\end{lem}
+\begin{proof}
+By Lemmas~\ref{lem:col} and~\ref{lem:ts}(5), the colours in $\Theta(t_{ab})$ are
+$X$ and $Y$. By (L4) there is an edge label $\lambda$ over $X,Y$ in
+$\Theta(t_{ab})$, and by (L2) there is $z\ge t_{ab}$ with $\Theta(z)=\up\lambda$.
+As $X,Y\in \Theta(z)$ and $\mu(z)\subseteq\{a,b\}$, Lemma~\ref{lem:col} gives
+$\mu(z)=\{a,b\}$. So $z\le t_{ab}$, and $z=t_{ab}$.
+\end{proof}
+
+\begin{lem}\label{lem:inL}
+Let $y\in E$, and let $\lambda$ be an edge label over $X,Y$. Then
+$\lambda\in \Theta(y)$ if and only if there are $a,b\in\mu(y)$ with
+$\kappa(a)=X$, $\kappa(b)=Y$ and $\lambda(a,b)=\lambda$.
+\end{lem}
+\begin{proof}
+If there are such $a,b$, then $y\le t_{ab}$ and
+$\lambda\in \Theta(t_{ab})\subseteq \Theta(y)$. Conversely, let $\lambda\in \Theta(y)$.
+By (L2) there is $z\ge y$ with $\Theta(z)=\up\lambda$, and by
+Lemma~\ref{lem:col} there are $a,b\in\mu(z)\subseteq\mu(y)$ with
+$\kappa(a)=X$, $\kappa(b)=Y$. As $z\le t_{ab}$, we have
+$\lambda(a,b)\in \Theta(z)=\up\lambda$, and $\lambda$ is the only edge label
+in $\up\lambda$.
+\end{proof}
+
+We come to the successors. The label $\dH_{\bar\imath}$ provides an element from which columns of the other parity are visible but
+no columns of parity $i$; by (C2) we add the given column $a$ to it.
+
+\begin{lem}\label{lem:succ}
+If $\kappa(a)=\Ho_i$, then there is $a'\in[k]$ with
+$\kappa(a')=\Ho_{\bar\imath}$ and $\lambda(a,a')=\Rr_i$. If
+$\kappa(b)=\Ve_j$, then there is $b'\in[k]$ with
+$\kappa(b')=\Ve_{\bar\jmath}$ and $\lambda(b,b')=\Ss_j$.
+\end{lem}
+\begin{proof}
+We prove the first statement; the second is proved in the same way with
+$\dV_{\bar\jmath}$. As $\dH_{\bar\imath}\in \Theta(e)$, there is $y\in E$ with
+$\Theta(y)=\up\dH_{\bar\imath}$, by (L2). This set contains
+$\Ho_{\bar\imath}$ and does not contain $\Ho_i$. So there is
+$c\in\mu(y)$ with $\kappa(c)=\Ho_{\bar\imath}$, and no element of
+$\mu(y)$ has the colour $\Ho_i$.
+
+Let $K=\mu(y)\cup\{a\}$ and
+$x=s_K(e)$. Then $\mu(x)=K$, and $x\le y$ because $y\ge e$ and
+$\mu(y)\subseteq K$. So $\dH_{\bar\imath}\in \Theta(x)$. By
+Lemma~\ref{lem:inL}, $\lambda(a,c)\in \Theta(x)$; this is one of
+$\Rr_0,\Rr_1,\Rr_*$. By (L5) we have $\Rr_i\in \Theta(x)$ in all cases. By
+Lemma~\ref{lem:inL} there are $a_1,a'\in K$ with $\kappa(a_1)=\Ho_i$,
+$\kappa(a')=\Ho_{\bar\imath}$ and $\lambda(a_1,a')=\Rr_i$. The only
+element of $K$ of colour $\Ho_i$ is $a$; so $a_1=a$.
+\end{proof}
+
+\begin{lem}\label{lem:match}
+Let $\kappa(a)=\Ho_i$, $\kappa(a')=\Ho_{\bar\imath}$,
+$\kappa(b)=\Ve_j$, $\lambda(a,a')=\Rr_i$,
+$\lambda(a,b)=\Tt_{ij\delta}$ and $\lambda(a',b)=\Tt_{\bar\imath j\delta'}$. Then
+$(\delta,\delta')\in D_h$. Let $\kappa(a)=\Ho_i$, $\kappa(b)=\Ve_j$,
+$\kappa(b')=\Ve_{\bar\jmath}$, $\lambda(b,b')=\Ss_j$,
+$\lambda(a,b)=\Tt_{ij\delta}$ and $\lambda(a,b')=\Tt_{i\bar\jmath\delta'}$. Then
+$(\delta,\delta')\in D_v$.
+\end{lem}
+\begin{proof}
+We prove the first statement. Let $K=\{a,a',b\}$ and $x=t_K$; so
+$\mu(x)=K$. The elements of $K$ have three different colours. By
+Lemma~\ref{lem:inL} the edge labels in $\Theta(x)$ are $\Rr_i$, $\Tt_{ij\delta}$
+and $\Tt_{\bar\imath j\delta'}$. By (L6), $\Theta(x)$ contains $\Rr_*$ or
+$\Rr_{\bar\imath}$ or some $\Tt_{\bar\imath j\delta''}$ with $(\delta,\delta'')\in D_h$. So
+the last case holds with $\delta''=\delta'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}\textup{(b)}]
+Suppose $\alpha_{\mathcal D}\notin\Li$. Then there are $W$, $k$,
+$E'\in\C_k$, an assignment in $E'$ and $e\in E'$ such that
+$\Delta_W$ holds at $e$ and $p_\rt$ does not. By
+Lemma~\ref{lem:above}, $\up e$ belongs to $\C_{k'}$ for some $k'$. So we are in
+the situation described above, with $\up e$ in place of $E$ and $k'$ in place of $k$; from now on we write $k$ for $k'$.
+
+By Lemma~\ref{lem:col} and $\Theta(e)=Q_W$ there is $a_0\in[k]$ of colour
+$\Ho_0$. By Lemma~\ref{lem:succ} there are $a_1,a_2,\dots$ in $[k]$ such that,
+for all $n\ge0$ and the parity $i$ of $n$, $\kappa(a_n)=\Ho_i$ and
+$\lambda(a_n,a_{n+1})=\Rr_i$. As $[k]$ is finite, there are $n_0\ge0$ and
+$\ell\ge1$ with $a_{n_0}=a_{n_0+\ell}$; the number $\ell$ is even, since
+$a_{n_0}$ has only one colour. Similarly there are $b_0,b_1,\dots$ in $[k]$ such
+that, for all $n\ge0$ and the parity $j$ of $n$, $\kappa(b_n)=\Ve_j$ and
+$\lambda(b_n,b_{n+1})=\Ss_j$, and there are $n_1\ge0$ and an even $\ell'\ge1$
+with $b_{n_1}=b_{n_1+\ell'}$.
+
+For $0\le n<\ell$ and $0\le n'<\ell'$ let
+$\tau(n,n')$ be the tile $\delta$ for which
+$\lambda(a_{n_0+n},b_{n_1+n'})=\Tt_{ij\delta}$, where $i,j$ are the parities of
+$n_0+n$ and $n_1+n'$; it exists by Lemma~\ref{lem:edge}. By
+Lemma~\ref{lem:match}, and since $a_{n_0+\ell}=a_{n_0}$ and
+$b_{n_1+\ell'}=b_{n_1}$, this is a torus tiling of $\mathcal D$.
+\end{proof}
+
+\begin{rem}\label{rem:ak}
+For $L=\ML$, Corollary~\ref{cor:undec} is \cite[Theorem~6.3]{P} and \cite[Theorem~4.9]{AK}, where the torus tiling problem is reduced, too. The four colours for the parities of columns and rows, the labels
+for tiles and for neighbouring columns and rows, the families $W$, and the
+conditions which force successors and matching (($\Delta5$) and ($\Delta6$)
+in Definition~\ref{def:alpha}) are taken from \cite[Sections~3 and~4]{AK}; variables which express that a
+label does not occur are used in \cite{P}. The proof given here does not use the
+results of these preprints.
+
+What is new is statement (b) for the classes $\C_k$. The posets of labels in \cite{AK} and \cite{P} contain
+elements with exactly one immediate successor, and the argument of
+\cite[Lemma~4.6]{AK} uses that $m_a$ is the only element of $M_\Omega$ which is below $m_a$ and below no other maximal element. This fails in $\C_k$, as $F_4$ shows. So their arguments do not carry over directly, and we do not know whether (b) holds
+for the formulas of \cite{AK} and \cite{P}. The labels of Definition~\ref{def:pw} (the labels
+$\dH_i$ and $\dV_j$ in place of the simplex and cut points of \cite{AK}) have no
+such elements.
+\end{rem}
+
+\section{Axiomatizations in finitely many variables}\label{sec:axiom}
+
+The second part of Theorem~\ref{main:B} is the following statement.
+
+\begin{thm}\label{thm:axiom}
+Let $L$ be a logic with $\Li\subseteq L\subseteq\ML$, and let $n\ge0$. Then $L$
+is not axiomatized by any set of formulas in which only the variables
+$p_1,\dots,p_n$ occur. In particular $L$ is not axiomatized by a finite set of
+formulas.
+\end{thm}
+
+For $L=\ML$ this is the theorem of Maksimova, Skvortsov and Shehtman \cite{MSS}. Let us recall the pattern of
+their proof. They construct, for every $n$, a frame $\Xi_n$ in which some formula of $\ML$ fails, although all
+formulas of $\ML$ in $n$ variables are valid in it. So the formulas in $n$ variables do not suffice. To
+extend the argument to all logics between $\Li$ and $\ML$ we show that already some formula of $\Li$ fails in $\Xi_n$. This will follow from a
+rigidity property of the frames without duplicates, which we prove first.
+
+\subsection{Images without duplicates}\label{ssec:rigid}
+
+\begin{defi}[\cite{MSS}]\label{def:dup}
+Let $F$ be a frame and $u<w$ in $F$. The element $w$ is an \emph{immediate
+successor} of $u$ if there is no $z\in F$ with $u<z<w$. The frame $F$ is
+\emph{without duplicates} if no element of $F$ has exactly one immediate
+successor.
+\end{defi}
+
+In a frame without duplicates one can always branch off from a given path:
+
+\begin{lem}\label{lem:dup}
+Let $F$ be a frame without duplicates and let $u<w$ in $F$. Then there is
+$w'\ge u$ with $w'\not\le w$ and $w\not\le w'$.
+\end{lem}
+\begin{proof}
+Let $u'$ be a maximal element of the set $\{z\in F:\ u\le z<w\}$. Then $w$ is an
+immediate successor of $u'$. As $F$ is without duplicates, $u'$ has another
+immediate successor $w'$. If $w'<w$, then $w'$ contradicts the choice of $u'$;
+if $w<w'$, then $u'<w<w'$, and $w'$ is not an immediate successor of $u'$. So
+$w'$ has the required property.
+\end{proof}
+
+For p-morphisms from a frame of $\C_k$ this has a strong consequence. The elements $x$ with the same set $\mu(x)$ are all
+sent to the same element.
+
+\begin{prop}\label{prop:rigid}
+Let $E\in\C_k$, let $F$ be a frame without duplicates, and let $f\colon E\to F$
+be a p-morphism. Then $f(x)=f(t_{\mu(x)})$ for every $x\in E$.
+\end{prop}
+\begin{proof}
+Suppose this is false, and let $x$ be a counterexample for which the number of
+elements of $K=\mu(x)$ is as small as possible. We have $x\le t_K$, so
+$f(x)<w$ for $w=f(t_K)$. By Lemma~\ref{lem:dup} there is $w'\ge f(x)$ which is
+incomparable with $w$, and by the back condition there is $y\ge x$ with
+$f(y)=w'$. Let $K'=\mu(y)$; then $K'\subseteq K$. If $K'=K$, then $y\le t_K$ and
+$w'\le w$, a contradiction. So $K'$ has fewer elements than $K$, and
+$f(t_{K'})=f(y)=w'$ by the choice of $x$. But $t_K\le t_{K'}$ by
+Lemma~\ref{lem:ts}(6), so $w\le w'$, a contradiction.
+\end{proof}
+
+So a p-morphism from $E$ to $F$ is determined by its values on the copy of $M_k$ which consists of the elements $t_K$. Hence we can replace $E$ by $M_k$.
+
+\begin{thm}\label{thm:same}
+Let $F$ be a rooted frame without duplicates.
+\begin{enumerate}
+\item For every $k\ge1$ the following are equivalent:
+$\Lambda_k\subseteq\Lg(F)$; $\Lg(M_k)\subseteq\Lg(F)$; $F$ is an image of $M_j$
+for some $j\le k$.
+\item The following are equivalent: $\Li\subseteq\Lg(F)$;
+$\ML\subseteq\Lg(F)$; $F$ is an image of $M_j$ for some $j\ge1$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+We first show: \emph{if $F$ is an image of $E\in\C_j$, then $F$ is an image of
+$M_j$.} Let $f$ be a p-morphism from $E$ onto $F$, and let
+\[
+g\colon M_j\to F,\qquad g(K)=f(t_K).
+\]
+By Lemma~\ref{lem:ts}(6), $g$ is monotone. Let $K\in M_j$ and $z\ge g(K)$. There
+is $y\ge t_K$ with $f(y)=z$. For $K'=\mu(y)$ we have $K'\subseteq\mu(t_K)=K$ by
+Lemma~\ref{lem:ts}(1) and~(5), so $K'\ge K$ in $M_j$, and
+$g(K')=f(t_{K'})=f(y)=z$ by Proposition~\ref{prop:rigid}. So $g$ is a
+p-morphism. For the least element $e$ of $E$ we have $\mu(e)=[j]$, so
+$g([j])=f(e)$ by Proposition~\ref{prop:rigid}. As $f$ is onto, $f(e)$ is the
+least element of $F$, and $g$ is onto by the back condition.
+
+(1) If $\Lambda_k\subseteq\Lg(F)$, then $F$ is an image of a frame in $\C_j$ for
+some $j\le k$ by Proposition~\ref{prop:valid}(2), hence of $M_j$. Let $F$ be an
+image of $M_j$ with $j\le k$. The elements of $M_k$ which are $\ge[j]$ are the
+nonempty subsets of $[j]$. So $M_j$ is an up-set of $M_k$, and
+$\Lg(M_k)\subseteq\Lg(F)$ by Fact~\ref{fact:pm}. Finally
+$\Lambda_k\subseteq\Lg(M_k)$, because $M_k\in\C_k$ by Lemma~\ref{lem:mn}.
+
+(2) If $\Li\subseteq\Lg(F)$, then $F$ is an image of a frame in $\C_j$ for some
+$j\ge1$ by Proposition~\ref{prop:valid}(3), hence of $M_j$. If $F$ is an image of
+$M_j$, then $\ML\subseteq\Lg(M_j)\subseteq\Lg(F)$. Finally $\Li\subseteq\ML$.
+\end{proof}
+
+\subsection{The frames of Maksimova, Skvortsov and
+Shehtman}\label{ssec:mss}
+
+We can now carry out the argument of \cite{MSS}. The frame $\Xi_n$ consists of $n+1$ layers with two elements each, a wide
+layer below them, and a least element (Figure~\ref{fig:xi}). The wide layer prevents
+$\Xi_n$ from being an image of any $M_l$. On the other hand, under a given assignment each variable can distinguish the two elements of at most one of
+the narrow layers; so for $n$ variables there is a narrow layer whose two elements are not distinguished at all.
+
+\begin{defi}[\cite{MSS}]\label{def:xi}
+Let $n\ge0$. The frame $\Xi_n$ has the elements
+\[
+(i,0),\ (i,1)\quad(0\le i\le n),\qquad
+(n+1,j)\quad(1\le j\le2^{n+3}),\qquad(n+2,0),
+\]
+and $(i,j)<(i',j')$ if and only if $i>i'$. For $0\le i\le n$ let $\Xi_n^i$ be the
+frame obtained from $\Xi_n$ by removing the element $(i,1)$, with the induced
+order.
+\end{defi}
+
+\begin{figure}[ht]
+\begin{tikzpicture}[x=1cm,y=0.64cm,every node/.style={inner sep=1.5pt},
+font=\small]
+\begin{scope}
+\foreach \i/\y in {0/5,1/4,n/2.4}{
+\node (a\i) at (-.9,\y) {$(\i,0)$};
+\node (b\i) at (.9,\y) {$(\i,1)$};}
+\node at (0,3.3) {$\vdots$};
+\foreach \u in {a1,b1}\foreach \v in {a0,b0}\draw (\u)--(\v);
+\node (p) at (-2,1.1) {$(n+1,1)$};
+\node (q) at (2,1.1) {$(n+1,2^{n+3})$};
+\node (d) at (0,1.1) {$\cdots$};
+\foreach \u in {p,q}\foreach \v in {an,bn}\draw (\u)--(\v);
+\node (r) at (0,0) {$(n+2,0)$};
+\draw (r)--(p) (r)--(q);
+\node at (0,-.9) {$\Xi_n$};
+\end{scope}
+\begin{scope}[xshift=7cm]
+\node (a0) at (-.9,5) {$(0,0)$};\node (b0) at (.9,5) {$(0,1)$};
+\node (a1) at (0,4) {$(1,0)$};
+\node at (0,3.3) {$\vdots$};
+\node (an) at (-.9,2.4) {$(n,0)$};\node (bn) at (.9,2.4) {$(n,1)$};
+\draw (a1)--(a0) (a1)--(b0);
+\node (p) at (-2,1.1) {$(n+1,1)$};
+\node (q) at (2,1.1) {$(n+1,2^{n+3})$};
+\node (d) at (0,1.1) {$\cdots$};
+\foreach \u in {p,q}\foreach \v in {an,bn}\draw (\u)--(\v);
+\node (r) at (0,0) {$(n+2,0)$};
+\draw (r)--(p) (r)--(q);
+\node at (0,-.9) {$\Xi_n^1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The frames $\Xi_n$ and $\Xi_n^1$, drawn for $n\ge2$.}\label{fig:xi}
+\end{figure}
+
+\begin{lem}\label{lem:notml}
+$\Li\not\subseteq\Lg(\Xi_n)$ for every $n\ge0$.
+\end{lem}
+\begin{proof}
+The frame $\Xi_n$ is rooted and without duplicates. By
+Theorem~\ref{thm:same}(2) it suffices to show that it is not an image of any
+$M_l$; this is part of \cite[Lemma~6 and Corollary~3]{MSS}, but we give a proof.
+
+For an element $u$ of a frame let $d(u)$ be the largest number of elements of a
+chain with least element $u$. Let $F$ be a frame without duplicates and $g$ a
+p-morphism from $M_l$ onto $F$. We show by induction on $d(u)$: \emph{if
+$g(K')=u$, then there is $K\in\PP(K')$ with $g(K)=u$ and with at most
+$2^{d(u)-1}$ elements.} If $d(u)=1$, then $u$ is maximal, and $K=\{a\}$ has the
+property for every $a\in K'$. Let $d(u)>1$. Then $u$ has two different immediate
+successors $w_1,w_2$. For $r=1,2$ there is $K_r'\in\PP(K')$ with $g(K_r')=w_r$ by
+the back condition, and by induction there is $K_r\in\PP(K_r')$ with
+$g(K_r)=w_r$ and with at most $2^{d(u)-2}$ elements. Let $K=K_1\cup K_2$. Then
+$u\le g(K)\le w_1$ and $g(K)\le w_2$. As $w_1$ and $w_2$ are different immediate
+successors of $u$, it follows that $g(K)=u$.
+
+Now let $u\in F$, and let $K$ be minimal under inclusion among the sets with
+$g(K)=u$; so $K$ has at most $2^{d(u)-1}$ elements. Let $w$ be an immediate
+successor of $u$. There is $K'\subsetneq K$ with $g(K')=w$; choose
+$a_w\in K\setminus K'$. Then $g(K\setminus\{a_w\})$ is different from $u$ by the
+minimality of $K$, and $u\le g(K\setminus\{a_w\})\le w$; so
+$g(K\setminus\{a_w\})=w$. Therefore the map $w\mapsto a_w$ is injective, and $u$
+has at most $2^{d(u)-1}$ immediate successors.
+
+The least element $u$ of $\Xi_n$ has $d(u)=n+3$, and it has $2^{n+3}$ immediate
+successors. So $\Xi_n$ is not an image of any $M_l$.
+\end{proof}
+
+\begin{lem}[{\cite[Lemmas~4, 5 and~7]{MSS}}]\label{lem:isml}
+$\ML\subseteq\Lg(\Xi_n^i)$ for $0\le i\le n$.
+\end{lem}
+\begin{proof}
+By Fact~\ref{fact:pm} it suffices to show that $\Xi_n^i$ is an image of some
+$M_l$. The set of the elements $x\le(i,0)$ of $\Xi_n^i$ is a frame with a least
+and a greatest element, and every such frame is an image of some $M_l$ by
+\cite[Lemmas~4 and~5]{MSS}. The frame $\Xi_n^i$ is obtained from it by repeating the following step $i$ times: add two incomparable elements above all elements present. So it suffices to
+show: \emph{if $g$ is a p-morphism from $M_l$ onto $F$, and $F'$ is obtained from
+$F$ by adding two maximal elements $w_1,w_2$ above all elements of $F$, then $F'$
+is an image of $M_{l+1}$.} For $K\in\PP([l+1])$ let
+\[
+g'(K)=\begin{cases}
+w_1&\text{if }K=\{l+1\},\\
+w_2&\text{if }K\subseteq[l],\\
+g(K\setminus\{l+1\})&\text{otherwise.}
+\end{cases}
+\]
+This map is monotone and onto. The back condition is clear if $g'(K)$ is maximal
+in $F'$. Otherwise $K=K_0\cup\{l+1\}$ with $K_0\in\PP([l])$. Let
+$z\ge g(K_0)$ in $F'$. Then $z=w_1$ is the value at $\{l+1\}$, $z=w_2$ is the
+value at $K_0$, and if $z\in F$, there is $K_1\in\PP(K_0)$ with $g(K_1)=z$, and
+$z$ is the value at $K_1\cup\{l+1\}$.
+\end{proof}
+
+\begin{lem}[{\cite[Lemma~9]{MSS}}]\label{lem:collapse}
+Let $\varphi$ be a formula in which only the variables $p_1,\dots,p_n$ occur. If
+$\varphi\in\Lg(\Xi_n^i)$ for all $i$ with $0\le i\le n$, then
+$\varphi\in\Lg(\Xi_n)$.
+\end{lem}
+\begin{proof}
+Let $v$ be an assignment in $\Xi_n$. If exactly one of $(i,0)$ and $(i,1)$
+belongs to the up-set $v(p_r)$, then all elements $(i',j)$ with $i'<i$ belong to
+$v(p_r)$, and none with $i'>i$ does. So for every $r$ there is at most one such
+$i$. As there are $n$ variables and $n+1$ values of $i$, there is $i\le n$ such
+that, for all $r=1,\dots,n$, either both or none of $(i,0),(i,1)$ belong to
+$v(p_r)$.
+
+Let $f\colon\Xi_n\to\Xi_n^i$ map $(i,1)$ to $(i,0)$ and every other
+element to itself. This is a p-morphism onto $\Xi_n^i$. The sets
+$v'(p_r)=f(v(p_r))$, $r\le n$, are up-sets of $\Xi_n^i$ with
+$f^{-1}(v'(p_r))=v(p_r)$; for the other variables let $v'(p_r)=\emptyset$. As $f$
+is a p-morphism, $f^{-1}(v'(\psi))=v(\psi)$ for all formulas $\psi$ in
+$p_1,\dots,p_n$, by induction on $\psi$. From $v'(\varphi)=\Xi_n^i$ we get
+$v(\varphi)=\Xi_n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:axiom}]
+Suppose that $L$ is axiomatized by a set $\Gamma$ of formulas in which only
+$p_1,\dots,p_n$ occur. For $\varphi\in\Gamma$ and $0\le i\le n$ we have
+$\varphi\in L\subseteq\ML\subseteq\Lg(\Xi_n^i)$ by Lemma~\ref{lem:isml}. So
+$\Gamma\subseteq\Lg(\Xi_n)$ by Lemma~\ref{lem:collapse}. As $\Lg(\Xi_n)$ is a
+logic, $\Li\subseteq L\subseteq\Lg(\Xi_n)$, which contradicts
+Lemma~\ref{lem:notml}. A finite set of formulas contains only finitely many
+variables, and a substitution which permutes the variables does not change the
+axiomatized logic; so the last statement follows.
+\end{proof}
+
+\begin{rem}\label{rem:lk}
+Theorem~\ref{thm:axiom} says nothing about a single logic $\Lambda_k$, since
+$\Lambda_k\not\subseteq\ML$ by Proposition~\ref{prop:strict}. Xiao \cite{XiG} studies generalizations of $\ML$ in which the frames $M_n$ are replaced by the powers of a
+finite partially ordered set, without their greatest elements. For images without duplicates of these frames the number of immediate successors is bounded in
+\cite[Lemma~4.6]{XiG}; the equality $f(x)=f(t_{\mu(x)})$ of
+Proposition~\ref{prop:rigid} is not stated there.
+\end{rem}
+
+\section{Remarks and an open question}\label{sec:rem}
+
+\begin{rem}\label{rem:kc}
+The logic $\Lambda_1$ is $\mathsf{KC}$. By a theorem of Jankov \cite[p.~998 and the remark
+on pp.~999--1000]{Jan}, the least logic which contains $\neg p_1\vee\neg\neg p_1$ is
+the set of the formulas which are valid in all Heyting algebras obtained from a
+finite Heyting algebra with exactly one coatom by adding a new least element. These
+are, up to isomorphism, the algebras $\Up(E)$ for the frames $E\in\C_1$ with at
+least two elements; and the frame with one element is an image of each of these. So
+this logic is $\Lambda_1$. For $k\ge2$ we do not discuss whether $\Lambda_k$ is finitely axiomatizable.
+\end{rem}
+
+Finally we return to the assumption that $a$ is a product of admissible graphs. The proof of Theorem~\ref{thm:interval} uses three consequences of it: the
+disjoint unions of the $A_i$ are multiplicative, their products are connected and not bipartite, and an antichain of admissible graphs can be
+extended by further admissible graphs. Without multiplicativity we lose the description of the negations in $[a,\top]$ on which the proof is based.
+
+\begin{que}\label{que:other}
+What are the logics of the intervals $[a,\top]$ for other graphs $a$? Is there a
+graph $a$ for which $\Lg([a,\top])$ is intuitionistic propositional logic?
+\end{que}
+
+\begin{thebibliography}{99}
+\bibitem{AK} R.~N.~Almeida, S.~B.~Knudstorp, Medvedev logic is undecidable,
+arXiv:2609.13359v1, 2026.
+\bibitem{CZ} A.~Chagrov, M.~Zakharyaschev, \emph{Modal Logic}, Oxford
+University Press, 1997.
+\bibitem{DS} D.~Duffus, N.~Sauer, Lattices arising in categorial
+investigations of Hedetniemi's conjecture, \emph{Discrete Math.}
+\textbf{152} (1996), 125--139.
+\bibitem{Erd} P.~Erd\H{o}s, Graph theory and probability, \emph{Canad. J.
+Math.} \textbf{11} (1959), 34--38.
+\bibitem{Fon} J.~Foniok, \emph{Homomorphisms and structural properties of
+relational systems}, doctoral thesis, Charles University, Prague, 2007,
+arXiv:0710.4477.
+\bibitem{GK} Yu.~Sh.~Gurevich, I.~O.~Koryakov, Remarks on Berger's paper
+on the domino problem, \emph{Siberian Math. J.} \textbf{13} (1972),
+319--321.
+\bibitem{Jan} V.~A.~Jankov, The calculus of the weak ``law of excluded
+middle'', \emph{Math. USSR-Izv.} \textbf{2} (1968), 997--1004.
+\bibitem{JX} Y.~Ji, H.~Xiao, Y \& X: Intermediate logics of convex hulls
+and cross-polytopes, arXiv:2611.29298v1, 2026.
+\bibitem{MSS} L.~L.~Maksimova, D.~P.~Skvortsov, V.~B.~Shehtman, The
+impossibility of a finite axiomatization of Medvedev's logic of finitary
+problems (Russian), \emph{Dokl. Akad. Nauk SSSR} \textbf{245} (1979),
+1051--1054.
+\bibitem{NZ} J.~Ne\v{s}et\v{r}il, X.~Zhu, On sparse graphs with given
+colorings and homomorphisms, \emph{J. Combin. Theory Ser. B} \textbf{90}
+(2004), 161--172.
+\bibitem{P} P.~Pawlowski, Medvedev logic is not decidable. It is
+$\Pi^0_1$-complete. Who would have guessed?, arXiv:2609.11576v1, 2026.
+\bibitem{ST} A.~Sorbi, S.~A.~Terwijn, Intermediate logics and factors of
+the Medvedev lattice, \emph{Ann. Pure Appl. Logic} \textbf{155} (2008),
+69--85, arXiv:math/0606494v1 (theorem numbers refer to the arXiv version).
+\bibitem{Sta} R.~Statman, Intuitionistic propositional logic is polynomial-space complete,
+\emph{Theoret. Comput. Sci.} \textbf{9} (1979), 67--72.
+\bibitem{Sve} V.~\v{S}vejdar, Decision problems of some intermediate logics and their fragments, in:
+M.~Peli\v{s} (ed.), \emph{The Logica Yearbook 2009}, College Publications, London, 2010, 297--307.
+\bibitem{Tob} S.~Tobies, The complexity of reasoning with cardinality restrictions and
+nominals in expressive description logics, \emph{J. Artificial Intelligence Res.}
+\textbf{12} (2000), 199--217, arXiv:1106.0239.
+\bibitem{Wro} M.~Wrochna, Square-free graphs are multiplicative, \emph{J.
+Combin. Theory Ser. B} \textbf{122} (2017), 479--507, arXiv:1601.04551.
+\bibitem{XiG} H.~Xiao, Non-finite axiomatizability of generalized Medvedev logics, in:
+\emph{Advances in Modal Logic 2026}, EPTCS \textbf{447} (2026), 770--781.
+\end{thebibliography}
+
+\end{document}
