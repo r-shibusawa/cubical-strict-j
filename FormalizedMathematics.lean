@@ -3,6 +3,8 @@ import FormalizedMathematics.Hott.Basic
 import FormalizedMathematics.Hott.Univalence
 import FormalizedMathematics.Hott.Funext
 import FormalizedMathematics.Logic.Incompleteness
+import FormalizedMathematics.Logic.CubicalLogic.Facets
+import FormalizedMathematics.Logic.CubicalLogic.Kleene
 import FormalizedMathematics.CategoryTheory.Lawvere
 import FormalizedMathematics.Cubical.Interval
 import FormalizedMathematics.Cubical.Syntax

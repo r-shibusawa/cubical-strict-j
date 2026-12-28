@@ -1,0 +1,1108 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.1in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz,tikz-cd}
+\usetikzlibrary{patterns}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Lg}{\mathrm{Log}}
+\newcommand{\Up}{\mathrm{Up}}
+\newcommand{\Sub}{\mathrm{Sub}}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\Cheq}{\mathsf{Cheq}}
+\newcommand{\two}{\mathbf{2}}
+\newcommand{\three}{\mathbf{3}}
+\newcommand{\cat}[1]{\mathcal{#1}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\cube}[2]{\square_{#1}^{#2}}
+\newcommand{\up}{{\uparrow}}
+\title{Intermediate logics of toposes of cubical sets}
+\author{Ryota Shibusawa}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The propositional logic of a presheaf topos is the set of the formulas which are valid in all its Heyting
+algebras of subobjects. For simplicial sets this logic is Medvedev's logic, by a theorem of Bevilacqua,
+Cappelletti and Marra. We determine how the logic of cubical sets depends on the category of cubes. For
+the twelve cube categories of Buchholtz and Morehouse without diagonals, with or without symmetries,
+connections and reversals, it is always the logic of chequered subsets. With diagonals the logics separate.
+The cartesian cubes, the cartesian cubes with reversals and the cartesian cubes with one connection give
+three pairwise incomparable logics, which are properly contained in Medvedev's logic and are described by
+explicit families of finite frames. For the cartesian cubes with both connections, whose presheaves contain
+the simplicial sets as a subtopos, the logic is incomparable with Medvedev's logic. The cube categories of
+Kleene algebras and of de Morgan algebras give logics which contain none of the logics above.
+\end{abstract}
+
+\section{Introduction}
+
+In a topos the subobjects of an object $P$ form a Heyting algebra $\Sub(P)$. The \emph{propositional logic} of
+the topos is the set of formulas, built from variables by $\wedge$, $\vee$, $\to$ and $\bot$, which have the
+value $1$ under every assignment of elements of $\Sub(P)$ to the variables, for every object $P$. If the topos
+has more than one object up to isomorphism, this logic contains intuitionistic logic and is contained in
+classical logic; it is an intermediate logic. For a presheaf topos it is the logic of a class of frames which
+can be read off from the underlying small category. Here a \emph{frame} is a nonempty partially ordered set $F$, and its
+logic is the set of formulas which are valid in the Heyting algebra of the up-sets of $F$
+(Definition~\ref{def:frame}). So one can ask which intermediate logic the logic of a given presheaf topos is.
+Bevilacqua, Cappelletti and Marra~\cite{BCM} answered this for simplicial sets: the logic is \emph{Medvedev's
+logic} $\ML$, the logic of the frames $M_k$, $k\ge1$, of the nonempty subsets of a set with $k$ elements,
+ordered by reverse inclusion.
+
+Cubical sets are the presheaves on a category of cubes, and there are many such categories. Buchholtz and
+Morehouse~\cite{BM} organize them by the structural rules which the cubes admit, namely weakening
+(degeneracies, which omit a coordinate), exchange (symmetries, which permute the coordinates) and contraction
+(diagonals, which repeat a coordinate), and by the operations on the interval: the two connections $\vee$ and
+$\wedge$ and the reversal $x\mapsto1-x$. The choice matters in homotopy theory and in type theory: Buchholtz
+and Morehouse~\cite{BM} determine which of these categories are strict test categories, and the models of
+cubical type theory use different ones~\cite{CS,CCHM}. In this paper we ask the following.
+
+\begin{quote}
+How does the propositional logic of the topos of cubical sets depend on the category of cubes?
+\end{quote}
+
+We consider the eighteen cube categories of Buchholtz and Morehouse with weakening. They are indexed by pairs
+$(a,b)$. The parameter $a$ is one of $w$ (weakening only), $we$ (weakening and exchange) and $wec$
+(weakening, exchange and contraction), and $b$ is a set of operations, one of $\emptyset$, $\{\vee\}$,
+$\{\wedge\}$, $\{\vee,\wedge\}$, $\{'\}$, $\{\vee,\wedge,{}'\}$. Let $\two=\{0,1\}$, with $x\vee y=\max(x,y)$,
+$x\wedge y=\min(x,y)$ and $x'=1-x$; we order $\two^n$ coordinatewise and write $p\vee q$ for the coordinatewise
+maximum of two points. For every pair $(a,b)$ we define a category $\cube{a}{b}$
+(Definition~\ref{def:cubes}). Its objects are the sets $\two^n$, $n\ge0$. An arrow $\two^m\to\two^n$ is a map
+$(t_1,\dots,t_n)$ whose coordinates are given by terms in the variables $x_1,\dots,x_m$, the constants $0$,
+$1$ and the operations in $b$. For $a=wec$ all such maps are arrows. For $a=we$ every variable may occur at
+most once in $t_1,\dots,t_n$ together, and for $a=w$ the variables must moreover occur in increasing order. We
+say that the category is \emph{without diagonals} if $a\ne wec$. For seventeen of the eighteen pairs,
+$\cube{a}{b}$ is the cube category of Buchholtz and Morehouse; the exception is
+$(wec,\{\vee,\wedge,{}'\})$, where $\cube{a}{b}$ is the category of all maps $\two^m\to\two^n$ and their
+category is the category $\square_K$ described below.
+
+We write $L(a,b)$ for the logic of the presheaf topos on $\cube{a}{b}$, and we omit the braces in $b$, as in
+$L(wec,\vee\wedge)$. Without diagonals the logic does not depend on the cube category. Let $Q_n$ be the set of
+the faces of the cube $\two^n$, that is, of the sets of points with prescribed values at some of the
+coordinates, ordered by reverse inclusion. The logic $\Cheq$ of the frames $Q_n$, $n\ge0$, is the \emph{logic
+of chequered subsets}, studied by Litak~\cite{Li}, Fontaine~\cite{Fo} and Xiao~\cite{Xi}. For an arrow $f$
+with codomain $X$, the \emph{principal sieve} of $f$ is the set of all arrows $f\circ h$
+(Definition~\ref{def:logic}).
+
+\begin{theoremA}[Theorem~\ref{thm:nodiag}]
+Let $a\in\{w,we\}$ and let $b$ be one of $\emptyset$, $\{\vee\}$, $\{\wedge\}$, $\{\vee,\wedge\}$, $\{'\}$,
+$\{\vee,\wedge,{}'\}$. In $\cube{a}{b}$ the principal sieves on $\two^n$, ordered by reverse inclusion,
+form a partially ordered set isomorphic to $Q_n$. Hence $L(a,b)=\Cheq$.
+\end{theoremA}
+
+With diagonals the logics separate. We write $L_c=L(wec,\emptyset)$ for the cartesian cubes,
+$L_r=L(wec,{}')$ for the cartesian cubes with reversals, $L_s=L(wec,\vee)$ for the cartesian cubes with one
+connection (the arrows preserve the semilattice operation $\vee$), and $L_d=L(wec,\vee\wedge)$ for the
+cartesian cubes with both connections, where the arrows are all monotone maps (the cubes are distributive
+lattices). Two logics are \emph{incomparable} if neither is contained in the other.
+
+\begin{theoremB}[Theorems~\ref{thm:frames}, \ref{thm:ML} and~\ref{thm:incomp}]
+\begin{enumerate}
+\item[(i)] The logic $L(wec,\wedge)$ is equal to $L_s$, and the logic of the presheaf topos on the category of
+all maps $\two^m\to\two^n$ is $\ML$.
+\item[(ii)] The logics $L_c$, $L_r$ and $L_s$ are properly contained in $\ML$. Each of them is the logic of a
+sequence of finite frames whose elements are subsets of $\two^n$, ordered by reverse inclusion
+(Definition~\ref{def:patterns}): for $L_c$ the images of the maps $\two^m\to\two^n$ whose coordinates are
+constants or projections, for $L_r$ the same with the coordinates $1-x_i$ allowed, and for $L_s$ the nonempty
+subsets which are closed under the join of two points and have a least element.
+\item[(iii)] The logics $\Cheq$, $L_c$ and $L_r$ are pairwise incomparable. The logic $L_s$ is incomparable
+with $L_c$ and with $L_r$, and it is not contained in $\Cheq$.
+\end{enumerate}
+\end{theoremB}
+
+All four logics in (iii) are contained in $\ML$, the logic of simplicial sets. This fails for
+$\cube{wec}{\vee\wedge}$, although by a theorem of Kapulkin and Voevodsky~\cite{KV}, in the form given by
+Sattler~\cite[Theorem~3.1]{Sa}, the simplicial sets form a subtopos of the presheaves on this category.
+
+The remaining category of Buchholtz and Morehouse, for $a=wec$ and $b=\{\vee,\wedge,{}'\}$, is the cube
+category $\square_K$ of Kleene algebras. Its arrows are tuples of functions on the chain $\{0<u<1\}$ which are
+given by terms in $\vee$, $\wedge$, $0$, $1$ and the reversal with $0'=1$, $1'=0$ and $u'=u$. With it we consider the
+cube category $\square_M$ of de Morgan algebras, which is used by Cohen, Coquand, Huber and
+M\"ortberg~\cite{CCHM}; it is defined in the same way with the lattice $\{0,u,v,1\}$, where $0<u<1$, $0<v<1$, the elements $u$ and $v$ are incomparable, and $u'=u$, $v'=v$. Both are defined in Definition~\ref{def:kleene}, and we write $L_K$ and $L_M$ for the
+logics of their presheaf toposes.
+
+\begin{theoremC}[Theorems~\ref{thm:ded} and~\ref{thm:full}]
+\begin{enumerate}
+\item[(i)] The logic $L_d$ is incomparable with $\ML$, with $L_c$ and with $L_r$, and it is contained neither in
+$\Cheq$ nor in $L_s$.
+\item[(ii)] None of the logics $\Cheq$, $L_c$, $L_r$, $L_s$, $L_d$ and $\ML$ is contained in $L_K$ or in $L_M$.
+\end{enumerate}
+\end{theoremC}
+
+All separations are witnessed by the Jankov formulas (Fact~\ref{fact:jan}) of frames with at most fifteen
+elements; Table~\ref{tab:sep} in Section~\ref{sec:concl} lists them.
+
+\paragraph{The idea of the proofs.}
+The subobjects of a representable presheaf are the sieves, so the logic is determined by the partially
+ordered sets $\Phi_X$ of the principal sieves on the objects $X$ (Proposition~\ref{prop:frames}). In the
+categories of Theorems~A and~B a principal sieve on $\two^n$ is determined by the image of its generator, a
+set of points of the cube. We identify $\Phi_{\two^n}$ with a set of subsets of $\two^n$. A p-morphism, that
+is, a map $f$ between frames with $f(\up x)=\up f(x)$ for all $x$, from such a frame onto another frame of this
+kind is determined by a map from the points of the cube to the points of the other frame. We call this map a
+colouring; it has to satisfy a condition on the sets of colours which occur in the elements
+(Lemma~\ref{lem:colour}). The separations in Theorem~B become statements about colourings of cubes. The main
+one says that a cube of dimension at least three on which at least four colours occur has a facet, a face in which one coordinate
+is fixed, with at least three colours (Lemma~\ref{lem:square}).
+
+For the monotone maps the principal sieves are no longer determined by their images
+(Example~\ref{ex:chain}). Here the decisive fact is that the image of a monotone map of a cube has a least
+element: with it we show that $M_4$ is not a p-morphic image of any set $\up x$ in these frames
+(Theorem~\ref{thm:ded}). For Kleene and de Morgan algebras the frame of the interval has an element which is
+not maximal and has a single maximal element above it, and such elements exist above every element with two maximal elements above it; from this we obtain a p-morphism onto the frame $N$ with four
+elements of Figure~\ref{fig:w}. In all other frames any two maximal elements are joined by a path in which
+consecutive maximal elements $p$, $q$ lie above an element $y$ with $\up y=\{y,p,q\}$, and this excludes $N$ as
+a p-morphic image (Theorem~\ref{thm:full}).
+
+\paragraph{Relation to earlier work.}
+That the logic of a presheaf topos is the logic of the frames of principal sieves is known; it is stated by Bevilacqua,
+Cappelletti and Marra~\cite{BCM} with a reference to Ghilardi~\cite{Gh}, and we include the short proof.
+Theorem~2 of~\cite{BCM} describes the sieves by subobjects when every arrow of the category factors as a
+split epimorphism followed by a monomorphism. Theorem~A is of this kind. For the four categories without connections the factorization is noted by Buchholtz and Morehouse~\cite[Section~3]{BM}; Theorem~\ref{thm:nodiag} proves it for all twelve categories. The frames of Theorem~B(ii) are described by a weaker condition on images
+(Lemma~\ref{lem:images}), because in the cartesian cubes with one connection an image can have three points
+and is then not a cube.
+
+The same abstract announces a manuscript which treats symmetric simplicial sets, that is, presheaves on the
+category of nonempty finite sets and all maps. Every nonempty finite set is a retract of some $\two^n$, so
+this topos is equivalent to the presheaves on the category of all maps $\two^m\to\two^n$. The last statement of
+Theorem~B(i) is therefore presumably contained in that work. We do not know of earlier work on the propositional logics, in the sense above, of toposes of
+cubical sets.
+
+The logic $\Cheq$ was introduced by Litak~\cite{Li}, who proved that it is properly contained in $\ML$
+\cite[Corollary~5]{Li} and that it does not contain the Kreisel--Putnam formula
+$(\neg p\to q\vee r)\to(\neg p\to q)\vee(\neg p\to r)$ \cite[Theorem~3]{Li}; the numbers refer to the extended
+version. That its frames are the partially ordered sets of the faces of the cubes is Theorem~4.4 of
+Xiao~\cite{Xi}, who proved that $\Cheq$ is not finitely axiomatizable. So the proper inclusion of $\Cheq$ in
+$\ML$, which is part of Theorems~\ref{thm:ML} and~\ref{thm:incomp}, is known, and Theorem~A adds no new logic:
+it says that $\Cheq$ is the logic of twelve toposes of cubical sets. We do not know of earlier work on the
+logics $L_c$, $L_r$, $L_s$, $L_d$, $L_K$ and $L_M$, or on the frames of Theorem~B(ii).
+
+Two facts about the frames are known in another form. Cavallo and Sattler~\cite[Appendix~A.2.2]{CS} show
+that the principal sieves on $\two^3$ in the cartesian cubes with both connections contain an infinite
+descending chain under inclusion. So the frames of $\two^n$, $n\ge3$, are infinite in this case, and a
+principal sieve is not determined by the image of its generator. For Kleene algebras, Theorem~\ref{thm:full}(a) can be derived from results of Flaminio and Ugolini~\cite{FU} on the
+generalization of terms: they determine the exact Kleene algebras with one generator \cite[Proposition~5.8]{FU}
+and show that in the variety of Kleene algebras every term is as general as a term in one variable
+\cite[Theorem~5.11 and Remark~4.21]{FU}. We give a direct and elementary proof.
+
+Two papers use related combinatorial arguments for the frames $Q_n$. Ji and Xiao~\cite{JX} compare $\Cheq$ with
+the logics of two other families of frames of geometric origin; one of their proofs \cite[Lemma~30]{JX} uses
+a cube of minimal dimension and its facets, as part~(3) of the proof of Theorem~\ref{thm:incomp} does. Fontaine~\cite[Claim~16]{Fo}
+bounds, under assumptions on the image, the number of immediate successors of an element in a p-morphic image
+of a frame $Q_n$; we do not use this bound. The description of $\cube{wec}{\vee\wedge}$ as a full subcategory
+of the category of partially ordered sets is due to Kapulkin and Voevodsky~\cite{KV} and to Sattler~\cite{Sa}; this category is also called the Dedekind cube category \cite[Definition~A.2]{CS}. The
+cartesian cubes with one connection were studied by Cavallo and Sattler~\cite{CS}.
+
+\paragraph{Organization.}
+Section~\ref{sec:prel} contains the preliminaries on frames, Jankov formulas and the logic of a presheaf
+topos. Section~\ref{sec:cubes} defines the cube categories. Section~\ref{sec:nodiag} proves Theorem~A,
+Section~\ref{sec:cart} proves Theorem~B, and Sections~\ref{sec:ded} and~\ref{sec:full} prove Theorem~C.
+Section~\ref{sec:concl} collects the separations and states open questions. Two combinatorial steps, Lemma~\ref{lem:square} and Lemma~\ref{lem:info}, have also been formalized in Lean~4 (version 4.31.0, without axioms).
+The code is in the files \texttt{Facets.lean} and \texttt{Kleene.lean} of the directory \texttt{FormalizedMathematics/Logic/CubicalLogic} of the repository \url{https://github.com/r-shibusawa/cubical-strict-j}, release \texttt{v1.52.0}.
+
+\section{Preliminaries}\label{sec:prel}
+
+\subsection{Frames and Jankov formulas}
+
+Formulas are built from variables and $\bot$ by $\wedge$, $\vee$ and $\to$, and $\neg\varphi$ is
+$\varphi\to\bot$ and $\varphi\leftrightarrow\psi$ is $(\varphi\to\psi)\wedge(\psi\to\varphi)$. A formula is \emph{valid} in a Heyting algebra $H$ if it has the value $1$ under every
+assignment of elements of $H$ to the variables.
+
+\begin{definition}\label{def:frame}
+A \emph{frame} is a nonempty partially ordered set $F$, not necessarily finite. An \emph{up-set} of $F$ is a
+subset $U$ such that $x\in U$ and $x\le y$ imply $y\in U$; for $x\in F$ we write $\up x=\{y\in F:x\le y\}$.
+The up-sets of $F$ form a Heyting algebra $\Up(F)$, and $\Lg(F)$ is the set of the formulas which are valid
+in $\Up(F)$. A frame is \emph{rooted} if it has a least element, its \emph{root}. A map $f\colon F\to G$
+between frames is a \emph{p-morphism} if $f(\up x)=\up f(x)$ for all $x\in F$, and $G$ is a
+\emph{p-morphic image} of $F$ if there is a surjective p-morphism from $F$ to $G$.
+\end{definition}
+
+\begin{fact}[{\cite[Corollaries~2.8 and~2.17]{CZ}}]\label{fact:pm}
+If a frame $G$ is a p-morphic image of a nonempty up-set of a frame $F$, then $\Lg(F)\subseteq\Lg(G)$.
+\end{fact}
+
+Indeed, the restriction to an up-set is a surjective homomorphism of the Heyting algebras of up-sets, and the
+preimage under a surjective p-morphism is an injective one.
+
+\begin{fact}[Jankov, de Jongh; see {\cite[Proposition~9.41]{CZ}}]\label{fact:jan}
+For every finite rooted frame $G$ there is a formula $\chi_G$ such that for every frame $F$:
+$\chi_G\notin\Lg(F)$ if and only if $G$ is a p-morphic image of $\up x$ for some $x\in F$.
+\end{fact}
+
+We call $\chi_G$ the \emph{Jankov formula} of $G$. In Sections~\ref{sec:ded} and~\ref{sec:full} we apply
+Fact~\ref{fact:jan} to frames $F$ which may be infinite. Since it is often stated for finite or for descriptive frames, we
+recall the argument.
+
+\begin{proof}[Proof of Fact~\ref{fact:jan}]
+Let $A=\Up(G)$. It has a second greatest element $s$, the complement of the root, and every homomorphism from
+$A$ which is not injective maps $s$ to $1$. Let $\chi_G=\delta\to p_s$, where the variables are $p_a$,
+$a\in A$, and $\delta$ is the conjunction of the formulas $p_{a\wedge b}\leftrightarrow p_a\wedge p_b$,
+$p_{a\vee b}\leftrightarrow p_a\vee p_b$, $p_{a\to b}\leftrightarrow(p_a\to p_b)$, for $a,b\in A$, and
+$p_0\leftrightarrow\bot$. If $f$ is a surjective p-morphism from $\up x$ to $G$, the assignment
+$p_a\mapsto f^{-1}(a)$ in $\Up(\up x)$ gives $\delta$ the value $1$ and $p_s$ another value; so
+$\chi_G\notin\Lg(\up x)$, and $\chi_G\notin\Lg(F)$ by Fact~\ref{fact:pm}.
+
+Conversely let $v$ be an assignment in $\Up(F)$ with $v(\chi_G)\ne F$. Then there is
+$y\in v(\delta)\setminus v(p_s)$. As $\up y\subseteq v(\delta)$ and the restriction $\Up(F)\to\Up(\up y)$ is
+a homomorphism, the map $h\colon A\to\Up(\up y)$, $h(a)=v(p_a)\cap\up y$, preserves $\wedge$, $\vee$, $\to$
+and $0$, hence also $1=0\to0$. It is injective because $y\notin h(s)$. For $z\ge y$ the set
+$\{a\in A: z\in h(a)\}$ is a prime filter of the finite distributive lattice $A$, so it is $\{a: w\in a\}$
+for a unique $w=f(z)\in G$. Thus $h(a)=f^{-1}(a)$ for all $a$. The map $f\colon\up y\to G$ is monotone
+because the sets $h(a)$ are up-sets. Let $f(z)=w\le w'$, and let $a=\up w'$ and $b=\up w'\setminus\{w'\}$.
+Then $w\notin(a\to b)$, so $z\notin h(a)\to h(b)$, and there is $z'\ge z$ with $z'\in h(a)\setminus h(b)$,
+that is, $f(z')=w'$. Hence $f$ is a p-morphism. It is onto because
+$h(\up w)\ne h(\up w\setminus\{w\})$ for every $w\in G$.
+\end{proof}
+
+Most frames in this paper have the following form.
+
+\begin{definition}\label{def:setframe}
+Let $V$ be a finite nonempty set and $\cat S$ a set of nonempty subsets of $V$ which contains all
+one-element subsets. The \emph{set frame} of $\cat S$ is $\cat S$ with the order $S\le S'$ if and only if
+$S\supseteq S'$. Its maximal elements are the sets $\{v\}$, $v\in V$. For $k\ge1$ the \emph{Medvedev frame}
+$M_k$ is the set frame of all nonempty subsets of a set with $k$ elements, and \emph{Medvedev's logic} is
+$\ML=\bigcap_{k\ge1}\Lg(M_k)$.
+\end{definition}
+
+\begin{lemma}[Colourings]\label{lem:colour}
+Let $F$ be a frame in which every element is below a maximal element, and let $G$ be the set frame of
+$\cat S$ on $V$. For $x\in F$ let $m(x)$ be the set of the maximal elements of $F$ above $x$.
+A map $f\colon F\to G$ is a p-morphism if and only if there is a map $\gamma$ from the set of the maximal elements of $F$
+to $V$ such that
+\begin{enumerate}
+\item[(i)] $f(x)=\{\gamma(p):p\in m(x)\}$ for all $x\in F$, and
+\item[(ii)] for all $x\in F$ and all $S\in\cat S$ with $S\subseteq f(x)$ there is $y\ge x$ with $f(y)=S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a p-morphism. If $p$ is maximal in $F$, then $\up f(p)=f(\up p)=\{f(p)\}$, so $f(p)$ is maximal
+in $G$, and we define $\gamma(p)$ by $f(p)=\{\gamma(p)\}$. Let $x\in F$. If $p\in m(x)$, then $f(x)\le f(p)$, that is,
+$\gamma(p)\in f(x)$. If $v\in f(x)$, then $\{v\}\ge f(x)$, so there is $y\ge x$ with $f(y)=\{v\}$; for a maximal
+element $p\ge y$ we get $f(p)\ge\{v\}$, hence $f(p)=\{v\}$ and $v=\gamma(p)$ with $p\in m(x)$. This shows (i),
+and (ii) is the inclusion $\up f(x)\subseteq f(\up x)$. Conversely, if (i) and (ii) hold, then $x\le y$
+implies $m(y)\subseteq m(x)$ and $f(x)\le f(y)$, so $f(\up x)\subseteq\up f(x)$, and (ii) gives the other
+inclusion.
+\end{proof}
+
+\begin{definition}\label{def:colouring}
+In the situation of Lemma~\ref{lem:colour}, a \emph{colouring} of $F$ is a map $\gamma$ from the set of the maximal elements of $F$ to $V$; the
+elements of $V$ are the \emph{colours}, and $x\in F$ \emph{sees} the colours in $\{\gamma(p):p\in m(x)\}$. The colouring of a p-morphism $f$ is the map $\gamma$ of the lemma.
+\end{definition}
+
+A
+colouring determines $f$ by (i), provided that the sets in (i) belong to $\cat S$. If $G$ is rooted and $f$ is a p-morphism, then $f$ is onto if and only if the root of $G$ is a value of $f$.
+
+\subsection{The logic of a presheaf topos}
+
+\begin{definition}\label{def:logic}
+Let $\cat C$ be a small category and $\widehat{\cat C}$ the category of presheaves on $\cat C$. The
+\emph{logic} $L(\widehat{\cat C})$ is the set of the formulas which are valid in the Heyting algebra
+$\Sub(P)$ of the subpresheaves of $P$, for every presheaf $P$.
+
+Let $X$ be an object of $\cat C$. A \emph{sieve} on $X$ is a set $S$ of arrows with codomain $X$ such that
+$f\in S$ implies $f\circ h\in S$ whenever the composite is defined. For an arrow $f\colon Y\to X$ the
+\emph{principal sieve} of $f$ is the set $\gen f$ of all arrows $f\circ h$. The \emph{frame of $X$} is the
+set $\Phi_X$ of the principal sieves on $X$ with the order $s\le s'$ if and only if $s\supseteq s'$.
+\end{definition}
+
+The frame $\Phi_X$ is rooted, with the root $\gen{\mathrm{id}_X}$, and $\gen f\supseteq\gen g$ if and only if
+$g=f\circ h$ for some $h$. The following proposition is known \cite{BCM,Gh}.
+
+\begin{proposition}\label{prop:frames}
+For every small category $\cat C$, $L(\widehat{\cat C})=\bigcap_X\Lg(\Phi_X)$, where $X$ ranges over the
+objects of $\cat C$.
+\end{proposition}
+
+\begin{proof}
+Let $yX$ be the representable presheaf of $X$. The subpresheaves of $yX$ are the sieves on $X$, ordered by
+inclusion. For a sieve $S$ the set $u(S)=\{\gen f: f\in S\}$ is an up-set of $\Phi_X$: if $f\in S$ and
+$\gen{f'}\subseteq\gen f$, then $f'=f\circ h$ for some $h$, so $f'\in S$. Conversely, for an up-set $U$ of
+$\Phi_X$ the set $\{f:\gen f\in U\}$ is a sieve. These two maps are inverse to each other and preserve
+inclusion. Hence $\Sub(yX)\cong\Up(\Phi_X)$ as partially ordered sets, and therefore as Heyting algebras.
+This shows $L(\widehat{\cat C})\subseteq\bigcap_X\Lg(\Phi_X)$.
+
+For the other inclusion let $P$ be a presheaf. An element $a\in P(X)$ is a morphism $a\colon yX\to P$, and
+pulling back along $a$ is a map $a^*\colon\Sub(P)\to\Sub(yX)$: for a subpresheaf $A$ of $P$, $a^*(A)$ is the
+sieve of all $f\colon Y\to X$ with $P(f)(a)\in A(Y)$. The implication in $\Sub(P)$ is given by
+\[
+(A\to B)(X)=\{a\in P(X): \text{for all } f\colon Y\to X,\ P(f)(a)\in A(Y)\text{ implies }P(f)(a)\in B(Y)\}.
+\]
+The map $a^*$ preserves $\wedge$, $\vee$ and $\bot$ because these are computed objectwise, and it preserves $\to$ by this formula, applied to $P$ and to $yX$. If $A\ne B$, then
+there are $X$ and $a\in P(X)$ which lies in exactly one of $A(X)$ and $B(X)$, and then exactly one of
+$a^*(A)$ and $a^*(B)$ contains $\mathrm{id}_X$. So $\Sub(P)$ embeds into a product of algebras $\Sub(yX)$,
+and a formula which is valid in all $\Sub(yX)$ is valid in $\Sub(P)$.
+\end{proof}
+
+\begin{definition}\label{def:maps}
+A \emph{category of maps} is a small category whose objects are nonempty sets, one of them with one
+element, whose arrows are maps with the usual composition, and in which every constant map between two objects is an arrow. The elements of an object $X$ are its \emph{points}.
+\end{definition}
+
+The categories $\cube{a}{b}$ of Section~\ref{sec:cubes} are of this kind. Let $\cat C$ be a category of maps. For a point $p$ of $X$ the principal sieve
+$\gen p$ of the constant map with the value $p$ on the one-point object consists of all constant arrows with the value $p$.
+It is a maximal element of $\Phi_X$, and $\gen p\subseteq\gen f$ if and only if $p$ is in the image of $f$. We call the points in the image of $f$ the \emph{points of} $\gen f$. So every
+element of $\Phi_X$ is below a maximal element, the maximal elements correspond to the points of $X$, and the
+maximal elements above $\gen f$ are the points of the image of $f$.
+
+\begin{lemma}[Frames of images]\label{lem:images}
+Let $\cat C$ be a category of maps, $X$ an object with finitely many points, and $\cat S$ a set of subsets of $X$. Suppose that
+\begin{enumerate}
+\item[(a)] the image of every arrow with codomain $X$ belongs to $\cat S$, and every element of $\cat S$ is such an image;
+\item[(b)] if $f$ and $g$ are arrows with codomain $X$ and the image of $f$ is contained in the image of $g$, then
+$f=g\circ h$ for some arrow $h$.
+\end{enumerate}
+Then the map which sends $\gen f$ to the image of $f$ is an isomorphism from $\Phi_X$ onto the set frame of $\cat S$.
+\end{lemma}
+
+\begin{proof}
+By (b), $\gen f\subseteq\gen g$ if the image of $f$ is contained in the image of $g$, and the converse holds
+because the image of $g\circ h$ is contained in the image of $g$. So the map is well defined, injective and an
+isomorphism of the orders onto its range, which is $\cat S$ by (a). The set $\cat S$ contains the one-element
+subsets, as images of constant maps.
+\end{proof}
+
+\section{The cube categories}\label{sec:cubes}
+
+We define the cube categories as categories of maps between the sets $\two^n$ and then relate them to the
+canonical cube categories of Buchholtz and Morehouse~\cite{BM}.
+
+\begin{definition}\label{def:cubes}
+Let $b$ be one of the six sets $\emptyset$, $\{\vee\}$, $\{\wedge\}$, $\{\vee,\wedge\}$, $\{'\}$,
+$\{\vee,\wedge,{}'\}$ of operations on $\two$; we also write them as $\emptyset$, $\vee$, $\wedge$, $\vee\wedge$, $'$, $\vee\wedge'$. Here $x\vee y=\max(x,y)$, $x\wedge y=\min(x,y)$ and $x'=1-x$.
+A \emph{$b$-term} in the variables $x_1,\dots,x_m$ is built from the variables and the constants $0$, $1$ by
+the operations in $b$; it defines a function $\two^m\to\two$. Let $a\in\{w,we,wec\}$. The category
+$\cube{a}{b}$ has the objects $\two^n$, $n\ge0$. An arrow $\two^m\to\two^n$ is a map $(t_1,\dots,t_n)$ given
+by $b$-terms $t_1,\dots,t_n$ in $x_1,\dots,x_m$ such that
+\begin{itemize}
+\item if $a=we$, every variable occurs at most once in the word $t_1t_2\dots t_n$;
+\item if $a=w$, every variable occurs at most once in the word $t_1t_2\dots t_n$, and the variables occur in
+it in increasing order.
+\end{itemize}
+For $a=wec$ there is no condition. The composition is the composition of maps.
+\end{definition}
+
+Substituting terms of this kind into terms of this kind gives terms of this kind, so $\cube{a}{b}$ is a
+category, and $\cube{a}{b}\subseteq\cube{a'}{b'}$ if $a$ is a subword of $a'$ and $b\subseteq b'$. All constant maps are arrows. The
+smallest category $\cube{w}{\emptyset}$ consists of the composites of \emph{face maps}, which insert a
+constant, and \emph{degeneracies}, which omit a coordinate; $we$ adds the permutations of the coordinates
+and $wec$ the diagonals. The operations $\vee$ and $\wedge$ are the \emph{connections} and $'$ is the
+\emph{reversal}. For $a=wec$ the next lemma lists the coordinate functions of the arrows; the case $b=\{\wedge\}$ is dual to $b=\{\vee\}$.
+
+\begin{lemma}\label{lem:list}
+The coordinate functions $\two^m\to\two$ of the arrows of $\cube{wec}{b}$ are
+\begin{itemize}
+\item for $b=\emptyset$: the constants and the projections $x_i$;
+\item for $b=\{'\}$: the constants, the projections $x_i$ and the functions $1-x_i$;
+\item for $b=\{\vee\}$: the constants and the joins $\bigvee_{i\in S}x_i$ of nonempty sets $S$ of variables;
+\item for $b=\{\vee,\wedge\}$: all monotone functions;
+\item for $b=\{\vee,\wedge,{}'\}$: all functions.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+The first three cases follow by induction on the terms, with $0'=1$, $x''=x$, $t\vee1=1$ and $t\vee0=t$. All
+$\{\vee,\wedge\}$-terms are monotone, and a monotone function $g$ which is not constant is the join, over the
+points $p$ with $g(p)=1$, of the terms $\bigwedge_{p_i=1}x_i$; these meets are nonempty because
+$g(0\dots0)=0$. For the last case use the disjunctive normal form.
+\end{proof}
+
+We call $\cube{wec}{\emptyset}$ the category of \emph{cartesian cubes}, $\cube{wec}{'}$ the
+\emph{cartesian cubes with reversals}, $\cube{wec}{\vee}$ the \emph{cartesian cubes with one
+connection}~\cite{CS}, and $\cube{wec}{\vee\wedge}$ the \emph{cartesian cubes with both connections}; the last one is the
+full subcategory of the category of partially ordered sets on the objects $\two^n$~\cite{Sa}.
+
+\begin{remark}[Relation to the canonical cube categories]\label{rem:BM}
+Buchholtz and Morehouse define, for each of our pairs $(a,b)$, the canonical cube category as the syntactic
+category of the theory of the interval $[0,1]$ in the language with the structural rules $a$ and the
+operations $b$ \cite[Definitions~1 and~2]{BM}. By \cite[Proposition~2]{BM} this theory is the theory of
+$\two$ unless $(a,b)=(wec,\{\vee,\wedge,{}'\})$. So $\cube{a}{b}$ is the canonical cube category in seventeen of the
+eighteen cases. In the last case the theory of $[0,1]$ is the theory of Kleene algebras; this category and
+its variant for de Morgan algebras are treated in Section~\ref{sec:full}. The category
+$\cube{wec}{\vee\wedge'}$ of all maps is the syntactic category of the theory of Boolean algebras.
+\end{remark}
+
+We write $L(a,b)$ for the logic of the presheaf topos on $\cube{a}{b}$, and $L_c$, $L_r$, $L_s$, $L_d$ for $L(wec,b)$ with $b=\emptyset$, $\{'\}$, $\{\vee\}$, $\{\vee,\wedge\}$, as in the introduction. Table~\ref{tab:cubes} shows the eighteen pairs $(a,b)$ and the results of this paper; its last cell also contains the logics $L_K$ and $L_M$ of Section~\ref{sec:full}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l|cccccc}
+ & $\emptyset$ & $\vee$ & $\wedge$ & $\vee\wedge$ & $'$ & $\vee\wedge{}'$\\\hline
+$w$ & $\Cheq$ & $\Cheq$ & $\Cheq$ & $\Cheq$ & $\Cheq$ & $\Cheq$\\
+$we$ & $\Cheq$ & $\Cheq$ & $\Cheq$ & $\Cheq$ & $\Cheq$ & $\Cheq$\\
+$wec$ & $L_c$ & $L_s$ & $L_s$ & $L_d$ & $L_r$ & $\ML$ (all maps); $L_K$, $L_M$
+\end{tabular}
+\caption{The logic of the presheaf topos on $\cube{a}{b}$. The rows are the structural rules $a$ (weakening, exchange, contraction) and the
+columns the operations $b$. In the last entry $\ML$ is the logic for the category of all maps, and $L_K$ and
+$L_M$ are the logics for the cube categories of Kleene algebras and of de Morgan algebras.}\label{tab:cubes}
+\end{table}
+
+\section{Cubes without diagonals}\label{sec:nodiag}
+
+In this section we prove Theorem~A.
+
+\begin{definition}\label{def:cheq}
+A \emph{face} of $\two^n$ is a set $\{p:p_j=\varepsilon_j\text{ for }j\in D\}$ with
+$D\subseteq\{1,\dots,n\}$ and $\varepsilon_j\in\two$. Its \emph{dimension} is the number of the coordinates outside $D$; it is an \emph{edge} if its dimension is one and a \emph{facet} if $D$ has one element. The frame
+$Q_n$ is the set frame of the faces of $\two^n$, and $\Cheq=\bigcap_{n\ge0}\Lg(Q_n)$.
+\end{definition}
+
+By Theorem~4.4 of~\cite{Xi} the frames $Q_n$ are the
+frames which define $\Cheq$ in~\cite{Li}, the $n$-th powers of the frame $Q_1$ with a root and two maximal elements; so Definition~\ref{def:cheq} agrees with the definition in~\cite{Li}. We order $\two^n$ coordinatewise.
+
+\begin{lemma}\label{lem:sensitive}
+Let $g\colon\two^S\to\two$ be a function on the assignments of a finite set $S$ of variables which is not
+constant. Then there are $i\in S$ and constants for the other variables such that the resulting function of
+$x_i$ is $x_i$ or $1-x_i$. If $g$ is monotone, it is $x_i$.
+\end{lemma}
+
+\begin{proof}
+Choose assignments $p$ and $q$ with $g(p)=0$ and $g(q)=1$, with $p\le q$ if $g$ is monotone, and change $p$ into $q$ one variable at a time, in the monotone case
+from $0$ to $1$. At some step the value of $g$ changes; let $x_i$ be the variable of this step and fix the
+other variables at their values at this step. If $g$ is monotone, the value changes from $0$ to $1$ while $x_i$
+changes from $0$ to $1$.
+\end{proof}
+
+\begin{theorem}\label{thm:nodiag}
+Let $a\in\{w,we\}$ and let $b$ be as in Definition~\ref{def:cubes}. In $\cube{a}{b}$ the map which sends
+$\gen f$ to the image of $f$ is an isomorphism from the frame of $\two^n$ onto $Q_n$. Hence the logic of the
+presheaf topos on $\cube{a}{b}$ is $\Cheq$.
+\end{theorem}
+
+\begin{proof}
+Let $f=(t_1,\dots,t_n)\colon\two^m\to\two^n$ be an arrow, let $j_1<\dots<j_k$ be the coordinates at which $f$
+is not constant, and let $S_r$ be the set of the variables which occur in $t_{j_r}$. The sets $S_1,\dots,S_k$
+are pairwise disjoint, and if $a=w$, all variables in $S_r$ come before all variables in $S_{r+1}$. The
+function $t_{j_r}$ depends only on the variables in $S_r$. As the sets $S_r$ are disjoint and each
+$t_{j_r}$ takes both values, the image $I$ of $f$ is the face of the points which agree with $f$ at the
+constant coordinates. Let $\delta_I\colon\two^k\to\two^n$ be the face map onto $I$ which preserves the order
+of the coordinates, and $\pi_I\colon\two^n\to\two^k$ the projection to the coordinates $j_1,\dots,j_k$; both
+are arrows of $\cube{w}{\emptyset}$, and $f=\delta_I\circ\pi_I\circ f$.
+
+By Lemma~\ref{lem:sensitive} there are a variable $x_{i_r}\in S_r$ and constants for the other variables
+in $S_r$ which turn $t_{j_r}$ into $x_{i_r}$ or into $1-x_{i_r}$; the second case occurs only if $'\in b$,
+because otherwise all terms are monotone. Let $\sigma\colon\two^k\to\two^m$ be the map which puts $y_r$ at the
+coordinate $i_r$ in the first case and $y_r'$ in the second case, the chosen constants at the other
+coordinates in $S_r$, and $0$ at the coordinates outside $S_1\cup\dots\cup S_k$. Each variable $y_r$ occurs once, and
+if $a=w$ then $i_1<\dots<i_k$, so $\sigma$ is an arrow of $\cube{a}{b}$. By construction
+$\pi_I\circ f\circ\sigma=\mathrm{id}$, hence $\delta_I=f\circ\sigma$, as in the diagram, in which $f\circ\sigma=\delta_I$ and $(\pi_I\circ f)\circ\sigma=\mathrm{id}$.
+\[
+\begin{tikzcd}[column sep=large]
+\two^m \arrow[r,"f"] \arrow[d,"\pi_I\circ f"', shift right=1] & \two^n\\
+\two^k \arrow[u,"\sigma"', shift right=1] \arrow[ur,"\delta_I"'] &
+\end{tikzcd}
+\]
+Now we verify the hypotheses of Lemma~\ref{lem:images} for the set $\cat S$ of the faces. Every image is a face, and every face
+$I$ is the image of $\delta_I$. Let $g$ be a second arrow, with the image $J\supseteq I$. Then
+$\delta_I=\delta_J\circ\delta'$ for a face map $\delta'$, and $\delta_J=g\circ\tau$ for an arrow $\tau$, as
+shown above for $f$. So $f=\delta_I\circ\pi_I\circ f=g\circ\tau\circ\delta'\circ\pi_I\circ f$. The last
+statement follows from Proposition~\ref{prop:frames}.
+\end{proof}
+
+The diagram says that every arrow is a split epimorphism followed by a face map; this is the situation of
+\cite[Theorem~2]{BCM}. The proof uses the absence of diagonals twice: for the description of the image, and
+for the fact that $\sigma$ needs no variable twice.
+
+\section{Cartesian cubes}\label{sec:cart}
+
+From now on $a=wec$. In this section we treat the operations $\emptyset$, $\{'\}$, $\{\vee\}$, $\{\wedge\}$
+and the category of all maps, and prove Theorem~B.
+
+\subsection{The frames}
+
+\begin{definition}\label{def:patterns}
+Let $n\ge0$. A \emph{signed pattern} of length $n$ is a word $w=w_1\dots w_n$ whose letters are $0$, $1$,
+variables $z$ or negated variables $\bar z$. Its \emph{set} $|w|\subseteq\two^n$ consists of the points
+$(\alpha(w_1),\dots,\alpha(w_n))$, where $\alpha$ ranges over the assignments of $0$ and $1$ to the
+variables, $\alpha(0)=0$, $\alpha(1)=1$ and $\alpha(\bar z)=1-\alpha(z)$. A \emph{pattern} is a signed
+pattern without negated variables. We define four set frames on the set $\two^n$:
+\begin{itemize}
+\item $C_n$ is the set frame of the sets $|w|$ for the patterns $w$ of length $n$;
+\item $R_n$ is the set frame of the sets $|w|$ for the signed patterns $w$ of length $n$;
+\item $J_n$ is the set frame of the nonempty subsets of $\two^n$ which are closed under the join $p\vee q$
+of two elements and have a least element;
+\item $M_{2^n}$ is the set frame of all nonempty subsets of $\two^n$.
+\end{itemize}
+\end{definition}
+
+We write $\bar z$ for the reversal of $z$, to distinguish letters from terms. The set of a pattern in which no variable occurs twice is a face, and every face has this form; we then say that the pattern is a face. So $Q_n\subseteq C_n\subseteq R_n$ as sets of subsets.
+For $n=2$ we write $a=00$, $b=01$, $c=10$ and $d=11$. Then $Q_2$ consists of the four points, the four
+edges $\{a,b\}$, $\{a,c\}$, $\{b,d\}$, $\{c,d\}$ and the root $\{a,b,c,d\}$. The frame $C_2$ has in addition
+the diagonal $\{a,d\}=|zz|$, and $R_2$ has both diagonals, $\{b,c\}=|\bar zz|$. The frame $J_2$ consists of the points, the four edges,
+the diagonal $\{a,d\}$, the two triangles $\{a,b,d\}$ and $\{a,c,d\}$ and the root. See Figure~\ref{fig:squares}.
+
+\begin{definition}\label{def:d2}
+The frame $D_2$ is the frame $J_2$: the set frame of the twelve nonempty subsets of $\two^2=\{a,b,c,d\}$ which have a least and a greatest element.
+\end{definition}
+
+We use a second name because this frame occurs again in Section~\ref{sec:ded}, as the frame of the square for the monotone maps.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25,every node/.style={font=\small}]
+\foreach \x/\name/\diag/\anti/\tri in {0/{Q_2}/0/0/0, 2.6/{C_2}/1/0/0, 5.2/{R_2}/1/1/0, 7.8/{D_2}/1/0/1}{
+ \begin{scope}[shift={(\x,0)}]
+  \ifnum\tri=1 \fill[gray!25] (0,0)--(0,1.4)--(1.4,1.4)--cycle; \fill[pattern=north east lines] (0,0)--(1.4,0)--(1.4,1.4)--cycle; \fi
+  \draw (0,0)--(1.4,0)--(1.4,1.4)--(0,1.4)--cycle;
+  \ifnum\diag=1 \draw (0,0)--(1.4,1.4); \fi
+  \ifnum\anti=1 \draw (0,1.4)--(1.4,0); \fi
+  \foreach \p/\l/\pos in {{(0,0)}/a/below left,{(0,1.4)}/b/above left,{(1.4,0)}/c/below right,{(1.4,1.4)}/d/above right}
+    \node[circle,fill,inner sep=1.3pt,label=\pos:$\l$] at \p {};
+  \node at (0.7,-0.75) {$\name$};
+ \end{scope}}
+\end{tikzpicture}
+\caption{The frames of the square. The elements of each frame are the four points, the two-element sets
+drawn as line segments, the whole square, and in $D_2$ also the two triangles $\{a,b,d\}$ (grey) and
+$\{a,c,d\}$ (hatched). The order is reverse inclusion. Here $a=00$, $b=01$, $c=10$, $d=11$ are the points of $\two^2$. The frames have $9$, $10$, $11$ and $12$ elements; they are the frames of the square in the cubes without diagonals, the cartesian cubes, the cartesian cubes with reversals, and the cartesian cubes with one or both connections.}\label{fig:squares}
+\end{figure}
+
+\begin{theorem}\label{thm:frames}
+The frame of $\two^n$ is isomorphic to $C_n$ in $\cube{wec}{\emptyset}$, to $R_n$ in $\cube{wec}{'}$, to
+$J_n$ in $\cube{wec}{\vee}$ and in $\cube{wec}{\wedge}$, and to $M_{2^n}$ in the category $\cube{wec}{\vee\wedge'}$ of all maps. Except for
+$\cube{wec}{\wedge}$, the isomorphism sends $\gen f$ to the image of $f$.
+\end{theorem}
+
+\begin{proof}
+In each case we verify (a) and (b) of Lemma~\ref{lem:images}.
+
+\emph{All maps.} Every nonempty subset of $\two^n$ is the image of a map $\two^n\to\two^n$. If the image of
+$f$ is contained in the image of $g$, let $h$ send each point $p$ to a point in $g^{-1}(f(p))$.
+
+\emph{Cartesian cubes, with or without reversals.} By Lemma~\ref{lem:list} an arrow $f\colon\two^m\to\two^n$
+is given by a signed pattern $w=f_1\dots f_n$ in the variables $x_1,\dots,x_m$, without negations in the case of
+$\cube{wec}{\emptyset}$, and its image is $|w|$; this shows (a). For (b) let
+$g\colon\two^l\to\two^n$ be given by the signed pattern $u$ and suppose $|w|\subseteq|u|$. We define an arrow
+$h\colon\two^m\to\two^l$ with $f=g\circ h$. Let $y$ be a variable which occurs in $u$, and let $j$ be the first
+position where it occurs. If $u_j=y$, let $h_y=w_j$; if $u_j=\bar y$, let $h_y$ be the negation of $w_j$,
+where the negation of $0$ is $1$, of $z$ is $\bar z$, and conversely. For the variables which do not occur
+in $u$ let $h_y=0$. We show that $w$ is obtained from $u$ by substituting $h_y$ for every $y$. At a position
+$j$ with a constant $u_j$ all points of $|u|$, hence all points of $|w|$, have this value, so $w_j=u_j$. If
+$y$ occurs at the positions $j$ and $j'$ with the same sign, then all points of $|u|$ have equal values at $j$
+and $j'$, and so have all points of $|w|$; this is possible only if $w_j=w_{j'}$, because two different
+letters take different values under some assignment. If $y$ occurs with different signs, the same argument shows that $w_{j'}$ is
+the negation of $w_j$. If $u$ and $w$ have no negations, then $h$ has none.
+
+\emph{One connection.} By Lemma~\ref{lem:list} an arrow $f\colon\two^m\to\two^n$ of $\cube{wec}{\vee}$ has the
+form
+\[
+f(p)=o\vee\bigvee_{p_i=1}a_i
+\]
+for points $o,a_1,\dots,a_m$ of $\two^n$: $o$ has the value $1$ at the coordinates where $f$ is constant $1$,
+and $a_i$ has the value $1$ at the coordinates $j$ where $x_i$ occurs in the join $f_j$. So
+$f(p\vee q)=f(p)\vee f(q)$, the image of $f$ is closed under joins, and its least element is
+$o=f(0\dots0)$. Conversely every $J\in J_n$ with the least element $o$ and the other elements $a_1,\dots,a_m$
+is the image of the arrow given by this formula. This shows (a). For (b) let $g$ be an arrow whose image
+contains the image of $f$. Choose points $q_0,q_1,\dots,q_m$ with $g(q_0)=o$ and $g(q_i)=o\vee a_i$, and let
+$h(p)=q_0\vee\bigvee_{p_i=1}q_i$. This is an arrow, and as $g$ preserves joins,
+$g(h(p))=o\vee\bigvee_{p_i=1}(o\vee a_i)=f(p)$.
+
+\emph{The other connection.} Let $\nu\colon\two^n\to\two^n$ be the map $p\mapsto(1-p_1,\dots,1-p_n)$. Then
+$f\mapsto\nu\circ f\circ\nu$ is an isomorphism from $\cube{wec}{\vee}$ onto $\cube{wec}{\wedge}$ which is the
+identity on the objects. So the two categories have isomorphic frames.
+\end{proof}
+
+By Proposition~\ref{prop:frames}, $L_c=\bigcap_n\Lg(C_n)$, $L_r=\bigcap_n\Lg(R_n)$ and
+$L_s=L(wec,\wedge)=\bigcap_n\Lg(J_n)$. To apply Fact~\ref{fact:jan} we need the up-sets $\up x$ of these frames.
+
+\begin{lemma}\label{lem:upsets}
+\begin{enumerate}
+\item[(i)] Let $w$ be a pattern of length $n$ in which exactly $k$ different variables $z_1,\dots,z_k$ occur, and let $\beta\colon\two^k\to|w|$ be the bijection which
+sends an assignment of $z_1,\dots,z_k$ to the corresponding point. Then $S\mapsto\beta(S)$ is an isomorphism from $C_k$ onto the up-set $\up|w|$
+of $C_n$, and it maps $Q_k$ onto $\up|w|$ in $Q_n$ if $w$ is a face. The same holds for $R_k$ and $R_n$, for signed patterns $w$.
+\item[(ii)] For $J\in J_n$ the up-set $\up J$ of $J_n$ consists of the subsets of $J$ which are closed under
+joins and have a least element.
+\item[(iii)] For a set $S$ with $k$ elements in $M_{2^n}$, the up-set $\up S$ of $M_{2^n}$ is isomorphic to $M_k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts (ii) and (iii) hold because the order is reverse inclusion. For (i), for a pattern $v$ of length $k$ let $w[v]$ be the pattern obtained from $w$ by
+substituting $v_i$ for $z_i$. Then $\beta(|v|)=|w[v]|$, and by the proof of Theorem~\ref{thm:frames} every
+pattern $w'$ with $|w'|\subseteq|w|$ has the same set as some $w[v]$. As $\beta$ is a bijection, it preserves
+inclusion in both directions. If $w$ is a face and $v$ is a face, then $w[v]$ is a face, and the faces
+contained in a face are obtained in this way.
+\end{proof}
+
+\subsection{Below Medvedev's logic}
+
+\begin{theorem}\label{thm:ML}
+The logic of the presheaf topos on the category of all maps $\two^m\to\two^n$ is $\ML$, and the logics
+$\Cheq$, $L_c$, $L_r$ and $L_s$ are contained in $\ML$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:frames} the first logic is $\bigcap_n\Lg(M_{2^n})$. For $k\le2^n$ the frame $M_k$ is
+isomorphic to an up-set of $M_{2^n}$ (Lemma~\ref{lem:upsets}), so this logic is $\ML$ by
+Fact~\ref{fact:pm}. A chain $o<a_1<\dots<a_n$ in $\two^n$ belongs to $J_n$, and so do all its nonempty
+subsets; hence $M_{n+1}$ is isomorphic to an up-set of $J_n$, and $L_s\subseteq\ML$.
+
+For the other three logics it suffices, by Fact~\ref{fact:pm}, to show that $M_{n+1}$ is a p-morphic image of $Q_n$,
+of $C_n$ and of $R_n$. We use the colours $0,1,\dots,n$ and the following colouring: $\gamma(p)$ is the least $i$ with
+$p_i=1$, and $\gamma(p)=0$ if $p=0\dots0$. So the colour of a point is the position of its first $1$. For a signed pattern $w$ we compute the set of the colours of $|w|$ by scanning $w$ from the left, and then we realize every nonempty subset of it by substituting constants for variables of $w$. We define $f$ by (i) of Lemma~\ref{lem:colour}, which is possible
+because all nonempty sets of colours are elements of $M_{n+1}$, and verify (ii). Let $w$ be a signed pattern.
+We define positions $i_1<\dots<i_s$ and an end $e$ by scanning $w$ from the left. Let $w^{0}=w$. If the first
+letter of $w^{t}$ which is different from $0$ is a variable or a negated variable $\ell$ at the position $i$,
+let $i_{t+1}=i$, $\ell_{t+1}=\ell$, and let $w^{t+1}$ be obtained from $w^t$ by substituting the constant for
+the variable of $\ell$ which makes $\ell$ equal to $0$. If it is the letter $1$ at the position $i$, let $s=t$
+and $e=i$; if all letters of $w^t$ are $0$, let $s=t$ and $e=0$. The variable of $\ell_{t+1}$ does not occur
+in $w$ before the position $i_{t+1}$: the letters of $w^t$ before this position are $0$, and they are
+constants of $w$ or letters in the variables of $\ell_1,\dots,\ell_t$.
+
+The set of the colours which $|w|$ sees is $S(w)=\{i_1,\dots,i_s,e\}$. Indeed, let $\alpha$ be an
+assignment. If $\alpha(\ell_1)=1$, the point has the colour $i_1$. Otherwise the point lies in $|w^1|$, and
+we repeat the argument; if $\alpha(\ell_t)=0$ for all $t\le s$, the point lies in $|w^s|$ and has the colour
+$e$. All these cases occur, because $\ell_1,\dots,\ell_s$ have different variables.
+
+Let $T\subseteq S(w)$ be nonempty. Let $w_T$ be obtained from $w$ as follows: for every $t$ with
+$i_t\notin T$ substitute the constant which makes $\ell_t$ equal to $0$; if $e\notin T$, let $t^*$ be the
+largest $t$ with $i_t\in T$ and substitute the constant which makes $\ell_{t^*}$ equal to $1$. Then
+$|w_T|\subseteq|w|$. The scan of $w_T$ visits the positions $i_t\in T$ in the same way as the scan of $w$:
+the substituted variables do not occur before their positions $i_t$, and at $i_t\notin T$ the letter of $w_T$
+is $0$. If $e\notin T$, the scan ends at the position $i_{t^*}$ with the letter $1$; if $e\in T$, it ends as
+the scan of $w$. So $S(w_T)=T$, which is (ii). The root sees all colours, so the map is onto. If $w$ is a
+pattern or a face, then so is $w_T$. Hence the same colouring shows that $M_{n+1}$ is a p-morphic image of
+$C_n$ and of $Q_n$.
+\end{proof}
+
+For $\Cheq$ the inclusion in $\ML$ is due to Litak~\cite[Theorem~4]{Li}, with a different p-morphism.
+
+\subsection{Separation}
+
+\begin{lemma}\label{lem:square}
+Let $k\ge3$ and let $\gamma$ be a map from $\two^k$ to a set of colours which takes at least four values. Then
+there are $i\in\{1,\dots,k\}$ and $\varepsilon\in\two$ such that $\gamma$ takes at least three values on the facet
+$\{p:p_i=\varepsilon\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\gamma$ takes at most two values on every facet. Two opposite facets cover $\two^k$. So $\gamma$ takes exactly
+two values on each of the facets $p_1=0$ and $p_1=1$, and the two pairs are disjoint; let them be
+$\{\kappa_1,\kappa_2\}$ and $\{\kappa_3,\kappa_4\}$. The same holds for the facets $p_2=0$ and $p_2=1$. The
+facet $p_2=0$ meets both facets $p_1=\varepsilon$, so its two colours are one of each pair, and we may assume
+that they are $\kappa_1$ and $\kappa_3$. Then all points with $p_1=0,p_2=0$ have the colour $\kappa_1$ and
+all points with $p_1=1,p_2=0$ have the colour $\kappa_3$. The facet $p_2=1$ has the other two colours, so the
+points with $p_1=0,p_2=1$ have the colour $\kappa_2$ and the points with $p_1=1,p_2=1$ have the colour
+$\kappa_4$. As $k\ge3$, the facet $p_3=0$ contains a point of each of these four kinds, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:incomp}
+The Jankov formulas of the frames $Q_2$, $C_2$, $R_2$ and $D_2$ satisfy
+\begin{align*}
+\chi_{Q_2}&\in(L_c\cap L_r\cap L_s)\setminus\Cheq, &
+\chi_{C_2}&\in(\Cheq\cap L_r\cap L_s)\setminus L_c,\\
+\chi_{R_2}&\in(\Cheq\cap L_c\cap L_s)\setminus L_r, &
+\chi_{D_2}&\in(L_c\cap L_r)\setminus(\Cheq\cup L_s).
+\end{align*}
+Hence $\Cheq$, $L_c$ and $L_r$ are pairwise incomparable, $L_s$ is incomparable with $L_c$ and with $L_r$,
+$L_s\not\subseteq\Cheq$, and all four logics are properly contained in $\ML$.
+\end{theorem}
+
+\begin{proof}
+Each of the four frames belongs to the family which defines the corresponding logic, with $D_2=J_2$ for $L_s$, and no frame validates its own Jankov formula (Fact~\ref{fact:jan}); so
+$\chi_{Q_2}\notin\Cheq$, $\chi_{C_2}\notin L_c$, $\chi_{R_2}\notin L_r$ and $\chi_{D_2}\notin L_s$. For the
+other statements we use Fact~\ref{fact:jan}: we have to show that a frame $G$ is, or is not, a p-morphic image
+of an up-set $\up x$ of a frame $F$ of another family. By Lemma~\ref{lem:upsets} we may assume that $x$ is the root of
+$F$ if $F$ is one of $Q_k$, $C_k$, $R_k$, and for $J_k$ the up-set $\up J$ is described there. In the headings below, ``image'' means p-morphic image of such an up-set. Suppose that
+$f$ is a surjective p-morphism onto $G$, with the colouring $\gamma$ of Lemma~\ref{lem:colour}, whose colours are the points $a,b,c,d$ of $\two^2$; so all four colours occur.
+
+\emph{(1) $Q_2$ is not an image of $C_k$, of $R_k$ or of $\up J$.} In $C_k$ and $R_k$ let $o=0\dots0$, in
+$\up J$ let $o$ be the least element of $J$. For every other point $p$ the set $\{o,p\}$ is an element of the
+frame: in $C_k$ and $R_k$ it is $|w|$ for the pattern with $w_i=z$ if $p_i=1$ and $w_i=0$ otherwise. So the
+colours of $o$ and $p$ are equal or form one of the four edges of $Q_2$. Each colour is in only two of the
+four edges, so one of the four colours does not occur.
+
+\emph{(2) $C_2$ is not an image of $R_k$.} Let $p$ and $q$ be points with the colours $b$ and $c$. The set
+$\{p,q\}$ is an element of $R_k$: take $w_i=p_i$ where $p_i=q_i$, $w_i=z$ where $p_i=1,q_i=0$, and
+$w_i=\bar z$ where $p_i=0$, $q_i=1$. It sees exactly $b$ and $c$, but $\{b,c\}$ is not an element of $C_2$.
+
+\emph{(3) $C_2$ and $R_2$ are not images of $Q_k$, and $R_2$ is not an image of $C_k$.} No element of $G$ has
+exactly three points. Let $x$ be an element of $F$ which sees four colours, such that no other element above
+$x$ sees four colours. By Lemma~\ref{lem:upsets} we may assume that $x$ is the root of $F=Q_j$ or $F=C_j$ for
+some $j\le k$. Every other element of $F$ sees at most three colours, hence at most two, because its value is an
+element of $G$; this holds in particular for the facets
+of $\two^j$, which are elements of $F$. By Lemma~\ref{lem:square}, $j\le2$, and $j=2$ because there are four
+colours. So the four points have different colours, $f(x)$ is the root of $G$, and by (ii) of
+Lemma~\ref{lem:colour} the number of the two-element sets in $F$ is at least their number in $G$. But $Q_2$
+has four, $C_2$ has five and $R_2$ has six of them.
+
+\emph{(4) $C_2$ and $R_2$ are not images of $\up J$.} Let $o$ be the least element of $J$ and $\kappa$ its
+colour. Choose $p,q\in J$ whose colours are different from each other and from $\kappa$. The set
+$T=\{o,p,q,p\vee q\}$ is closed under joins, so it is an element of $\up J$. It sees at least three colours,
+hence four, because no element of $G$ has three points. So $p\vee q$ is different from $p$ and $q$ and has the
+fourth colour. But then the chain $\{o,p,p\vee q\}$ is an element which sees exactly three colours.
+
+\emph{(5) $D_2$ is an image of $Q_3$.} Consider the colouring
+\[
+000\mapsto d,\ 100\mapsto b,\ 010\mapsto d,\ 001\mapsto d,\ 110\mapsto d,\ 101\mapsto a,\ 011\mapsto c,\ 111\mapsto a .
+\]
+Table~\ref{tab:faces} lists the colours which the faces of $\two^3$ see. All these sets are elements of $D_2$,
+and each of the twelve elements of $D_2$ occurs. Condition (ii) of Lemma~\ref{lem:colour} for the six faces of
+dimension two and for the cube is read off from the table: for example the face $1{*}{*}$ sees
+$\{a,b,d\}$, and its edges see $\{b,d\}$, $\{a\}$, $\{a,b\}$ and $\{a,d\}$, which together with the points are all
+elements of $D_2$ contained in $\{a,b,d\}$. So $\chi_{D_2}\notin\Cheq$.
+
+\emph{(6) $D_2$ is not an image of $C_k$ or $R_k$.} Let $p$ and $q$ be points with the colours $b$ and $c$.
+In $R_k$ the set $\{p,q\}$ is an element which sees exactly $b$ and $c$, but $\{b,c\}\notin D_2$. In $C_k$
+the set $\{p,q\}$ is an element if $p$ and $q$ are comparable (if $p<q$, take $w_i=p_i$ where $p_i=q_i$ and
+$w_i=z$ elsewhere), with the same contradiction. If $p$ and $q$ are incomparable, let $w$ be the pattern with
+$w_i=p_i$ where $p_i=q_i$, $w_i=z_1$ where $p_i=1,q_i=0$ and $w_i=z_2$ where $p_i=0,q_i=1$, for two variables $z_1$, $z_2$. Both variables occur,
+so $|w|$ has four points, among them $p$ and $q$. The only element of $D_2$ which contains $b$ and $c$ is the
+root, so $f(|w|)$ is the root, and by (ii) there is an element above $|w|$ which sees exactly $a$, $b$ and
+$d$. But the elements above $|w|$ other than $|w|$ have one or two points (Lemma~\ref{lem:upsets}).
+
+The statements about incomparability follow. Each of the four logics is contained in $\ML$
+(Theorem~\ref{thm:ML}) and does not contain one of the four formulas, which belongs to another of these logics
+and therefore to $\ML$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+edges in direction $1$ & ${*}00$: $\{b,d\}$ & ${*}10$: $\{d\}$ & ${*}01$: $\{a,d\}$,\quad ${*}11$: $\{a,c\}$\\
+edges in direction $2$ & $0{*}0$: $\{d\}$ & $1{*}0$: $\{b,d\}$ & $0{*}1$: $\{c,d\}$,\quad $1{*}1$: $\{a\}$\\
+edges in direction $3$ & $00{*}$: $\{d\}$ & $10{*}$: $\{a,b\}$ & $01{*}$: $\{c,d\}$,\quad $11{*}$: $\{a,d\}$\\
+squares & $0{*}{*}$: $\{c,d\}$ & $1{*}{*}$: $\{a,b,d\}$ & ${*}0{*}$: $\{a,b,d\}$,\quad ${*}1{*}$: $\{a,c,d\}$\\
+ & ${*}{*}0$: $\{b,d\}$ & ${*}{*}1$: $\{a,c,d\}$ & cube: $\{a,b,c,d\}$
+\end{tabular}
+\caption{The colours seen by the faces of $\two^3$ under the colouring of part~(5) of the proof of
+Theorem~\ref{thm:incomp}. A face is written as a word in $0$, $1$ and ${*}$, where ${*}$ marks a free coordinate.}\label{tab:faces}
+\end{table}
+
+We do not know whether $\Cheq\subseteq L_s$ (Question~\ref{q:incl}).
+
+\section{Cartesian cubes with both connections}\label{sec:ded}
+
+The arrows of $\cube{wec}{\vee\wedge}$ are all monotone maps $\two^m\to\two^n$. This category is close to the
+simplex category. Sattler~\cite[Theorem~2.1]{Sa} shows that its idempotent completion is the category of
+finite lattices and monotone maps, which contains the simplex category as the full subcategory of the finite
+nonempty chains, and that the simplicial sets form a subtopos of the presheaves on
+$\cube{wec}{\vee\wedge}$ \cite[Theorem~3.1]{Sa}, a result of Kapulkin and Voevodsky. The logic of simplicial
+sets is $\ML$~\cite{BCM}. Nevertheless $L_d$ and $\ML$ are incomparable, as we show in this section. We begin with an example which shows that a principal sieve is no longer determined by the image of its generator.
+
+\begin{example}\label{ex:chain}
+Let $K=\{000<100<110<111\}\subseteq\two^3$, let $e\colon\two^3\to\two^3$ be the monotone map which sends $p$
+to the largest element of $K$ below $p$, and let $g\colon\two^2\to\two^3$ be the monotone map with
+$g(00)=000$, $g(10)=100$, $g(01)=110$, $g(11)=111$. Both maps have the image $K$, and $g=e\circ g$, so
+$\gen g\subseteq\gen e$. But $e\notin\gen g$: if $e=g\circ h$ with $h$ monotone, then $h$ maps the chain $K$
+to a chain $h(000)<h(100)<h(110)<h(111)$ of $\two^2$ which contains $10$ and $01$.
+
+For simplicial sets the frame of the simplex with the vertices $K$ is $M_4$: a principal sieve is determined by
+the image of its generator, a nonempty subset of $K$. Here the up-set $\up\gen e$ has one more element. Let
+$h\colon\two^r\to\two^3$ be monotone with image $I\subseteq K$. If there is a chain in $\two^r$ which $h$
+maps onto $I$, then $\gen h$ contains the monotone idempotent map $e_I$ with image $I$ which sends $p$ to the largest element of
+$I$ below $e(p)$, or to the least element of $I$ if there is none; indeed, if $s\colon I\to\two^r$ maps $I$ onto this chain with $h\circ s=\mathrm{id}_I$, then $s\circ e_I$ is monotone and $e_I=h\circ s\circ e_I$. As $h=e_I\circ h$, we get $\gen h=\gen{e_I}$. Such a
+chain exists unless $I=K$ and no point of $h^{-1}(100)$ is below a point of $h^{-1}(110)$. In that case
+$h=g\circ h'$, where $h'(p)$ is the point of $\two^2$ with $g(h'(p))=h(p)$, which is monotone, and
+$g=h\circ k$ for the monotone map $k\colon\two^2\to\two^r$ which sends $00$ and $11$ to the least and the greatest point
+and $10$, $01$ to points of $h^{-1}(100)$ and $h^{-1}(110)$. So $\up\gen e$ consists of the fifteen sieves
+$\gen{e_I}$ and of $\gen g$.
+\end{example}
+
+The frames of the cubes $\two^n$ with $n\ge3$ are infinite~\cite[Appendix~A.2.2]{CS}. Our arguments do not use finiteness: Fact~\ref{fact:jan} holds for all frames, and every principal sieve contains a point. For the square the frame is still a finite set frame.
+
+\begin{proposition}\label{prop:d2}
+In $\cube{wec}{\vee\wedge}$ the frame of $\two^2$ is isomorphic to the frame $D_2$ of
+Figure~\ref{fig:squares}; the isomorphism sends $\gen g$ to the image of $g$.
+\end{proposition}
+
+\begin{proof}
+We verify (a) and (b) of Lemma~\ref{lem:images}. The image $I$ of a monotone map $g\colon\two^m\to\two^2$ has
+the least element $g(0\dots0)$ and the greatest element $g(1\dots1)$. The nonempty subsets of $\two^2$ with a
+least and a greatest element are the twelve elements of $D_2$. For each of them there is a monotone
+idempotent map $e_I\colon\two^2\to\two^2$ with the image $I$: for $\{a,b,d\}$ send $c$ to $a$; for $\{a,d\}$
+send $b$ and $c$ to $a$; for $\{a,b\}$ send $c$ to $a$ and $d$ to $b$; the other cases are symmetric,
+constant or the identity. This shows (a). For (b) let $g$ have the image $I$ and let $f$ be an arrow whose image is
+contained in $I$. We define a map $s\colon I\to\two^m$. If $|I|=1$, let $s$ be any map. Otherwise let $s(\min I)=0\dots0$ and
+$s(\max I)=1\dots1$, and for each of the at most two other elements $v$ of $I$, which are incomparable to
+each other, let $s(v)$ be a point with $g(s(v))=v$. Then $s$ is monotone and $g\circ s=\mathrm{id}_I$, so
+$f=g\circ(s\circ f)$, where $s\circ f$ is monotone.
+\end{proof}
+
+\begin{theorem}\label{thm:ded}
+\begin{enumerate}
+\item[(a)] $\chi_{Q_2}$, $\chi_{C_2}$ and $\chi_{R_2}$ belong to $L_d$.
+\item[(b)] $\chi_{D_2}$ does not belong to $L_d$.
+\item[(c)] $\chi_{M_4}$ belongs to $L_d$.
+\end{enumerate}
+Hence $L_d$ is incomparable with $L_c$, with $L_r$ and with $\ML$, and it is contained neither in $\Cheq$ nor
+in $L_s$.
+\end{theorem}
+
+\begin{proof}
+Let $\Phi$ be the frame of $\two^n$ in $\cube{wec}{\vee\wedge}$ and $g\colon\two^m\to\two^n$ an arrow with the
+image $I$. The elements of $\up\gen g$ are the principal sieves $\gen{g\circ j}$, every one of them is below a maximal
+element, and the maximal elements of $\up\gen g$ are the points of $I$ (see the remarks after Definition~\ref{def:maps}). For points $p=g(p')$ and
+$q=g(q')$ of $I$ let $k_{p',q'}\colon\two^2\to\two^m$ be the map with $k(00)=0\dots0$, $k(10)=p'$, $k(01)=q'$,
+$k(11)=1\dots1$. It is monotone, and $\gen{g\circ k_{p',q'}}$ is an element of $\up\gen g$ whose points are
+$g(0\dots0)$, $p$, $q$ and $g(1\dots1)$.
+
+(a) Let $G$ be one of $Q_2,C_2,R_2$ and suppose that $f$ is a p-morphism from $\up\gen g$ onto $G$, with the
+colouring $\gamma$ of Lemma~\ref{lem:colour}. All four colours occur on $I$. If $g(0\dots0)$ and $g(1\dots1)$
+have different colours, choose $p=q$ with a third colour; if they have the same colour, choose $p$ and $q$
+with two different other colours. In both cases $\gen{g\circ k_{p',q'}}$ sees exactly three colours, but no element of $G$
+has three points. By Fact~\ref{fact:jan}, $\chi_G\in L_d$.
+
+(b) By Proposition~\ref{prop:d2}, $D_2$ is the frame of $\two^2$, and it does not validate $\chi_{D_2}$.
+
+(c) Suppose that $f$ is a p-morphism from $\up\gen g$ onto $M_4$, with the colouring $\gamma$. There are points
+$p=g(p')$ and $q=g(q')$ of $I$ whose colours are different from each other and from the colours of
+$g(0\dots0)$ and $g(1\dots1)$. Let $k=k_{p',q'}$. The element $\gen{g\circ k}$ sees the colours of $p$ and $q$. The set $S$ of these two colours is an element of $M_4$, so by (ii) of
+Lemma~\ref{lem:colour} there is a principal sieve $\gen h\subseteq\gen{g\circ k}$ which sees exactly $S$. We
+have $h=g\circ k\circ j$ for a monotone map $j\colon\two^r\to\two^2$, and the points of $\gen h$ are the
+points $g(k(t))$ for $t$ in the image of $j$. The points $g(k(00))$ and $g(k(11))$ have colours outside $S$,
+so the image of $j$ is contained in $\{10,01\}$. But it contains $j(0\dots0)$, which is below all its
+elements; so it has one element, and $\gen h$ sees one colour, a contradiction. By Fact~\ref{fact:jan},
+$\chi_{M_4}\in L_d$.
+
+For the last statement, the formula $\chi_{M_4}$ does not belong to $\ML$, and not to $L_s$ because $L_s\subseteq\ML$;
+$\chi_{D_2}$ belongs to $L_c$, to $L_r$ and to $\ML$ by Theorems~\ref{thm:incomp} and~\ref{thm:ML};
+$\chi_{C_2}\notin L_c$, $\chi_{R_2}\notin L_r$ and $\chi_{Q_2}\notin\Cheq$.
+\end{proof}
+
+The proof of (c) has no analogue in the simplex category, where a chain with the two vertices $p$ and $q$ is
+itself an object. In $\cube{wec}{\vee\wedge}$ the sieve generated by the square with the vertices
+$g(0\dots0)$, $p$, $q$, $g(1\dots1)$ is an element of the frame which lies below the points $p$ and $q$ but, when $p$ and
+$q$ are incomparable, below no element with exactly these two points.
+
+\section{Kleene and de Morgan algebras}\label{sec:full}
+
+In this section we prove Theorem~C(ii). For $a=wec$ and $b=\{\vee,\wedge,{}'\}$ the canonical cube category
+of Buchholtz and Morehouse is not a category of maps between the sets $\two^n$ (Remark~\ref{rem:BM}). A \emph{de Morgan
+algebra} is a bounded distributive lattice with an operation $'$ such that $x''=x$ and $(x\vee y)'=x'\wedge y'$; it is a
+\emph{Kleene algebra} if moreover $x\wedge x'\le y\vee y'$ \cite[Table~1]{BM}.
+
+\begin{definition}\label{def:kleene}
+Let $\three=\{0,u,1\}$ with $0<u<1$, $x\vee y=\max(x,y)$, $x\wedge y=\min(x,y)$, $0'=1$, $1'=0$ and $u'=u$.
+Let $\mathbf D=\{0,u,v,1\}$ be the lattice in which $u$ and $v$ are incomparable, with $0'=1$, $1'=0$, $u'=u$ and
+$v'=v$. The category $\square_K$ has the objects $[n]$, $n\ge0$; an arrow $[m]\to[n]$ is an $n$-tuple of
+functions $\three^m\to\three$ which are given by terms in $m$ variables, the constants $0$, $1$ and the operations $\vee$, $\wedge$, $'$, and the
+composition is the composition of maps $\three^m\to\three^n$. The category $\square_M$ is defined in the same way with $\mathbf D$ in
+place of $\three$. We write $L_K$ and $L_M$ for the logics of the two presheaf toposes.
+\end{definition}
+
+The algebras $\three$ and $\mathbf D$ generate the varieties of Kleene algebras and of de Morgan algebras, so
+$\square_K$ and $\square_M$ are the syntactic categories of these two theories; $\square_K$ is the canonical
+cube category for this pair $(a,b)$ \cite[Proposition~2]{BM}, and $\square_M$ is the cube category
+of Cohen, Coquand, Huber and M\"ortberg~\cite{CCHM}. These are not categories of maps in the sense of Definition~\ref{def:maps}, because the constant map with the value $u$ is not an arrow.
+
+An arrow $[0]\to[n]$ is an $n$-tuple of constants $0$ and $1$; in these two categories we call these arrows the
+\emph{points} of $[n]$, and the points of a sieve are the points which belong to it. The subset $\{0,u,1\}$ of $\mathbf D$ is a subalgebra isomorphic to $\three$, and
+terms map $\two^m$ into $\two$. So every arrow $t\colon[m]\to[1]$ has \emph{Boolean values} $t(p)\in\two$,
+$p\in\two^m$; these are the points in $\gen t$. As for categories of maps, the principal sieves of the points
+are maximal elements of the frame of $[n]$, and every element is below one of them, because every arrow can be composed with a point.
+
+\begin{lemma}\label{lem:info}
+For $x,y\in\three$ let $x\sqsubseteq y$ mean that $x=u$ or $x=y$, and for $p,q\in\three^m$ let $p\sqsubseteq q$ mean that
+$p_i\sqsubseteq q_i$ for all $i$. If $t\colon\three^m\to\three$ is given by a term and $p\sqsubseteq q$, then
+$t(p)\sqsubseteq t(q)$. In particular, if $t$ is a term in one variable with $t(0)=0$ and $t(1)=1$, then $t(u)=u$.
+\end{lemma}
+
+\begin{proof}
+The operations $\vee$, $\wedge$ and $'$ of $\three$ are monotone for $\sqsubseteq$: if an argument is changed
+from $u$ to $0$ or $1$, the value stays the same or changes from $u$ to $0$ or $1$. Hence every term function
+is monotone. In the last statement $t(u)\sqsubseteq0$ and $t(u)\sqsubseteq1$, so $t(u)=u$.
+\end{proof}
+
+\begin{definition}\label{def:NW}
+The frame $N$ has the four elements $\rho<\eta<\zeta$ and $\rho<\omega$, where $\omega$ is
+incomparable with $\eta$ and $\zeta$. The frame $W$ has the five elements
+$\rho<\eta<\zeta$ and $\rho<\eta^*<\omega$, and the only other comparable pairs of different elements are $\rho<\zeta$ and $\rho<\omega$ (Figure~\ref{fig:w}).
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+\begin{scope}
+\node (r) at (0,0) {$\rho$}; \node (n) at (-0.8,1) {$\eta$}; \node (z) at (-0.8,2) {$\zeta$}; \node (o) at (0.8,1) {$\omega$};
+\draw (r)--(n)--(z); \draw (r)--(o); \node at (0,-0.8) {$N$};
+\end{scope}
+\begin{scope}[shift={(4,0)}]
+\node (r) at (0,0) {$\gen x$}; \node (n) at (-1,1) {$\gen{x\wedge x'}$}; \node (z) at (-1,2) {$\gen 0$};
+\node (m) at (1,1) {$\gen{x\vee x'}$}; \node (o) at (1,2) {$\gen 1$};
+\draw (r)--(n)--(z); \draw (r)--(m)--(o); \node at (0,-0.8) {$W$};
+\end{scope}
+\end{tikzpicture}
+\caption{The frame $N$ and the frame $W$ of the interval $[1]$ in $\square_K$, with generators of the
+principal sieves. Larger elements are drawn higher.}\label{fig:w}
+\end{figure}
+
+\begin{theorem}\label{thm:full}
+\begin{enumerate}
+\item[(a)] In $\square_K$ the frame of $[1]$ is isomorphic to $W$.
+\item[(b)] In $\square_K$ and in $\square_M$ the frame $N$ is a p-morphic image of the frame of $[1]$. Hence
+$\chi_{N}\notin L_K$ and $\chi_{N}\notin L_M$.
+\item[(c)] $\chi_{N}$ belongs to $\Cheq$, $L_c$, $L_r$, $L_s$, $L_d$ and $\ML$.
+\end{enumerate}
+Hence none of the logics $\Cheq$, $L_c$, $L_r$, $L_s$, $L_d$, $\ML$ is contained in $L_K$ or in $L_M$.
+\end{theorem}
+
+\begin{proof}
+(a) We use Lemma~\ref{lem:info} throughout. Let $t\colon[m]\to[1]$ be an arrow of $\square_K$ which is not constant. Then $t(u,\dots,u)=u$: otherwise
+$t(u,\dots,u)$ is $0$ or $1$, and as $(u,\dots,u)\sqsubseteq p$ for all $p\in\three^m$, $t$ would be
+constant. If $t$ has the value $0$ at some $p\in\three^m$, then it has the Boolean value $0$ at every
+$q\in\two^m$ with $p\sqsubseteq q$. So the set of the values of $t$ is $\{0,u\}$, $\{u,1\}$ or $\{0,u,1\}$,
+and the Boolean values are $\{0\}$, $\{1\}$ or $\{0,1\}$, respectively.
+
+Suppose the values of $t$ are $0$ and $u$. Then $t=t\wedge t'$ as functions, so $t\in\gen{x\wedge x'}$.
+Conversely let $s=x\wedge x'$ and consider $t(s,\dots,s)$, a term in $x$. For $x\in\two$ its value is the
+Boolean value $t(0,\dots,0)=0$, and for $x=u$ it is $t(u,\dots,u)=u$. So $t(s,\dots,s)=x\wedge x'$ and
+$\gen t=\gen{x\wedge x'}$. The case of the values $u$ and $1$ is dual, with $x\vee x'$.
+
+Suppose the values of $t$ are $0$, $u$ and $1$. Choose $q^0,q^1\in\two^m$ with $t(q^0)=0$ and $t(q^1)=1$, and
+substitute for the $i$-th variable the constant $q^0_i$ if $q^0_i=q^1_i$, the variable $x$ if $q^0_i=0$ and
+$q^1_i=1$, and $x'$ otherwise. The result $t_1$ is a term in $x$ with $t_1(0)=0$ and $t_1(1)=1$, so
+$t_1(u)=u$ and $t_1=x$. Hence $\gen t=\gen x$.
+
+So the frame of $[1]$ has the five elements $\gen x$, $\gen{x\wedge x'}$, $\gen{x\vee x'}$, $\gen0$, $\gen1$.
+They are different, since $\gen0$ and $\gen 1$ consist of constant maps and the three others have different
+sets of points, and their order is that of $W$.
+
+(b) Let $\Phi$ be the frame of $[1]$ in $\square_K$ or in $\square_M$. We define $f\colon\Phi\to N$. Let
+$\sigma$ be a principal sieve. If its points are $0$ and $1$, let $f(\sigma)=\rho$. If its only point is $1$,
+let $f(\sigma)=\omega$. If its only point is $0$, let $f(\sigma)=\zeta$ if $\sigma=\gen0$ and
+$f(\sigma)=\eta$ otherwise. If $\sigma'\subseteq\sigma$, the points of $\sigma'$ are points of $\sigma$, and
+the only principal sieve contained in $\gen0$ is $\gen0$; so $f$ is monotone. For the other half of the
+p-morphism condition, a sieve with the point $0$ contains $\gen0$, and a sieve with the point $1$ contains
+$\gen1$. It remains to find, for $\sigma=\gen t$ with the points $0$ and $1$, a principal sieve
+$\sigma'\subseteq\sigma$ with $f(\sigma')=\eta$. Let $t_1$ be the term in one variable constructed in (a); it
+belongs to $\sigma$, $t_1(0)=0$, $t_1(1)=1$ and, computing in the subalgebra $\three$, $t_1(u)=u$. Let $r=t_1\circ(x\wedge x')$. It
+belongs to $\sigma$ because $\sigma$ is a sieve. Its Boolean values are $r(0)=r(1)=t_1(0)=0$, and $r(u)=t_1(u)=u$, so it is not constant and
+$\gen r\ne\gen0$; hence $f(\gen r)=\eta$. The map $f$ is onto. By Fact~\ref{fact:jan}, $\chi_{N}$ is not in the logic
+of $\Phi$.
+
+(c) Let $F$ be one of the frames $Q_n$, $C_n$, $R_n$, $J_n$, $M_k$ or the frame of $\two^n$ in
+$\cube{wec}{\vee\wedge}$, and suppose that $f$ is a p-morphism from $\up x$ onto $N$ for some $x\in F$. The
+maximal elements of $\up x$ are mapped to $\zeta$ or to $\omega$, and both occur. We claim that there are an
+element $y\ge x$ and maximal elements $p$, $q$ with $\up y=\{y,p,q\}$, $f(p)=\zeta$ and $f(q)=\omega$. Then
+$f(y)$ is below $\zeta$ and $\omega$, so $f(y)=\rho$; but $\eta\notin f(\up y)$, a contradiction.
+
+To prove the claim it suffices to find a connected graph on the maximal elements of $\up x$ in which every edge $\{p,q\}$
+has such an element $y$. In $Q_k$, $C_k$ and $R_k$ (Lemma~\ref{lem:upsets}) take the edges of the cube
+$\two^k$, which are elements with two points. In $\up J\subseteq J_n$ and in $M_k$ take the sets $\{o,p\}$ for
+a fixed point $o$, the least element of $J$ in the first case. In the last case let $x=\gen g$ with
+$g\colon\two^m\to\two^n$, and for a point $p=g(p')$ different from $o=g(0\dots0)$ let
+$k\colon\two^1\to\two^m$ map $0$ to $0\dots0$ and $1$ to $p'$. The points of $\gen{g\circ k}$ are $o$ and $p$.
+If $\gen h\subseteq\gen{g\circ k}$ has both points, then $h=g\circ k\circ j$ with $j\colon\two^r\to\two^1$
+monotone and onto, and $j\circ j'=\mathrm{id}$ for the map $j'$ which sends $0$ and $1$ to the least and the
+greatest point; so $\gen h=\gen{g\circ k}$. Hence $\up\gen{g\circ k}$ has three elements.
+\end{proof}
+
+\begin{remark}
+The frames of $[1]$ in $\square_K$ and in $\square_M$ are different. In $\square_M$ the term
+$t=(x\wedge x')\vee(y\wedge y')$ has the value $1$ at $(u,v)$, and no term of the form $s\wedge s'$ has the
+value $1$; so $t\notin\gen{x\wedge x'}$, while $x\wedge x'\in\gen t$ and $0\in\gen{x\wedge x'}$. Hence the frame has a chain
+$\gen t<\gen{x\wedge x'}<\gen0$ of elements with the single point $0$. We do not know this frame, and we do
+not know whether $L_K$ and $L_M$ are different.
+\end{remark}
+
+\section{Summary and questions}\label{sec:concl}
+
+Table~\ref{tab:sep} collects the separating formulas, and Figure~\ref{fig:incl} shows the inclusions which
+are known.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l|ccccc|c|cc}
+ & $\Cheq$ & $L_c$ & $L_r$ & $L_s$ & $L_d$ & $\ML$ & $L_K$ & $L_M$\\\hline
+$\chi_{Q_2}$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & & \\
+$\chi_{C_2}$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & & \\
+$\chi_{R_2}$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & & \\
+$\chi_{D_2}$ & $-$ & $+$ & $+$ & $-$ & $-$ & $+$ & & \\
+$\chi_{M_4}$ & $-$ & $-$ & $-$ & $-$ & $+$ & $-$ & & \\
+$\chi_{N}$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $-$
+\end{tabular}
+\caption{Membership of six Jankov formulas in the logics: $+$ means that the formula belongs to the logic and
+$-$ that it does not. The frames $Q_2$, $C_2$, $R_2$, $D_2$ are shown in Figure~\ref{fig:squares}, $N$ in
+Figure~\ref{fig:w}, and $M_4$ is the Medvedev frame with fifteen elements. Empty entries are not determined
+here.}\label{tab:sep}
+\end{table}
+
+The entries of the first four rows are Theorems~\ref{thm:incomp} and~\ref{thm:ded}, and the column $\ML$
+follows from the inclusions of Theorem~\ref{thm:ML}. In the row of $\chi_{M_4}$ the entries $-$ hold because
+$M_4$ is one of the frames which define $\ML$ and $\Cheq$, $L_c$, $L_r$, $L_s$ are contained in $\ML$. The last row is
+Theorem~\ref{thm:full}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node (ML) at (0,1.6) {$\ML$};
+\node (Ch) at (-3,0) {$\Cheq$}; \node (Lc) at (-1,0) {$L_c$}; \node (Lr) at (1,0) {$L_r$}; \node (Ls) at (3,0) {$L_s$};
+\node (Ld) at (5.5,0.8) {$L_d$};
+\draw (ML)--(Ch); \draw (ML)--(Lc); \draw (ML)--(Lr); \draw (ML)--(Ls);
+\end{tikzpicture}
+\caption{The logics of the cartesian cube categories and $\Cheq$. A line means that the lower logic is
+properly contained in the upper one. Two logics which are not joined by a line are incomparable, with three
+exceptions which are open: $\Cheq$ and $L_s$, $\Cheq$ and $L_d$, and $L_s$ and $L_d$, where only
+$L_s\not\subseteq\Cheq$, $L_d\not\subseteq\Cheq$ and $L_d\not\subseteq L_s$ are known.}\label{fig:incl}
+\end{figure}
+
+\begin{question}\label{q:incl}
+Is $\Cheq$ contained in $L_s$? Is $\Cheq$ contained in $L_d$? Is $L_s$ contained in $L_d$?
+\end{question}
+
+By Fact~\ref{fact:jan} and Lemma~\ref{lem:upsets}(i), the first of these three questions asks whether every frame $J_n$ is a p-morphic image of some $Q_m$; this
+holds for $J_2=D_2$ (Theorem~\ref{thm:incomp}).
+
+\begin{question}
+Describe the frames of $\two^n$ in $\cube{wec}{\vee\wedge}$ for $n\ge3$, and a class of finite frames whose
+logic is $L_d$, if there is one.
+\end{question}
+
+These frames are infinite by~\cite[Appendix~A.2.2]{CS}. By Sattler's theorem~\cite[Theorem~2.1]{Sa}, the question concerns the monotone maps from
+finite lattices to a finite lattice, up to factorization through each other. Example~\ref{ex:chain}
+answers it for the chain with four elements.
+
+\begin{question}
+Are $L_K$ and $L_M$ contained in $\ML$? Is $L_K=L_M$? What are the frames of $[n]$ in $\square_K$ and
+$\square_M$?
+\end{question}
+
+\begin{question}
+Which of the logics $L_c$, $L_r$, $L_s$ and $L_d$ are finitely axiomatizable, and which are decidable?
+\end{question}
+
+For $\Cheq$ and $\ML$ the answer to the question of finite axiomatizability is negative: $\ML$ is not finitely axiomatizable by a
+theorem of Maksimova, Skvortsov and Shehtman (see~\cite{JX} for the reference), and $\Cheq$ is not finitely
+axiomatizable by~\cite[Theorem~5.7]{Xi}.
+
+\begin{thebibliography}{99}
+\bibitem{BCM} M.~Bevilacqua, A.~Cappelletti, V.~Marra, Medvedev logic and combinatorial geometry, abstract of
+a talk at \emph{Logic, Algebra and Truth Degrees (LATD 2025)}, Siena, 2025.
+\bibitem{BM} U.~Buchholtz, E.~Morehouse, Varieties of cubical sets, in: \emph{Relational and Algebraic Methods
+in Computer Science (RAMiCS 2017)}, Lecture Notes in Computer Science 10226, Springer, 2017, 77--92;
+arXiv:1701.08189.
+\bibitem{CS} E.~Cavallo, C.~Sattler, Relative elegance and cartesian cubes with one connection,
+\emph{Canadian Journal of Mathematics}, to appear, doi:10.4153/S0008414X25101466; arXiv:2211.14801.
+\bibitem{CZ} A.~Chagrov, M.~Zakharyaschev, \emph{Modal Logic}, Oxford Logic Guides 35, Clarendon Press,
+Oxford, 1997.
+\bibitem{CCHM} C.~Cohen, T.~Coquand, S.~Huber, A.~M\"ortberg, Cubical type theory: a constructive
+interpretation of the univalence axiom, in: \emph{21st International Conference on Types for Proofs and
+Programs (TYPES 2015)}, LIPIcs 69, Schloss Dagstuhl, 2018, 5:1--5:34.
+\bibitem{FU} T.~Flaminio, S.~Ugolini, Generalization of terms via universal algebra, arXiv:2502.18259v3, 2026.
+\bibitem{Fo} G.~Fontaine, \emph{Axiomatization of ML and Cheq}, Master's thesis, ILLC MoL-2006-08,
+Universiteit van Amsterdam, 2006.
+\bibitem{Gh} S.~Ghilardi, Incompleteness results in Kripke semantics, \emph{Journal of Symbolic Logic}
+\textbf{56} (1991), 517--538.
+\bibitem{JX} Y.~Ji, H.~Xiao, Y \& X: Intermediate logics of convex hulls and cross-polytopes,
+arXiv:2611.29298, 2026.
+\bibitem{KV} K.~Kapulkin, V.~Voevodsky, A cubical approach to straightening, \emph{Journal of Topology}
+\textbf{13} (2020), 1682--1700.
+\bibitem{Li} T.~Litak, Some notes on the superintuitionistic logic of chequered subsets of
+$\mathbb R^\infty$, \emph{Bulletin of the Section of Logic} \textbf{33} (2004), 81--86; extended version
+arXiv:1808.06393.
+\bibitem{Sa} C.~Sattler, Idempotent completion of cubes in posets, arXiv:1805.04126, 2019.
+\bibitem{Xi} H.~Xiao, Non-finite axiomatizability and undecidability of Cheq, arXiv:2609.39577, 2026.
+\end{thebibliography}
+\end{document}
