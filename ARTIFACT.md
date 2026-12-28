@@ -6,7 +6,7 @@ This repository is the artifact accompanying the paper
 
 - Repository: <https://github.com/r-shibusawa/cubical-strict-j>
 - Current snapshot: release `v1.52.0` (paper 53: intermediate logics of toposes of cubical sets --
-  `docs/consolidated/cubicallogic.pdf`), archived at DOI (pending) -- cite this one.
+  `docs/consolidated/cubicallogic.pdf`), archived at DOI [10.5281/zenodo.25715123](https://doi.org/10.5281/zenodo.25715123) -- cite this one.
 - Previous: release `v1.51.0` (paper 52: intermediate logics of intervals in the homomorphism order of
   finite graphs -- `docs/consolidated/intervals.pdf`), archived at DOI [10.5281/zenodo.25629616](https://doi.org/10.5281/zenodo.25629616).
 - Previous: release `v1.50.0` (paper 51: transfinite composition and the ordinal rank of the maps inverted by a
