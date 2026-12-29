@@ -29,6 +29,8 @@
 \newcommand{\gen}[1]{\langle #1\rangle}
 \newcommand{\cube}[2]{\square_{#1}^{#2}}
 \newcommand{\up}{{\uparrow}}
+\newcommand{\col}{\mathrm{col}}
+\newcommand{\Mp}{M_4^{+}}
 \title{Intermediate logics of toposes of cubical sets}
 \author{Ryota Shibusawa}
 \date{}
@@ -44,8 +46,10 @@ connections and reversals, it is always the logic of chequered subsets. With dia
 The cartesian cubes, the cartesian cubes with reversals and the cartesian cubes with one connection give
 three pairwise incomparable logics, which are properly contained in Medvedev's logic and are described by
 explicit families of finite frames. For the cartesian cubes with both connections, whose presheaves contain
-the simplicial sets as a subtopos, the logic is incomparable with Medvedev's logic. The cube categories of
-Kleene algebras and of de Morgan algebras give logics which contain none of the logics above.
+the simplicial sets as a subtopos, the logic is incomparable with Medvedev's logic and with each of the
+logics above; for two of these separations we use a frame with sixteen elements which is not a p-morphic
+image of the frame of faces of any cube. The cube categories of
+Kleene algebras and of de Morgan algebras give logics which contain none of these logics.
 \end{abstract}
 
 \section{Introduction}
@@ -134,16 +138,22 @@ cube category $\square_M$ of de Morgan algebras, which is used by Cohen, Coquand
 M\"ortberg~\cite{CCHM}; it is defined in the same way with the lattice $\{0,u,v,1\}$, where $0<u<1$, $0<v<1$, the elements $u$ and $v$ are incomparable, and $u'=u$, $v'=v$. Both are defined in Definition~\ref{def:kleene}, and we write $L_K$ and $L_M$ for the
 logics of their presheaf toposes.
 
-\begin{theoremC}[Theorems~\ref{thm:ded} and~\ref{thm:full}]
+\begin{theoremC}[Theorems~\ref{thm:ded}, \ref{thm:plus} and~\ref{thm:full}]
 \begin{enumerate}
-\item[(i)] The logic $L_d$ is incomparable with $\ML$, with $L_c$ and with $L_r$, and it is contained neither in
-$\Cheq$ nor in $L_s$.
+\item[(i)] The logic $L_d$ is incomparable with each of the logics $\ML$, $\Cheq$, $L_c$, $L_r$ and $L_s$.
 \item[(ii)] None of the logics $\Cheq$, $L_c$, $L_r$, $L_s$, $L_d$ and $\ML$ is contained in $L_K$ or in $L_M$.
 \end{enumerate}
 \end{theoremC}
 
-All separations are witnessed by the Jankov formulas (Fact~\ref{fact:jan}) of frames with at most fifteen
-elements; Table~\ref{tab:sep} in Section~\ref{sec:concl} lists them.
+All separations are witnessed by Jankov formulas (Fact~\ref{fact:jan}) of finite frames;
+Table~\ref{tab:sep} in Section~\ref{sec:concl} lists them. For the statements that $\Cheq$ and $L_s$ are
+not contained in $L_d$ the frame is the following. Let $\Mp$ consist of the fifteen nonempty subsets of
+$\{0,1,2,3\}$, ordered by reverse inclusion, and of one more element $\theta$ which is above the set
+$\{0,1,2,3\}$, above no other subset, and below exactly the subsets which do not contain $\{1,2\}$
+(Definition~\ref{def:plus}). This frame is isomorphic to an up-set of the frame of $\two^3$ in
+$\cube{wec}{\vee\wedge}$. It is not a p-morphic image of any frame $Q_n$, and not a p-morphic image of the
+frame of the join-closed subsets with a least element of any finite join-semilattice with a least element
+(Theorem~\ref{thm:plus}).
 
 \paragraph{The idea of the proofs.}
 The subobjects of a representable presheaf are the sieves, so the logic is determined by the partially
@@ -160,7 +170,14 @@ is fixed, with at least three colours (Lemma~\ref{lem:square}).
 For the monotone maps the principal sieves are no longer determined by their images
 (Example~\ref{ex:chain}). Here the decisive fact is that the image of a monotone map of a cube has a least
 element: with it we show that $M_4$ is not a p-morphic image of any set $\up x$ in these frames
-(Theorem~\ref{thm:ded}). For Kleene and de Morgan algebras the frame of the interval has an element which is
+(Theorem~\ref{thm:ded}). The frame $\Mp$ arises in the same way: its element $\theta$ is the sieve of
+a square whose image is a chain with four points. To show that $\Mp$ is not a p-morphic image of a frame
+$Q_n$, we take a face which is minimal among the faces mapped to the root. One of its facets is mapped to
+$\theta$; this excludes from the facet the edges whose ends are mapped to the points $1$ and $2$, whereas the
+face itself must contain such an edge. We show that it contains exactly one such edge, and then find a second
+one (Section~\ref{sec:plus}).
+
+For Kleene and de Morgan algebras the frame of the interval has an element which is
 not maximal and has a single maximal element above it, and such elements exist above every element with two maximal elements above it; from this we obtain a p-morphism onto the frame $N$ with four
 elements of Figure~\ref{fig:w}. In all other frames any two maximal elements are joined by a path in which
 consecutive maximal elements $p$, $q$ lie above an element $y$ with $\up y=\{y,p,q\}$, and this excludes $N$ as
@@ -199,7 +216,7 @@ and show that in the variety of Kleene algebras every term is as general as a te
 
 Two papers use related combinatorial arguments for the frames $Q_n$. Ji and Xiao~\cite{JX} compare $\Cheq$ with
 the logics of two other families of frames of geometric origin; one of their proofs \cite[Lemma~30]{JX} uses
-a cube of minimal dimension and its facets, as part~(3) of the proof of Theorem~\ref{thm:incomp} does. Fontaine~\cite[Claim~16]{Fo}
+a cube of minimal dimension and its facets, as part~(3) of the proof of Theorem~\ref{thm:incomp} and the proof of Theorem~\ref{thm:plus}(a) do. Fontaine~\cite[Claim~16]{Fo}
 bounds, under assumptions on the image, the number of immediate successors of an element in a p-morphic image
 of a frame $Q_n$; we do not use this bound. The description of $\cube{wec}{\vee\wedge}$ as a full subcategory
 of the category of partially ordered sets is due to Kapulkin and Voevodsky~\cite{KV} and to Sattler~\cite{Sa}; this category is also called the Dedekind cube category \cite[Definition~A.2]{CS}. The
@@ -208,9 +225,9 @@ cartesian cubes with one connection were studied by Cavallo and Sattler~\cite{CS
 \paragraph{Organization.}
 Section~\ref{sec:prel} contains the preliminaries on frames, Jankov formulas and the logic of a presheaf
 topos. Section~\ref{sec:cubes} defines the cube categories. Section~\ref{sec:nodiag} proves Theorem~A,
-Section~\ref{sec:cart} proves Theorem~B, and Sections~\ref{sec:ded} and~\ref{sec:full} prove Theorem~C.
-Section~\ref{sec:concl} collects the separations and states open questions. Two combinatorial steps, Lemma~\ref{lem:square} and Lemma~\ref{lem:info}, have also been formalized in Lean~4 (version 4.31.0, without axioms).
-The code is in the files \texttt{Facets.lean} and \texttt{Kleene.lean} of the directory \texttt{FormalizedMathematics/Logic/CubicalLogic} of the repository \url{https://github.com/r-shibusawa/cubical-strict-j}, release \texttt{v1.52.0}.
+Section~\ref{sec:cart} proves Theorem~B, and Sections~\ref{sec:ded}, \ref{sec:plus} and~\ref{sec:full} prove Theorem~C.
+Section~\ref{sec:concl} collects the separations and states open questions. Two combinatorial steps, Lemma~\ref{lem:square} and Lemma~\ref{lem:info}, have also been formalized in Lean~4 (version 4.31.0, without axioms), and so have three steps of the proof of Theorem~\ref{thm:plus}: the argument on coordinates in the proof of Lemma~\ref{lem:C}, Step~4 of part~(a), and the arguments on chains in Case~2 of part~(b), from Lemma~\ref{lem:J}(iii).
+The code is in the files \texttt{Facets.lean}, \texttt{Kleene.lean}, \texttt{Confined.lean} and \texttt{Chains.lean} of the directory \texttt{FormalizedMathematics/Logic/CubicalLogic} of the repository \url{https://github.com/r-shibusawa/cubical-strict-j}, release \texttt{v1.52.1}.
 
 \section{Preliminaries}\label{sec:prel}
 
@@ -792,7 +809,7 @@ $\cube{wec}{\vee\wedge}$ \cite[Theorem~3.1]{Sa}, a result of Kapulkin and Voevod
 sets is $\ML$~\cite{BCM}. Nevertheless $L_d$ and $\ML$ are incomparable, as we show in this section. We begin with an example which shows that a principal sieve is no longer determined by the image of its generator.
 
 \begin{example}\label{ex:chain}
-Let $K=\{000<100<110<111\}\subseteq\two^3$, let $e\colon\two^3\to\two^3$ be the monotone map which sends $p$
+Let $k_0=000$, $k_1=100$, $k_2=110$, $k_3=111$ and $K=\{k_0<k_1<k_2<k_3\}\subseteq\two^3$, let $e\colon\two^3\to\two^3$ be the monotone map which sends $p$
 to the largest element of $K$ below $p$, and let $g\colon\two^2\to\two^3$ be the monotone map with
 $g(00)=000$, $g(10)=100$, $g(01)=110$, $g(11)=111$. Both maps have the image $K$, and $g=e\circ g$, so
 $\gen g\subseteq\gen e$. But $e\notin\gen g$: if $e=g\circ h$ with $h$ monotone, then $h$ maps the chain $K$
@@ -875,6 +892,450 @@ The proof of (c) has no analogue in the simplex category, where a chain with the
 itself an object. In $\cube{wec}{\vee\wedge}$ the sieve generated by the square with the vertices
 $g(0\dots0)$, $p$, $q$, $g(1\dots1)$ is an element of the frame which lies below the points $p$ and $q$ but, when $p$ and
 $q$ are incomparable, below no element with exactly these two points.
+
+\section{A frame with sixteen elements}\label{sec:plus}
+
+In this section we show that neither $\Cheq$ nor $L_s$ is contained in $L_d$. Together with
+Theorem~\ref{thm:ded} this makes $L_d$ incomparable with both logics. The witness is the Jankov formula of the
+up-set of Example~\ref{ex:chain}, which we first describe as an abstract frame.
+
+\subsection{The frame and the result}
+
+\begin{definition}\label{def:plus}
+Let $U=\{0,1,2,3\}$. The frame $\Mp$ has sixteen elements: the fifteen nonempty subsets of $U$ and one more
+element $\theta$. The order is as follows, for nonempty subsets $I$, $I'$ of $U$:
+\[
+I\le I'\iff I\supseteq I',\qquad I\le\theta\iff I=U,\qquad\theta\le I\iff\{1,2\}\not\subseteq I,\qquad
+\theta\le\theta .
+\]
+\end{definition}
+
+This is a partial order: $\up\theta$ consists of $\theta$ and of the eleven nonempty subsets of $U$ which do
+not contain $\{1,2\}$, a family which is closed under passing to nonempty subsets. The subsets of $U$ form a
+copy of the Medvedev frame $M_4$. The root of $\Mp$ is $U$, and the maximal elements are the four sets
+$\{i\}$, which we call the \emph{points} $0,1,2,3$. The minimal elements among those different from the root
+are $\theta$, $\{0,1,2\}$ and $\{1,2,3\}$, since $\{0,1,3\}$ and $\{0,2,3\}$ are above $\theta$; see
+Figure~\ref{fig:plus}. The elements $U$ and $\theta$ are below the same four points, so $\Mp$ is not
+isomorphic to a set frame, and Lemma~\ref{lem:colour} does not apply to it. The exchange of the points $1$ and
+$2$ induces an automorphism of $\Mp$ which fixes $\theta$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,every node/.style={font=\small}]
+\node (K) at (0,0) {$U$};
+\node (g) at (0,1.2) {$\theta$};
+\node (a) at (-3.2,2.4) {$\{0,1,2\}$};
+\node (b) at (-1.1,2.4) {$\{0,1,3\}$};
+\node (c) at (1.1,2.4) {$\{0,2,3\}$};
+\node (d) at (3.2,2.4) {$\{1,2,3\}$};
+\node (p) at (-4.4,3.8) {$\{0,1\}$};
+\node (q) at (-2.6,3.8) {$\{0,2\}$};
+\node (r) at (-0.9,3.8) {$\{1,2\}$};
+\node (s) at (0.9,3.8) {$\{0,3\}$};
+\node (t) at (2.6,3.8) {$\{1,3\}$};
+\node (u) at (4.4,3.8) {$\{2,3\}$};
+\draw (K)--(g) (K)--(a) (K)--(d) (g)--(b) (g)--(c);
+\draw (a)--(p) (a)--(q) (a)--(r) (b)--(p) (b)--(s) (b)--(t) (c)--(q) (c)--(s) (c)--(u) (d)--(r) (d)--(t) (d)--(u);
+\end{tikzpicture}
+\caption{The frame $\Mp$ without its four maximal elements. Larger elements are drawn higher, and a line means
+that there is no element strictly between the two. The element $\theta$ is below every nonempty subset of $U$
+which does not contain $\{1,2\}$.}\label{fig:plus}
+\end{figure}
+
+The frames $J_n$ of Definition~\ref{def:patterns} belong to the following larger family, which is closed
+under passing to the up-sets $\up x$.
+
+\begin{definition}\label{def:JT}
+A \emph{join-semilattice} is a partially ordered set $T$ in which every two elements $s$, $t$ have a least
+upper bound $s\vee t$. For a finite join-semilattice $T$ with a least element, $J(T)$ is the set frame of the
+nonempty subsets of $T$ which are closed under $\vee$ and have a least element.
+\end{definition}
+
+So $J_n=J(\two^n)$. An element $S$ of $J(T)$ is again a finite join-semilattice with a least element, with
+the joins of $T$, and $\up S=J(S)$ because the order is reverse inclusion. Every nonempty chain of $T$ belongs
+to $J(T)$.
+
+\begin{theorem}\label{thm:plus}
+\begin{enumerate}
+\item[(a)] For every $n\ge0$, the frame $\Mp$ is not a p-morphic image of $Q_n$.
+\item[(b)] For every finite join-semilattice $T$ with a least element, the frame $\Mp$ is not a p-morphic
+image of $J(T)$.
+\item[(c)] In $\cube{wec}{\vee\wedge}$ the frame of $\two^3$ has an up-set $\up x$ which is isomorphic to
+$\Mp$.
+\end{enumerate}
+Hence $\chi_{\Mp}$ belongs to $\Cheq$ and to $L_s$ and does not belong to $L_d$, and $L_d$ is incomparable
+with $\Cheq$ and with $L_s$.
+\end{theorem}
+
+We prove (c) in Section~\ref{ssec:plusded}, (a) in Section~\ref{ssec:pluscube} and (b) in
+Section~\ref{ssec:plussemi}; Section~\ref{ssec:types} contains what the proofs of (a) and (b) have in common.
+The last statement follows from (a), (b) and (c): every up-set $\up x$ of $Q_n$ is isomorphic to some $Q_k$
+(Lemma~\ref{lem:upsets}(i)), and every up-set $\up S$ of $J_n$ is $J(S)$. So by Fact~\ref{fact:jan} the
+formula $\chi_{\Mp}$ belongs to every $\Lg(Q_n)$ and to every $\Lg(J_n)$, and it does not belong to the logic
+of the frame of $\two^3$ in $\cube{wec}{\vee\wedge}$. The other two non-inclusions are part of
+Theorem~\ref{thm:ded}.
+
+\subsection{The up-set of the chain with four points}\label{ssec:plusded}
+
+We prove Theorem~\ref{thm:plus}(c). Let $k_0<k_1<k_2<k_3$, $e$, $g$ and the maps $e_I$ be as in
+Example~\ref{ex:chain}; for a nonempty set $I\subseteq U$ we write $e_I$ for the map which belongs to the
+subset $\{k_i:i\in I\}$ of the chain. So $e_I$ is a monotone idempotent map with the image $\{k_i:i\in I\}$,
+and $e_U=e$. By Example~\ref{ex:chain} the up-set $\up\gen e$ consists of the fifteen sieves $\gen{e_I}$ and
+of $\gen g$. These sixteen sieves are different: $\gen{e_I}$ determines the image of $e_I$, and
+$e\notin\gen g$. It remains to determine the inclusions between them.
+
+\begin{lemma}\label{lem:order}
+For nonempty subsets $I$, $I'$ of $U$:
+\begin{enumerate}
+\item[(i)] $\gen{e_{I'}}\subseteq\gen{e_I}$ if and only if $I'\subseteq I$;
+\item[(ii)] $\gen{g}\subseteq\gen{e_I}$ if and only if $I=U$;
+\item[(iii)] $\gen{e_I}\subseteq\gen{g}$ if and only if $\{1,2\}\not\subseteq I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A sieve $\gen h$ is contained in $\gen{h'}$ if and only if $h=h'\circ j$ for a monotone map $j$, and then the
+image of $h$ is contained in the image of $h'$. This gives the implications from left to right in (i) and
+(ii). If $I'\subseteq I$, then $e_I$ fixes the points of the image of $e_{I'}$, so $e_{I'}=e_I\circ e_{I'}$.
+Likewise $g=e\circ g$. For (iii), suppose first that $I$ does not contain both $1$ and $2$. Let
+$s(k_0)=00$, $s(k_1)=10$, $s(k_2)=01$, $s(k_3)=11$. The only pair $i<i'$ for which $s(k_i)\le s(k_{i'})$ fails
+is $(1,2)$, so $s$ is monotone on the image of $e_I$, and $g\circ s$ is the identity there. Hence
+$e_I=g\circ(s\circ e_I)$ with $s\circ e_I$ monotone. Conversely let $e_I=g\circ j$ with $j$ monotone and
+$1,2\in I$. Since $g$ is injective and $e_I$ fixes $k_1$ and $k_2$, we get $j(k_1)=10$ and $j(k_2)=01$, which
+contradicts $k_1<k_2$.
+\end{proof}
+
+By Lemma~\ref{lem:order}, the map which sends $I$ to $\gen{e_I}$ and $\theta$ to $\gen{g}$ is an isomorphism
+from $\Mp$ onto $\up\gen{e}$, because the order of the frame of sieves is reverse inclusion. This proves
+Theorem~\ref{thm:plus}(c).
+
+\subsection{Colours and types}\label{ssec:types}
+
+In this subsection $F$ is a finite frame and $f\colon F\to\Mp$ is a p-morphism. As for set frames, we describe
+$f$ by a colouring of the maximal elements of $F$; the difference is that an element which sees all four
+colours can be mapped to $U$ or to $\theta$.
+
+Let $v$ be a maximal element of $F$. Then $\up f(v)=f(\up v)=\{f(v)\}$, so $f(v)$ is one of the points
+$0,1,2,3$ of $\Mp$; we call it the \emph{colour} of $v$. For $x\in F$ let $\col(x)\subseteq U$ be the set of
+the colours of the maximal elements above $x$. As $F$ is finite, $\col(x)$ is not empty.
+
+\begin{lemma}\label{lem:col}
+For every $x\in F$, the set $\col(x)$ is the set of the points of $\Mp$ which are above $f(x)$. Hence
+$f(x)=\col(x)$ if $\col(x)\ne U$, and $f(x)$ is $U$ or $\theta$ if $\col(x)=U$.
+\end{lemma}
+
+\begin{proof}
+If $v\ge x$ is maximal, then $f(v)\ge f(x)$ because $f$ is monotone. Conversely let $i$ be a point above
+$f(x)$. As $f(\up x)=\up f(x)$, there is $y\ge x$ with $f(y)=\{i\}$. Take a maximal $v\ge y$; then
+$f(v)\ge\{i\}$, so $v$ has the colour $i$. The points above a subset $I$ of $U$ are the elements of $I$, and
+the points above $\theta$ are all four. This gives the second statement.
+\end{proof}
+
+\begin{definition}\label{def:types}
+An element $x\in F$ is \emph{of type $\theta$} if $f(x)=\theta$, \emph{of root type} if $f(x)=U$, and
+\emph{of set type} otherwise. We say that $x$ \emph{has the colours} in $\col(x)$, and that $x$ has four
+colours if $\col(x)=U$.
+\end{definition}
+
+So the elements of type $\theta$ and of root type have four colours, and an element of set type has at most
+three. For example, if $F=\Mp$ and $f$ is the identity, then $\theta$ is the only element of type $\theta$.
+The next lemma collects the consequences of the equations $f(\up x)=\up f(x)$ which are used below.
+
+\begin{lemma}\label{lem:rules}
+Let $x\in F$.
+\begin{enumerate}
+\item[(i)] If $x$ is of type $\theta$ and $y\ge x$ has the colours $1$ and $2$, then $y$ is of type $\theta$;
+in particular $y$ has four colours.
+\item[(ii)] If $x$ is of type $\theta$, then for each of the sets $\{0,3\}$, $\{0,1\}$, $\{0,2\}$, $\{1,3\}$,
+$\{2,3\}$ there is $y\ge x$ with exactly these colours.
+\item[(iii)] If $x$ is not of type $\theta$ and has the colours $1$ and $2$, then there is $y\ge x$ with
+$\col(y)=\{1,2\}$.
+\item[(iv)] If $x$ is of root type, then there are an element $y\ge x$ of type $\theta$, an element
+$y'\ge x$ with $\col(y')=\{0,1,2\}$ and an element $y''\ge x$ with $\col(y'')=\{1,2,3\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) As $f$ is monotone, $f(y)\ge\theta$, so $f(y)$ is $\theta$ or a set which does not contain $\{1,2\}$. The
+second case is excluded by Lemma~\ref{lem:col}, because $1,2\in\col(y)$. (ii) The five sets are above
+$\theta$, so they are values of $f$ on $\up x$; apply Lemma~\ref{lem:col}. (iii) By Lemma~\ref{lem:col},
+$f(x)$ is a subset of $U$ which contains $1$ and $2$, so $f(x)\le\{1,2\}$, and $\{1,2\}$ is a value of $f$ on
+$\up x$. (iv) The elements $\theta$, $\{0,1,2\}$ and $\{1,2,3\}$ are above $U$.
+\end{proof}
+
+\subsection{Cubes}\label{ssec:pluscube}
+
+We prove Theorem~\ref{thm:plus}(a). Suppose that $f\colon Q_n\to\Mp$ is a surjective p-morphism. The maximal
+elements of $Q_n$ are the points of $\two^n$, which we call \emph{vertices} in this subsection; so $f$ gives
+every vertex a colour, and $\col(y)$ is the set of the colours of the vertices of the face $y$.
+
+We use the following terms. Two vertices are \emph{adjacent} if they form an edge, the \emph{distance} of two
+vertices is the number of the coordinates in which they differ, and two vertices of a face of dimension $k$
+are \emph{antipodal} in this face if their distance is $k$. For vertices $u$, $v$ the least face which
+contains both is denoted by $[u,v]$; its dimension is the distance of $u$ and $v$. A \emph{facet of a face}
+$y$ of dimension $k\ge1$ is a face of dimension $k-1$ contained in $y$. An \emph{$ij$-edge} is an edge whose
+vertices have the colours $i$ and $j$. If a face has exactly two colours $i$ and $j$, then it contains an
+$ij$-edge, because any two vertices of a face are joined by a path of edges of this face.
+
+The strategy is as follows. We choose a face $x$ of root type which is minimal with respect to inclusion and
+show that it has a facet $H$ of type $\theta$. The type $\theta$ forbids $12$-edges in $H$ and keeps the
+colours $1$ and $2$ far apart in $H$, whereas the root type requires a $12$-edge. We show first that no
+$12$-edge meets $H$ (Lemma~\ref{lem:C}), then that the vertices of one of the colours $0$, $3$ are confined to
+four vertices (Lemma~\ref{lem:D}), then that $x$ has only one $12$-edge, and finally that the facet opposite
+to $H$ contains a second one. The difficulty lies in Lemmas~\ref{lem:C} and~\ref{lem:D}, where the minimality
+of $x$ is used for the facets of $x$ which contain a $12$-edge.
+
+\begin{lemma}\label{lem:gface}
+Let $y$ be a face of type $\theta$.
+\begin{enumerate}
+\item[(i)] Every face contained in $y$ which has the colours $1$ and $2$ is of type $\theta$ and has four
+colours.
+\item[(ii)] The face $y$ contains no $12$-edge, and two vertices of $y$ with the colours $1$ and $2$ have
+distance at least $3$.
+\item[(iii)] The face $y$ contains a $03$-edge, and for $\kappa\in\{0,3\}$ a $\kappa1$-edge and a
+$\kappa2$-edge.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is Lemma~\ref{lem:rules}(i). (iii) follows from Lemma~\ref{lem:rules}(ii) and the remark on faces with two
+colours. (ii) An edge has at most two colours, so by (i) it is not a $12$-edge. Let $p$, $q$ be vertices of
+$y$ with the colours $1$, $2$ and distance $2$. The square $[p,q]$ is of type $\theta$ by (i), so its two
+other vertices have the colours $0$ and $3$. By (iii), applied to $[p,q]$, the square contains a $03$-edge.
+But its vertices with the colours $0$ and $3$ are antipodal in the square, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:edge12}
+A face which has the colours $1$ and $2$ and is not of type $\theta$ contains a $12$-edge.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:rules}(iii) it contains a face with exactly the colours $1$ and $2$.
+\end{proof}
+
+As $f$ is surjective, there are faces of root type. Let $x$ be one which contains no other face of root type,
+and let $m$ be its dimension. The faces contained in $x$ form the up-set $\up x$, and all our arguments take
+place in $x$. We identify $x$ with $\two^m$ (Lemma~\ref{lem:upsets}(i)). By Lemma~\ref{lem:rules}(iv), $x$
+contains a face $y$ of type $\theta$, and $y\ne x$. Choose faces
+$y=y_0\subset y_1\subset\dots\subset y_r=x$ whose dimensions increase by one. The facet $H=y_{r-1}$ of $x$
+contains $y$, so it has four colours; it is not of root type by the choice of $x$, so it is of type $\theta$.
+We choose the coordinates such that
+\[
+H=\{v\in\two^m:v_m=0\},\qquad H'=\{v\in\two^m:v_m=1\}.
+\]
+By Lemma~\ref{lem:gface}(ii), $H$ contains vertices with the colours $1$ and $2$ at distance at least $3$, so
+$m-1\ge3$. For $j<m$ and a vertex $a$, the \emph{side facet} of $a$ in direction $j$ is
+$S_j(a)=\{v\in\two^m:v_j=a_j\}$.
+
+\begin{lemma}\label{lem:min}
+Every face $z\ne x$ contained in $x$ which contains a $12$-edge is of set type, and one of the colours $0$,
+$3$ does not occur in it. The face $x$ contains a $12$-edge.
+\end{lemma}
+
+\begin{proof}
+The face $z$ is not of type $\theta$ by Lemma~\ref{lem:gface}(ii), and not of root type by the choice of $x$.
+So $\col(z)\ne U$, and $1,2\in\col(z)$. The last statement is Lemma~\ref{lem:edge12}.
+\end{proof}
+
+\begin{lemma}\label{lem:C}
+No $12$-edge of $x$ has a vertex in $H$.
+\end{lemma}
+
+\begin{proof}
+A $12$-edge is not contained in $H$ (Lemma~\ref{lem:gface}(ii)). Suppose that $\{a,a'\}$ is a $12$-edge with
+$a\in H$ and $a'\in H'$; so $a'$ differs from $a$ in the coordinate $m$. Let $c$ be the colour of $a$ and
+$\bar c$ the other one of the colours $1$, $2$. Let $\bar a$ be the vertex of $H$ which is antipodal to $a$
+in $H$. For every $j<m$ the side facet $S_j(a)$ contains the edge, so by Lemma~\ref{lem:min} the colour $0$
+or the colour $3$ does not occur in it. Let $A$ be the set of the $j<m$ such that the colour $0$ does not
+occur in $S_j(a)$, and $B$ the set of the other $j<m$; then the colour $3$ does not occur in $S_j(a)$ for
+$j\in B$. A vertex $v$ of colour $0$ lies in no $S_j(a)$ with $j\in A$, so $v_j=\bar a_j$ for $j\in A$;
+likewise $v_j=\bar a_j$ for $j\in B$ if $v$ has the colour $3$.
+
+By Lemma~\ref{lem:gface}(iii), $H$ contains a $03$-edge $\{z,t\}$, where $z$ has the colour $0$. The vertices
+$z$ and $t$ differ in one coordinate $l<m$. If $l\in A$, then $z$ agrees with $t$ and hence with $\bar a$ on
+$B$, and with $\bar a$ on $A$; so $z=\bar a$. If $l\in B$, then $t=\bar a$ in the same way. So $\bar a$ has the
+colour $0$ or $3$.
+
+On the other hand, for $j<m$ the face $H\cap S_j(a)$ is contained in $H$ and in $S_j(a)$, so it has at most
+three colours, and it contains $a$. By Lemma~\ref{lem:gface}(i) it has not the colour $\bar c$. So every
+vertex of $H$ with the colour $\bar c$ lies in no $S_j(a)$, that is, it is $\bar a$. As $H$ has four colours,
+$\bar a$ has the colour $\bar c$, a contradiction.
+\end{proof}
+
+So every $12$-edge of $x$ lies in $H'$, and there is at least one. For a $12$-edge $e=\{a',b'\}$ in $H'$,
+whose vertices differ in the coordinate $i<m$, let $D_e=\{1,\dots,m-1\}\setminus\{i\}$, and let the
+\emph{opposite square} of $e$ be the set
+\[
+\mathrm{Sq}(e)=\{v\in\two^m:v_j\ne a'_j\text{ for all }j\in D_e\}.
+\]
+It has four vertices: the coordinates $i$ and $m$ are free. Its two vertices in $H$ form an edge $\bar e$, and
+its two vertices in $H'$ form an edge $\bar e'$. The set $D_e$ has $m-2\ge2$ elements. The edge $e$ is
+determined by $\bar e$: its vertices are the vertices of $H'$ which differ from the vertices of $\bar e$ in
+all coordinates of $D_e$.
+
+\begin{lemma}\label{lem:D}
+For every $12$-edge $e$ of $x$ there is $\kappa\in\{0,3\}$ such that all vertices of $x$ with the colour
+$\kappa$ lie in $\mathrm{Sq}(e)$.
+\end{lemma}
+
+\begin{proof}
+For $j\in D_e$ the side facet $S_j(a')=S_j(b')$ contains $e$, so the colour $0$ or the colour $3$ does not
+occur in it (Lemma~\ref{lem:min}). If the colour $\kappa$ occurs in none of these side facets, then every
+vertex $v$ with the colour $\kappa$ satisfies $v_j\ne a'_j$ for all $j\in D_e$, and we are done. Suppose that
+this fails for $\kappa=0$ and for $\kappa=3$. Then there are $j_1,j_2\in D_e$ such that the colour $3$ occurs
+in $S_{j_1}(a')$, hence not the colour $0$, and the colour $0$ occurs in $S_{j_2}(a')$, hence not the colour
+$3$; so $j_1\ne j_2$. Let $A$ be the set of the $j\in D_e$ such that the colour $0$ does not occur in
+$S_j(a')$, and $B=D_e\setminus A$. Then $j_1\in A$, $j_2\in B$, and the colour $3$ does not occur in
+$S_j(a')$ for $j\in B$. Let $\alpha\in H$ be a vertex of $\bar e$. As in the proof of Lemma~\ref{lem:C}, a
+vertex $v$ of colour $0$ satisfies $v_j=\alpha_j$ for $j\in A$, and a vertex of colour $3$ satisfies
+$v_j=\alpha_j$ for $j\in B$. Let
+\[
+P=\{v\in H:\ v_j\ne\alpha_j\text{ for some }j\in A\text{ and }v_{j'}\ne\alpha_{j'}\text{ for some }j'\in B\}.
+\]
+The vertices of $P$ have the colours $1$ or $2$, and $P$ is not empty. We claim that any two vertices of $P$
+are joined by a path of edges whose vertices lie in $P$. Indeed, a vertex of $H$ is given by its coordinate
+$i$, its restriction to $A$ and its restriction to $B$, and $P$ is the product of $\two$, of $\two^A$ without
+one point and of $\two^B$ without one point. In $\two^A$ without the point $\alpha|_A$ two points $u$, $w$
+are joined by a path: change first, one by one, the coordinates in which $u$ agrees with $\alpha$ and $w$
+does not, then the coordinates in which $u$ differs from $\alpha$ and $w$ does not; if no coordinate of the
+first kind exists, then every coordinate in which $w$ differs from $\alpha$ is one in which $u$ differs from
+$\alpha$, and the points on the way still differ from $\alpha$ there. The same holds for $B$, and in a product
+one can change the three components one after the other. As $H$ contains no $12$-edge, all vertices of $P$
+have the same colour $c\in\{1,2\}$.
+
+Let $q\in H$ be a vertex with the other colour $\bar c$. Then $q\notin P$; say $q_j=\alpha_j$ for all
+$j\in A$ (the other case is symmetric). Change the coordinate $j_1$ of $q$, and also the coordinate $j_2$ if
+$q$ agrees with $\alpha$ on $B$. The result is a vertex of $P$ at distance at most $2$ from $q$. This
+contradicts Lemma~\ref{lem:gface}(ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plus}(a)]
+Fix a $12$-edge $e=\{a',b'\}$ of $x$, with $\kappa$ as in Lemma~\ref{lem:D}, and let $\bar\kappa$ be the other
+one of the colours $0$, $3$. Let $\bar e=\{\alpha,\beta\}$. The vertices of $H$ with the colour $\kappa$ are
+among $\alpha$ and $\beta$.
+
+\emph{Step 1: the facet $H$ contains at least four vertices of colour $\bar\kappa$.} By
+Lemma~\ref{lem:gface}(iii), $H$ contains a $\kappa1$-edge and a $\kappa2$-edge. A vertex which is adjacent to
+a vertex of colour $1$ and to a vertex of colour $2$ would give two such vertices at distance at most $2$,
+against Lemma~\ref{lem:gface}(ii). So both $\alpha$ and $\beta$ have the colour $\kappa$, and, after exchanging
+their names if necessary, there are vertices $p,q\in H$ with the colours $1$ and $2$ such that $p$ is adjacent
+to $\alpha$ and $q$ to $\beta$. The distance of $p$ and $q$ is at most $3$, hence exactly $3$, and the face
+$[p,q]\subseteq H$ of dimension $3$ contains $\alpha$ and $\beta$. Each of its six vertices other than $p$ and
+$q$ has distance at most $2$ from $p$ and from $q$, so its colour is $0$ or $3$ by Lemma~\ref{lem:gface}(ii).
+Only $\alpha$ and $\beta$ have the colour $\kappa$; the other four have the colour $\bar\kappa$.
+
+\emph{Step 2: the edge $e$ is the only $12$-edge of $x$.} Let $e_2$ be a $12$-edge, with $\kappa_2$ as in
+Lemma~\ref{lem:D}. If $\kappa_2=\bar\kappa$, then $H$ has at most two vertices of colour $\bar\kappa$, against
+Step~1. So $\kappa_2=\kappa$, and $\alpha$, $\beta$ lie in $\mathrm{Sq}(e_2)\cap H=\bar e_2$. Hence
+$\bar e_2=\bar e$ and $e_2=e$.
+
+\emph{Step 3: the facet $H'$ has exactly the colours $1$, $2$, $\kappa$, and its vertices of colour $\kappa$
+lie in $\bar e'$.} By Lemma~\ref{lem:rules}(iv), $x$ contains a face $z$ with $\col(z)=\{1,2,\kappa\}$. It is
+of set type, so it contains a $12$-edge (Lemma~\ref{lem:edge12}), which is $e$ by Step~2. It also contains a
+vertex $u$ of colour $\kappa$, and $u\in\mathrm{Sq}(e)$. If $u\in\bar e$, then $u$ differs from $a'$ in all
+coordinates other than $i$, and $a'$, $b'$ differ in the coordinate $i$; so the least face which contains
+$a'$, $b'$ and $u$ is $x$, and $z=x$, which has four colours. So $u\in\bar e'$. Then the least face which
+contains $a'$, $b'$ and $u$ is $H'$, so $H'\subseteq z$, and $z=H'$ because $z\ne x$. Every vertex of $H'$
+with the colour $\kappa$ lies in $\mathrm{Sq}(e)\cap H'=\bar e'$.
+
+\emph{Step 4: a second $12$-edge.} Choose $k\in D_e$ and let $a''$, $b''$ be obtained from $a'$, $b'$ by
+changing the coordinate $k$. These are vertices of $H'$ which differ from $a'$ in exactly one coordinate of
+$D_e$. As $D_e$ has at least two elements, they are not in $\bar e'$, so by Step~3 their colours are $1$ or
+$2$. In the path $a',a'',b'',b'$ the first vertex has the colour $1$ and the last one the colour $2$, or
+conversely. So one of the three edges $\{a',a''\}$, $\{a'',b''\}$, $\{b'',b'\}$ is a $12$-edge, and none of
+them is $e$. This contradicts Step~2.
+\end{proof}
+
+\subsection{Join-closed subsets of semilattices}\label{ssec:plussemi}
+
+We prove Theorem~\ref{thm:plus}(b). Let $T$ be a finite join-semilattice with a least element and suppose that
+$f\colon J(T)\to\Mp$ is a surjective p-morphism. The maximal elements of $J(T)$ are the sets $\{t\}$, so $f$
+gives every $t\in T$ a colour $c(t)$, and $\col(S)$ is the set of the colours of the elements of $S$. We write
+$\min S$ for the least element of $S\in J(T)$. The proof has the same plan as for cubes, with chains in the
+place of edges: we take an element $R$ of root type which is minimal with respect to inclusion, remove one element to obtain an element of type
+$\theta$, and show that $R$ has six elements and cannot see all the required sets of colours.
+
+\begin{lemma}\label{lem:J}
+\begin{enumerate}
+\item[(i)] If $S\in J(T)$ is not of type $\theta$ and has the colours $1$ and $2$, then there are $s<t$ in $S$
+with $\{c(s),c(t)\}=\{1,2\}$.
+\item[(ii)] If $S\in J(T)$ is of type $\theta$ and $p,q\in S$ have the colours $1$ and $2$, then $p$ and $q$
+are incomparable, and the colours of $\min S$ and of $p\vee q$ are $0$ and $3$ in some order.
+\item[(iii)] No chain of $T$ has four colours.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:rules}(iii) there is $S'\subseteq S$ in $J(T)$ with exactly the colours $1$ and $2$.
+Let $s=\min S'$ and let $t\in S'$ have the other colour.
+
+(ii) If $p<q$ or $q<p$, then $\{p,q\}\in J(T)$ is above $S$ and has exactly the colours $1$ and $2$, against
+Lemma~\ref{lem:rules}(i). So $p$ and $q$ are incomparable, $p\vee q$ is different from both, and $\min S$ is
+different from both. The set $\{\min S,p,q,p\vee q\}$ is closed under joins and has a least element. By
+Lemma~\ref{lem:rules}(i) it has four colours.
+
+(iii) Let $C$ be a chain with four colours. It is an element of $J(T)$, and it contains comparable elements of
+the colours $1$ and $2$, so it is not of type $\theta$ by (ii). Hence it is of root type, and there is an
+element of type $\theta$ above it (Lemma~\ref{lem:rules}(iv)). This is a chain with four colours, which is
+impossible by (ii).
+\end{proof}
+
+Let $R\in J(T)$ be of root type such that no proper subset of $R$ in $J(T)$ is of root type, and let
+$r_0=\min R$. By Lemma~\ref{lem:rules}(iv) there is $Y\subsetneq R$ in $J(T)$ of type $\theta$.
+
+\begin{lemma}\label{lem:facet}
+There is $d\in R\setminus Y$ such that $R\setminus\{d\}$ belongs to $J(T)$. Either $d=r_0$, or $r_0$ is the
+least element of $R\setminus\{d\}$.
+\end{lemma}
+
+\begin{proof}
+If $R=Y\cup\{r_0\}$, take $d=r_0$; then $R\setminus\{d\}=Y$. Otherwise let $d$ be a minimal element of
+$R\setminus(Y\cup\{r_0\})$. Suppose that $d=a\vee b$ with $a,b\in R\setminus\{d\}$. Then $a,b<d$, so $a$ and
+$b$ lie in $Y\cup\{r_0\}$. If $a=r_0$, then $d=b$, and if $b=r_0$, then $d=a$; so $a,b\in Y$ and $d\in Y$, a
+contradiction. Hence $R\setminus\{d\}$ is closed under joins, and its least element is $r_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plus}(b)]
+Let $d$ be as in Lemma~\ref{lem:facet} and $H=R\setminus\{d\}$. The set $H$ contains $Y$, so it has four
+colours, and it is not of root type by the choice of $R$. So $H$ is of type $\theta$. By
+Lemma~\ref{lem:J}(i), $R$ contains elements $s<t$ with the colours $1$ and $2$ in some order, and by
+Lemma~\ref{lem:J}(ii) such a pair is not contained in $H$. So $d$ has the colour $1$ or $2$. Composing $f$
+with the automorphism of $\Mp$ which exchanges $1$ and $2$, we may assume that $c(d)=1$. Then there is
+$t\in H$ with $c(t)=2$ which is comparable with $d$. As $H$ has four colours, there is also $p\in H$ with
+$c(p)=1$.
+
+\emph{Case 1: $d=r_0$.} Let $r_1=\min H$. By Lemma~\ref{lem:J}(ii), applied to $H$, $p$ and $t$, the colours
+of $r_1$ and of $p\vee t$ are $0$ and $3$ in some order, and $t<p\vee t$. So $r_0<r_1<t<p\vee t$ is a chain
+with four colours, against Lemma~\ref{lem:J}(iii).
+
+\emph{Case 2: $d\ne r_0$.} Then $r_0=\min H$. By Lemma~\ref{lem:J}(ii) the elements $p$ and $t$ are
+incomparable, and the colours of $r_0$ and of $p\vee t$ are $0$ and $3$ in some order; let $\lambda=c(r_0)$ and
+let $\bar\lambda=c(p\vee t)$ be the other one. In particular $r_0<d$ and $r_0<t$.
+
+If $d<t$, then $r_0<d<t<p\vee t$ is a chain with the colours $\lambda,1,2,\bar\lambda$, against
+Lemma~\ref{lem:J}(iii). So $t<d$. The join $p\vee t$ lies in $H$, so it is different from $d$.
+
+We show that $p\not\le d$. Otherwise $p\vee t\le d$, hence $p\vee t<d$, and $r_0<t<p\vee t<d$ is a chain with
+the colours $\lambda,2,\bar\lambda,1$. So $u=d\vee p$ is different from $d$ and lies in $H$, and
+$t\vee p\le u$. If $t\vee p=u$, then $r_0<t<d<t\vee p$ is a chain with the colours
+$\lambda,2,1,\bar\lambda$. So $t\vee p<u$. The three chains
+\[
+r_0<t<t\vee p<u,\qquad r_0<t<d<u,\qquad r_0<p<t\vee p<u
+\]
+have the colours $\lambda,2,\bar\lambda,c(u)$, then $\lambda,2,1,c(u)$, then $\lambda,1,\bar\lambda,c(u)$. By
+Lemma~\ref{lem:J}(iii), $c(u)$ is none of $1$, $\bar\lambda$, $2$. So $c(u)=\lambda$.
+
+The set $S_0=\{r_0,t,d,p,t\vee p,u\}$ is closed under joins: $t\vee d=d$, $d\vee p=u$, $d\vee(t\vee p)=u$, and
+$u$ is the greatest element. It has the least element $r_0$ and four colours, and it contains $t<d$ with the
+colours $2$ and $1$. By Lemma~\ref{lem:J}(ii) it is not of type $\theta$, so it is of root type, and $S_0=R$
+by the choice of $R$.
+
+By Lemma~\ref{lem:rules}(iv) there is an element $S\subseteq R$ of $J(T)$ with
+$\col(S)=\{1,2,\bar\lambda\}$. By Lemma~\ref{lem:J}(i) it contains comparable elements with the colours $1$
+and $2$. In $R=S_0$ the only element of colour $2$ is $t$, the elements of colour $1$ are $d$ and $p$, and $p$
+is incomparable with $t$. So $t,d\in S$. The only element of colour $\bar\lambda$ is $t\vee p$, so
+$t\vee p\in S$. Then $d\vee(t\vee p)=u\in S$ has the colour $\lambda$, a contradiction.
+\end{proof}
 
 \section{Kleene and de Morgan algebras}\label{sec:full}
 
@@ -1021,17 +1482,18 @@ $\chi_{C_2}$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & & \\
 $\chi_{R_2}$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & & \\
 $\chi_{D_2}$ & $-$ & $+$ & $+$ & $-$ & $-$ & $+$ & & \\
 $\chi_{M_4}$ & $-$ & $-$ & $-$ & $-$ & $+$ & $-$ & & \\
+$\chi_{\Mp}$ & $+$ & & & $+$ & $-$ & $+$ & & \\
 $\chi_{N}$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $-$
 \end{tabular}
-\caption{Membership of six Jankov formulas in the logics: $+$ means that the formula belongs to the logic and
+\caption{Membership of seven Jankov formulas in the logics: $+$ means that the formula belongs to the logic and
 $-$ that it does not. The frames $Q_2$, $C_2$, $R_2$, $D_2$ are shown in Figure~\ref{fig:squares}, $N$ in
-Figure~\ref{fig:w}, and $M_4$ is the Medvedev frame with fifteen elements. Empty entries are not determined
+Figure~\ref{fig:w}, $M_4$ is the Medvedev frame with fifteen elements, and $\Mp$ is the frame of Definition~\ref{def:plus}. Empty entries are not determined
 here.}\label{tab:sep}
 \end{table}
 
 The entries of the first four rows are Theorems~\ref{thm:incomp} and~\ref{thm:ded}, and the column $\ML$
 follows from the inclusions of Theorem~\ref{thm:ML}. In the row of $\chi_{M_4}$ the entries $-$ hold because
-$M_4$ is one of the frames which define $\ML$ and $\Cheq$, $L_c$, $L_r$, $L_s$ are contained in $\ML$. The last row is
+$M_4$ is one of the frames which define $\ML$ and $\Cheq$, $L_c$, $L_r$, $L_s$ are contained in $\ML$. The row of $\chi_{\Mp}$ is Theorem~\ref{thm:plus}, with $L_s\subseteq\ML$ for the column $\ML$. The last row is
 Theorem~\ref{thm:full}.
 
 \begin{figure}[ht]
@@ -1043,16 +1505,15 @@ Theorem~\ref{thm:full}.
 \draw (ML)--(Ch); \draw (ML)--(Lc); \draw (ML)--(Lr); \draw (ML)--(Ls);
 \end{tikzpicture}
 \caption{The logics of the cartesian cube categories and $\Cheq$. A line means that the lower logic is
-properly contained in the upper one. Two logics which are not joined by a line are incomparable, with three
-exceptions which are open: $\Cheq$ and $L_s$, $\Cheq$ and $L_d$, and $L_s$ and $L_d$, where only
-$L_s\not\subseteq\Cheq$, $L_d\not\subseteq\Cheq$ and $L_d\not\subseteq L_s$ are known.}\label{fig:incl}
+properly contained in the upper one. Two logics which are not joined by a line are incomparable, with one
+exception which is open: for $\Cheq$ and $L_s$ only $L_s\not\subseteq\Cheq$ is known.}\label{fig:incl}
 \end{figure}
 
 \begin{question}\label{q:incl}
-Is $\Cheq$ contained in $L_s$? Is $\Cheq$ contained in $L_d$? Is $L_s$ contained in $L_d$?
+Is $\Cheq$ contained in $L_s$?
 \end{question}
 
-By Fact~\ref{fact:jan} and Lemma~\ref{lem:upsets}(i), the first of these three questions asks whether every frame $J_n$ is a p-morphic image of some $Q_m$; this
+By Fact~\ref{fact:jan} and Lemma~\ref{lem:upsets}(i), this question asks whether every frame $J_n$ is a p-morphic image of some $Q_m$; this
 holds for $J_2=D_2$ (Theorem~\ref{thm:incomp}).
 
 \begin{question}
