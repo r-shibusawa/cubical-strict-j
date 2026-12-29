@@ -5,8 +5,10 @@ This repository is the artifact accompanying the paper
 (`docs/paper/jrefl.tex`).
 
 - Repository: <https://github.com/r-shibusawa/cubical-strict-j>
-- Current snapshot: release `v1.52.1` (paper 53 revised: the logic of the cartesian cubes with both
-  connections is incomparable with all five other logics -- `docs/consolidated/cubicallogic.pdf`), archived at DOI [10.5281/zenodo.25735456](https://doi.org/10.5281/zenodo.25735456) -- cite this one.
+- Current snapshot: release `v1.53.0` (paper 54: the logics of Kleene and de Morgan cubical sets --
+  `docs/consolidated/demorganlogic.pdf`), archived at DOI (pending) -- cite this one.
+- Previous: release `v1.52.1` (paper 53 revised: the logic of the cartesian cubes with both
+  connections is incomparable with all five other logics -- `docs/consolidated/cubicallogic.pdf`), archived at DOI [10.5281/zenodo.25735456](https://doi.org/10.5281/zenodo.25735456).
 - Previous: release `v1.52.0` (paper 53: intermediate logics of toposes of cubical sets --
   `docs/consolidated/cubicallogic.pdf`), archived at DOI [10.5281/zenodo.25715123](https://doi.org/10.5281/zenodo.25715123).
 - Previous: release `v1.51.0` (paper 52: intermediate logics of intervals in the homomorphism order of

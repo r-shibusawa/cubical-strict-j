@@ -1,0 +1,1035 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.1in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz,tikz-cd}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Lg}{\mathrm{Log}}
+\newcommand{\Up}{\mathrm{Up}}
+\newcommand{\Sub}{\mathrm{Sub}}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\two}{\mathbf{2}}
+\newcommand{\three}{\mathbf{3}}
+\newcommand{\D}{\mathbf{D}}
+\newcommand{\cat}[1]{\mathcal{#1}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\up}{{\uparrow}}
+\newcommand{\cK}{\square_K}
+\newcommand{\cM}{\square_M}
+\newcommand{\cB}{\square_B}
+\newcommand{\Inc}{\mathrm{Inc}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\fk}{\curlyvee}
+\newcommand{\PhiM}{\Phi^M_1}
+\title{The logics of Kleene and de Morgan cubical sets}
+\author{Ryota Shibusawa}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The propositional logic of a presheaf topos is the set of the formulas which are valid in all its Heyting
+algebras of subobjects. We study this logic for the two cube categories whose arrows are tuples of terms of
+Kleene algebras and of de Morgan algebras; the second one is the cube category of the cubical type theory of
+Cohen, Coquand, Huber and M\"ortberg. We show that the logic of de Morgan cubical sets is properly contained
+in the logic of Kleene cubical sets, and that the latter is properly contained in Medvedev's logic of finite
+problems. For Kleene algebras the principal
+sieves on the interval, ordered by inclusion, form a partially ordered set with five elements. For de Morgan algebras
+they consist of a greatest element and of two copies of the homomorphism order of the finite graphs: a term
+which has the value zero at all tuples of zeros and ones has a graph, and it is a substitution instance of another such term if and only if there is a
+homomorphism between their graphs. We also determine the formulas which are valid in this infinite set with the reverse order: they are
+the formulas valid in all finite partially ordered sets which consist of a least element and of two incomparable parts, each with a
+least and a greatest element, and they form a decidable set.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The question}
+
+Let $\cat C$ be a small category. The subobjects of a presheaf on $\cat C$ form a Heyting algebra, and the
+\emph{logic} of the presheaf topos is the set of the propositional formulas which are valid in all these
+algebras (Definition~\ref{def:logic}). For a nonempty category it is an intermediate logic, that is, a set of formulas between intuitionistic and classical propositional logic which is closed under modus ponens and substitution, and it is determined by partially ordered
+sets which can be read off from $\cat C$: for an object $X$, the \emph{frame of $X$} is the set of the
+principal sieves on $X$, that is, of the sets $\gen f=\{f\circ h\}$ for the arrows $f$ with codomain $X$,
+ordered by reverse inclusion. A formula is valid in a partially ordered set if it is valid in the Heyting algebra of its up-sets, and the logic of the topos is the set of the formulas which are valid in the
+frames of all objects (Proposition~\ref{prop:frames}). Bevilacqua, Cappelletti and Marra~\cite{BCM} announced that the logic of
+simplicial sets is Medvedev's logic $\ML$ of finite problems, the logic of the frames $M_k$ of the
+nonempty subsets of a set with $k$ elements, ordered by reverse inclusion.
+
+For cubical sets the answer depends on the category of cubes. In~\cite{S} it was determined, or compared with $\ML$, for the
+cube categories of Buchholtz and Morehouse~\cite{BM} whose arrows are maps between the sets $\{0,1\}^n$. Two
+further cube categories are not of this kind. A \emph{de Morgan algebra} is a bounded distributive lattice
+with an operation $'$ such that $x''=x$ and $(x\vee y)'=x'\wedge y'$, and it is a \emph{Kleene algebra} if
+moreover $x\wedge x'\le y\vee y'$. In the categories $\cK$ and $\cM$ the objects are $[n]$, $n\ge0$, and an
+arrow $[m]\to[n]$ is an $n$-tuple of terms in $m$ variables, up to the identities of Kleene algebras and of
+de Morgan algebras, respectively; the composition is the substitution (Definition~\ref{def:cubes}). The
+category $\cM$ is the cube category of the cubical type theory of Cohen, Coquand, Huber and
+M\"ortberg~\cite{CCHM}, and $\cK$ is one of the cube categories of~\cite{BM}. We write $L_K$ and
+$L_M$ for the logics of the presheaf toposes on $\cK$ and on $\cM$.
+
+In these categories an arrow $[m]\to[1]$ is a term $t$ in $m$ variables, and $\gen s\subseteq\gen t$ holds
+if and only if $s$ is obtained from $t$ by a substitution; so the frame of the interval $[1]$ is the set of
+the terms up to substitutions in both directions. For $\cK$ it has five elements \cite[Theorem~8.4]{S}. It was shown
+in~\cite{S} that $L_K$ and $L_M$ contain none of the logics of the other cube categories and do not contain
+$\ML$, and the following was asked \cite[Section~9]{S}:
+
+\begin{quote}
+\emph{Are $L_K$ and $L_M$ contained in $\ML$? Is $L_K=L_M$? What are the frames of the objects of $\cK$ and
+of $\cM$?}
+\end{quote}
+
+We answer the first two questions, and the third one for the interval of $\cM$.
+
+\subsection{Results}
+
+A \emph{frame} is a nonempty partially ordered set $F$, and $\Lg(F)$ is the set
+of the formulas which are valid in it (Definition~\ref{def:frame}). We write $\up x=\{y\in F:y\ge x\}$. A \emph{p-morphism} is a map
+$f\colon F\to G$ between frames with $f(\up x)=\up f(x)$ for all $x\in F$, and $G$ is a \emph{p-morphic image} of $F$ if there is
+a surjective p-morphism from $F$ to $G$.
+
+\begin{theoremA}
+The logics of de Morgan cubical sets and of Kleene cubical sets satisfy $L_M\subsetneq L_K\subsetneq\ML$.
+\end{theoremA}
+
+The two inclusions come from functors $\cM\to\cK\to\cB$, where $\cB$ is the category of all maps
+between the sets $\{0,1\}^n$, whose logic is $\ML$ (Section~\ref{sec:incl}). The second inclusion is proper
+because $\ML\not\subseteq L_K$, which was shown in~\cite{S}. For the first one we use the following frames. For $k\ge1$ the frame $N_k$ has a
+least element $\rho$, a chain $\eta_1<\dots<\eta_k<\zeta$ above $\rho$, and a further element $\omega>\rho$ which is incomparable
+with the elements of the chain; we write $N=N_1$ (Figure~\ref{fig:frames}). For a finite frame $G$ with a least element there is a formula $\chi_G$, the Jankov formula of $G$, which is not valid in a frame $F$ if and only if
+$G$ is a p-morphic image of $\up x$ for some $x\in F$ (Fact~\ref{fact:jan}). We show that
+$\chi_{N_2}\in L_K$ and $\chi_{N_2}\notin L_M$ (Propositions~\ref{prop:kleene} and~\ref{prop:Nk}).
+
+The second result describes the frame of the interval in $\cM$. Let $\D=\{0,u,v,1\}$ be the de Morgan algebra
+with $0<u<1$, $0<v<1$, $u'=u$ and $v'=v$. Two terms are equal in all de Morgan algebras if and only if they define the same function on $\D$ (Section~\ref{sec:prel}), and we identify such terms. The \emph{Boolean points} are the tuples of elements $0$ and $1$; terms
+have the values $0$ or $1$ at these points. A \emph{literal} is a variable or a negated variable, and a
+\emph{clause} is a finite set of literals, read as the meet of its elements. A clause is \emph{closed} if it contains
+$x$ and $x'$ for some variable $x$; two clauses $c$, $d$ are \emph{incompatible} if there is no literal $l\in d$
+such that $c$ contains $x'$, in case $l$ is a variable $x$, or $x$, in case $l=x'$; otherwise they are \emph{compatible}. For example, $\{x,x'\}$ and $\{y,y'\}$ are incompatible, and $\{x,x',y\}$ and $\{y,y'\}$ are compatible. A term has the value $0$ at all Boolean points if and only if it is equal to a join of finitely many
+closed clauses (Lemma~\ref{lem:kinds}). In this paper a \emph{graph} is a finite set with a symmetric irreflexive relation, the empty graph
+included, and $\G$ is the set of the graphs up to
+homomorphic equivalence, ordered by the existence of homomorphisms (Definition~\ref{def:graphs}).
+
+\begin{theoremB}
+Let $\PhiM$ be the frame of $[1]$ in $\cM$.
+\begin{enumerate}
+\item[(i)] If a term $t$ has both values $0$ and $1$ at Boolean points, then $\gen t=\gen x$ for a variable $x$; this is
+the least element of $\PhiM$.
+\item[(ii)] Let $t=\bigvee C$ and $s=\bigvee E$, where $C$ and $E$ are finite sets of closed clauses. Then
+$\gen t\subseteq\gen s$ if and only if there is a map $\varphi\colon C\to E$ such that $\varphi(c)$ and $\varphi(d)$
+are different and incompatible whenever $c,d\in C$ are different and incompatible; that is, a homomorphism between the graphs of
+incompatibility on $C$ and on $E$. Every graph is isomorphic to the graph of incompatibility of such a set $C$.
+\item[(iii)] Consequently, $\PhiM$ consists of its least element and of two disjoint up-sets $\Phi_0$ and $\Phi_1$, the sets of the
+$\gen t$ for the terms $t$ whose values at the Boolean points are all $0$, respectively all $1$. No element of $\Phi_0$ is comparable with an element of $\Phi_1$, the map $\gen t\mapsto\gen{t'}$ is an
+isomorphism from $\Phi_0$ onto $\Phi_1$, and $\Phi_0$ is isomorphic to $\G$ with the reverse order.
+\end{enumerate}
+\end{theoremB}
+
+In particular $\PhiM$ is infinite, since the complete graphs $K_k$ with $k$ vertices, $k\ge1$, give an infinite chain in $\G$, while the frame of
+$[1]$ in $\cK$ is the frame $W$ of Figure~\ref{fig:frames}. The third result determines the logic of $\PhiM$.
+We call a finite frame \emph{bounded} if it has a least and a greatest element, and for bounded frames $L_1$,
+$L_2$ we write $L_1\fk L_2$ for the frame which consists of a new least element and of disjoint copies of $L_1$ and $L_2$, where
+no element of $L_1$ is comparable with an element of $L_2$ (Definition~\ref{def:fork}). For instance, $N_2=C_3\fk C_1$ and
+$W=C_2\fk C_2$, where $C_k$ is the chain with $k$ elements.
+
+\begin{theoremC}
+\begin{enumerate}
+\item[(i)] A finite frame $G$ is a p-morphic image of $\up\sigma$ for some $\sigma\in\PhiM$ if and only if $G$ is bounded or
+$G$ is isomorphic to $L_1\fk L_2$ for bounded frames $L_1$, $L_2$.
+\item[(ii)] A formula is valid in $\PhiM$ if and only if it is valid in $L_1\fk L_2$ for all bounded frames
+$L_1$, $L_2$. The set $\Lg(\PhiM)$ of these formulas is decidable.
+\end{enumerate}
+\end{theoremC}
+
+Theorem~C is a statement on the interval only: $\Lg(\PhiM)$ contains $L_M$ properly, and it is not contained in $\ML$ (Remark~\ref{rem:ML}). Figure~\ref{fig:logics}
+shows the inclusions between these logics.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85,every node/.style={font=\small}]
+\begin{scope}
+\node (r) at (0,0) {$\rho$}; \node (n) at (-0.8,1) {$\eta$}; \node (z) at (-0.8,2) {$\zeta$}; \node (o) at (0.8,1) {$\omega$};
+\draw (r)--(n)--(z); \draw (r)--(o); \node at (0,-0.8) {$N=N_1$};
+\end{scope}
+\begin{scope}[shift={(3.6,0)}]
+\node (r) at (0,0) {$\rho$}; \node (n) at (-0.8,1) {$\eta_1$}; \node (m) at (-0.8,2) {$\eta_2$}; \node (z) at (-0.8,3) {$\zeta$}; \node (o) at (0.8,1) {$\omega$};
+\draw (r)--(n)--(m)--(z); \draw (r)--(o); \node at (0,-0.8) {$N_2$};
+\end{scope}
+\begin{scope}[shift={(7.6,0)}]
+\node (r) at (0,0) {$\gen x$}; \node (n) at (-1,1) {$\gen{x\wedge x'}$}; \node (z) at (-1,2) {$\gen 0$};
+\node (m) at (1,1) {$\gen{x\vee x'}$}; \node (o) at (1,2) {$\gen 1$};
+\draw (r)--(n)--(z); \draw (r)--(m)--(o); \node at (0,-0.8) {$W$};
+\end{scope}
+\begin{scope}[shift={(12,0)}]
+\node (r) at (0,0) {$\gen x$};
+\node (a2) at (-1.2,1.3) {$\gen{t_2}$}; \node (a1) at (-1.2,2.2) {$\gen{x\wedge x'}$}; \node (a0) at (-1.2,3.1) {$\gen 0$};
+\node (b2) at (1.2,1.3) {$\gen{t_2'}$}; \node (b1) at (1.2,2.2) {$\gen{x\vee x'}$}; \node (b0) at (1.2,3.1) {$\gen 1$};
+\draw (a2)--(a1)--(a0); \draw (b2)--(b1)--(b0);
+\draw[dashed] (r)--(-1.9,0.75)--(a2)--(-0.5,0.75)--(r);
+\draw[dashed] (r)--(1.9,0.75)--(b2)--(0.5,0.75)--(r);
+\node at (-1.2,0.72) {$\scriptstyle\cdots$}; \node at (1.2,0.72) {$\scriptstyle\cdots$};
+\node at (0,-0.8) {$\PhiM$};
+\end{scope}
+\end{tikzpicture}
+\caption{The frames $N$, $N_2$, the frame $W$ of the interval in $\cK$, and a part of the frame $\PhiM$ of the interval in $\cM$, where
+$t_2=(x\wedge x')\vee(y\wedge y')$. Larger elements are drawn higher, and lines join neighbours. The dashed regions stand for
+the remaining elements of $\Phi_0$ and $\Phi_1$, which are infinitely many; each of them lies below $\gen{t_2}$ or below $\gen{t_2'}$.}\label{fig:frames}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node (LM) at (0,0) {$L_M$}; \node (LK) at (2.2,0) {$L_K$}; \node (ML) at (4.4,0.8) {$\ML$};
+\node (W) at (4.4,-0.8) {$\Lg(W)$}; \node (P) at (2.2,-1.6) {$\Lg(\PhiM)$};
+\draw (LM)--(LK)--(ML); \draw (LK)--(W); \draw (LM)--(P)--(W);
+\end{tikzpicture}
+\caption{The logics of this paper. A line means that the logic on the left is properly contained in the logic
+on the right. Two logics which are not connected by lines leading to the right are incomparable. This is proved in Corollary~\ref{cor:incl}, Proposition~\ref{prop:kleene} and Remark~\ref{rem:ML}.}\label{fig:logics}
+\end{figure}
+
+\subsection{The ideas of the proofs}
+
+A \emph{point} of $[m]$ is an arrow $[0]\to[m]$, that is, a tuple of constants $0$ and $1$. For Theorem~A we use that both categories have, for any two points of $[m]$, an arrow $\ell\colon[1]\to[m]$
+which maps the points $0$ and $1$ of $[1]$ to them; we call it a line. In $\cK$ the frame of $[m]$ has at most five elements above $\gen\ell$
+(Lemma~\ref{lem:lines}), since a Kleene term which is not constant and has the value $0$ at
+all points generates the same sieve as $x\wedge x'$. A p-morphism onto $N_2$ would need a line $\ell$ and three
+elements above $\gen\ell$, sieves contained in $\gen\ell$, to which the second end point of the line does not belong. In $\cM$ the frame of the interval has such chains.
+
+For Theorem~B we use that $\D$ is the product of two copies of the lattice $\{0,1\}$, with the negation $(a,b)'=(1-b,1-a)$. Every clause $c$ has a
+point at which the first coordinate of the value of a term $t$ is $1$ if and only if $c\le t$ (Lemma~\ref{lem:prime}).
+So $c\le s\vee t$ implies $c\le s$ or $c\le t$, and $c\le d'$ holds if and only if $c$ and $d$ are compatible. If a substitution maps
+$\bigvee E$ to $\bigvee C$, then each clause of $C$ is therefore below the image of some clause of $E$, and this assignment is a homomorphism of the graphs; conversely a homomorphism of the graphs defines a substitution.
+
+For Theorem~C(i) we use families of connected graphs without homomorphisms between different members, which exist by a theorem of
+Erd\H{o}s~\cite{Erd}, to map $\Phi_0$ onto Boolean lattices, and we map Boolean lattices onto bounded frames. As $\PhiM$ is
+infinite, part~(ii) does not follow from part~(i); we prove it by selecting a finite subset from a Kripke model on $\PhiM$,
+using that any two elements of $\Phi_0$ have a lower bound in $\Phi_0$.
+
+\subsection{Relation to earlier work}
+
+The questions and the frame $W$ are from~\cite{S}, where also $\chi_N\notin L_K$, $\chi_N\notin L_M$ and $\chi_N\in\ML$ were
+shown; we repeat the short arguments. We do not know of earlier work which contains Theorem~A or Theorem~C. For Theorem~B the
+closest earlier results are those of P\v{r}enosil described below; Lemma~\ref{lem:cube}(ii), a step of Theorem~C, follows from known results on the logic of weak excluded middle.
+
+The preorder of terms under substitution is the instantiation preorder of unification theory. Bova and
+Cabrer~\cite{BC} characterized the finite projective de Morgan and Kleene algebras and classified the
+unification problems of both varieties by their unification type; Cabrer and Metcalfe~\cite[Lemmas~22
+and~34]{CM} characterized the finite algebras which embed into free ones. An arrow $[m]\to[1]$ generates a
+subalgebra of the free algebra on $m$ generators which has one generator. For Kleene algebras, Flaminio and
+Ugolini~\cite[Proposition~5.8]{FU} determined these algebras, three up to isomorphism, and showed that
+they are projective; this is close to the description of $W$. We did not find the order of the principal
+sieves of $\cM$ in these papers.
+
+Graph homomorphisms have appeared before in the logic of de Morgan algebras. P\v{r}enosil~\cite[Theorem~10.6]{Pr} showed that the lattice of
+the finitary explosive extensions of the four-valued logic of Belnap and Dunn is dually isomorphic to the lattice of the classes $\mathsf K$ of nonempty graphs, with loops allowed,
+such that $H\in\mathsf K$ whenever $G\in\mathsf K$ and there is a homomorphism from $G$ to $H$. In the proof he assigns to a graph without isolated vertices the rule $\bigvee_u\varphi_u\vdash\emptyset$, where the
+clause $\varphi_u$ consists of the variable $p_u$ and of the negated variables $p_v'$ for the vertices $v$ which are not adjacent to $u$
+\cite[Section~10]{Pr}. For a graph without loops these are closed clauses, and two of them are incompatible if and only if the vertices are adjacent; our Proposition~\ref{prop:all} uses a similar family. That result concerns the extensions of a logic by rules,
+and Theorem~B concerns the terms themselves: it says when one join of closed clauses is a substitution instance of another one. For the terms
+$\bigvee_u\varphi_u$ of two graphs without isolated vertices, one half of Theorem~B(ii), from a substitution to a homomorphism, can be derived
+from~\cite[Lemma~10.3]{Pr}: that lemma says that the rule of $G$ fails in a certain matrix assigned to $H$ if and only if there is a homomorphism from $H$ to $G$,
+the rule of $H$ fails in this matrix, and a substitution transfers the failure. What we add in Theorem~B is the converse
+implication, the case of arbitrary sets of closed clauses, and the description of the frame of the interval. For the homomorphism order of graphs see~\cite{HN}. In~\cite{S2} the Heyting algebra of the graphs with
+loops allowed is studied through the logics of its intervals; here the same order, without loops, occurs as a frame,
+and the logic is that of its up-sets. The two logics are not related in an obvious way.
+
+\subsection{Organization}
+
+Section~\ref{sec:prel} recalls frames, Jankov formulas and the logic of a presheaf topos, and defines the
+categories. Section~\ref{sec:incl} proves the inclusions of Theorem~A, and Section~\ref{sec:kleene} proves
+$\chi_{N_2}\in L_K$. Section~\ref{sec:int} proves Theorem~B, and Section~\ref{sec:logic} proves Theorem~C and
+completes the proof of Theorem~A. Section~\ref{sec:q} states open questions. The monotonicity of Kleene terms (Lemma~\ref{lem:info}) and the
+two implications of Lemma~\ref{lem:prime} which conclude from the value of a term at the point of a clause, namely the implication from the third to the first condition in part~(ii) and part~(iii), have also been formalized in Lean~4 (version
+4.31.0; the command \texttt{\#print axioms} reports no axioms), in the files \texttt{Kleene.lean} (theorem \texttt{eval\_mono}) and \texttt{DeMorgan.lean} (theorems \texttt{clause\_below\_fst}, \texttt{clause\_below\_snd} and \texttt{join\_prime}) of the directory \texttt{FormalizedMathematics/Logic/CubicalLogic} of the repository \url{https://github.com/r-shibusawa/cubical-strict-j}, release \texttt{v1.53.0}. The normal form of terms is not formalized.
+
+\section{Preliminaries}\label{sec:prel}
+
+\subsection{Frames and Jankov formulas}
+
+Formulas are built from variables and $\bot$ by $\wedge$, $\vee$ and $\to$. A formula is \emph{valid} in a
+Heyting algebra $H$ if it has the value $1$ under every assignment of elements of $H$ to the variables.
+
+\begin{definition}\label{def:frame}
+A \emph{frame} is a nonempty partially ordered set $F$, not necessarily finite. An \emph{up-set} of $F$ is a
+subset $U$ such that $x\in U$ and $x\le y$ imply $y\in U$; for $x\in F$ we write $\up x=\{y\in F:x\le y\}$.
+The up-sets of $F$ form a Heyting algebra $\Up(F)$, in which $U\to V=\{x\in F:\up x\cap U\subseteq V\}$, and $\Lg(F)$ is the set of the formulas which are valid
+in $\Up(F)$. A frame is \emph{rooted} if it has a least element, its \emph{root}. A map $f\colon F\to G$
+between frames is a \emph{p-morphism} if $f(\up x)=\up f(x)$ for all $x\in F$, and $G$ is a
+\emph{p-morphic image} of $F$ if there is a surjective p-morphism from $F$ to $G$.
+\end{definition}
+
+So a p-morphism is a monotone map $f$ such that for all $x$ and all $w\ge f(x)$ there is $y\ge x$ with
+$f(y)=w$; we refer to the second property as lifting. For example, the map from the chain $\{0<1<2\}$ to the chain $\{0<1\}$ which
+sends $0$ to $0$ and $1$, $2$ to $1$ is a p-morphism, and the inclusion of $\{0<1\}$ into $\{0<1<2\}$ is not.
+A composite of p-morphisms is a p-morphism, the restriction of a p-morphism $f$ to $\up x$ is a p-morphism onto
+$\up f(x)$, and a p-morphism into a rooted frame is surjective if the root is one of its values.
+
+\begin{fact}[{\cite[Corollaries~2.8 and~2.17]{CZ}}]\label{fact:pm}
+If a frame $G$ is a p-morphic image of a nonempty up-set of a frame $F$, then $\Lg(F)\subseteq\Lg(G)$.
+\end{fact}
+
+Indeed, the restriction to an up-set is a surjective homomorphism of the Heyting algebras of up-sets, and the
+preimage under a surjective p-morphism is an injective one.
+
+\begin{fact}[Jankov, de Jongh; see {\cite[Proposition~9.41]{CZ}}]\label{fact:jan}
+For every finite rooted frame $G$ there is a formula $\chi_G$ such that for every frame $F$:
+$\chi_G\notin\Lg(F)$ if and only if $G$ is a p-morphic image of $\up x$ for some $x\in F$.
+\end{fact}
+
+We call $\chi_G$ the \emph{Jankov formula} of $G$. We apply Fact~\ref{fact:jan} to frames $F$ which are, or may be,
+infinite. Since it is often stated for finite or for descriptive frames, we recall the argument.
+
+\begin{proof}[Proof of Fact~\ref{fact:jan}]
+Let $A=\Up(G)$. It has a second greatest element $s$, the complement of the root, and every homomorphism from
+$A$ which is not injective maps $s$ to $1$. Let $\chi_G=\delta\to p_s$, where the variables are $p_a$,
+$a\in A$, and $\delta$ is the conjunction of the formulas $(p_{a\wedge b}\to p_a\wedge p_b)\wedge(p_a\wedge p_b\to p_{a\wedge b})$,
+and likewise for $\vee$ and $\to$, for $a,b\in A$, and of $p_0\to\bot$. If $f$ is a surjective p-morphism from $\up x$ to $G$, the assignment
+$p_a\mapsto f^{-1}(a)$ in $\Up(\up x)$ gives $\delta$ the value $1$ and $p_s$ another value; so
+$\chi_G\notin\Lg(\up x)$, and $\chi_G\notin\Lg(F)$ by Fact~\ref{fact:pm}.
+
+Conversely let $v$ be an assignment in $\Up(F)$ with $v(\chi_G)\ne F$. Then there is
+$y\in v(\delta)\setminus v(p_s)$. As $\up y\subseteq v(\delta)$ and the restriction $\Up(F)\to\Up(\up y)$ is
+a homomorphism, the map $h\colon A\to\Up(\up y)$, $h(a)=v(p_a)\cap\up y$, preserves $\wedge$, $\vee$, $\to$
+and $0$, hence also $1=0\to0$. It is injective because $y\notin h(s)$. For $z\ge y$ the set
+$\{a\in A: z\in h(a)\}$ is a prime filter of the finite distributive lattice $A$, so it is $\{a: w\in a\}$
+for a unique $w=f(z)\in G$. Thus $h(a)=f^{-1}(a)$ for all $a$. The map $f\colon\up y\to G$ is monotone
+because the sets $h(a)$ are up-sets. Let $f(z)=w\le w'$, and let $a=\up w'$ and $b=\up w'\setminus\{w'\}$.
+Then $w\notin(a\to b)$, so $z\notin h(a)\to h(b)$, and there is $z'\ge z$ with $z'\in h(a)\setminus h(b)$,
+that is, $f(z')=w'$. Hence $f$ is a p-morphism. It is onto because
+$h(\up w)\ne h(\up w\setminus\{w\})$ for every $w\in G$.
+\end{proof}
+
+\begin{definition}\label{def:medvedev}
+For $k\ge1$ the \emph{Medvedev frame} $M_k$ is the set of the nonempty subsets of $\{1,\dots,k\}$ with the
+order $I\le I'$ if and only if $I\supseteq I'$, and \emph{Medvedev's logic} is $\ML=\bigcap_{k\ge1}\Lg(M_k)$.
+The frame $B_k$, $k\ge0$, is the set of all subsets of $\{1,\dots,k\}$ with the same order, and $C_k$,
+$k\ge1$, is the chain with $k$ elements.
+\end{definition}
+
+For example, $M_2$ has the root $\{1,2\}$ and the two maximal elements $\{1\}$ and $\{2\}$, and $B_2$ has in
+addition the greatest element $\emptyset$. For $I\in M_k$ the frame $\up I$ is isomorphic to $M_j$ with
+$j=|I|$; so $\Lg(M_k)\subseteq\Lg(M_j)$ for $j\le k$ by Fact~\ref{fact:pm}.
+
+\begin{definition}\label{def:fork}
+A finite frame is \emph{bounded} if it has a least and a greatest element. For bounded frames $L_1$ and $L_2$
+the frame $L_1\fk L_2$ is the disjoint union of $L_1$, $L_2$ and a set $\{\rho\}$, with the orders of $L_1$ and $L_2$
+and with $\rho<x$ for all $x\in L_1\cup L_2$; no element of $L_1$ is comparable with an element of $L_2$. For
+$k\ge1$ let $N_k=C_{k+1}\fk C_1$. We denote its elements by $\rho$, $\eta_1<\dots<\eta_k<\zeta$ in $C_{k+1}$ and $\omega$ in $C_1$,
+and we write $N=N_1$ and $W=C_2\fk C_2$ (Figure~\ref{fig:frames}).
+\end{definition}
+
+\subsection{The logic of a presheaf topos}
+
+\begin{definition}\label{def:logic}
+Let $\cat C$ be a small category and $\widehat{\cat C}$ the category of presheaves on $\cat C$. The
+\emph{logic} $L(\widehat{\cat C})$ is the set of the formulas which are valid in the Heyting algebra
+$\Sub(P)$ of the subpresheaves of $P$, for every presheaf $P$.
+
+Let $X$ be an object of $\cat C$. A \emph{sieve} on $X$ is a set $S$ of arrows with codomain $X$ such that
+$f\in S$ implies $f\circ h\in S$ whenever the composite is defined. For an arrow $f\colon Y\to X$ the
+\emph{principal sieve} of $f$ is the set $\gen f$ of all arrows $f\circ h$. The \emph{frame of $X$} is the
+set $\Phi_X$ of the principal sieves on $X$ with the order $\sigma\le\sigma'$ if and only if $\sigma\supseteq\sigma'$.
+\end{definition}
+
+The frame $\Phi_X$ is rooted, with the root $\gen{\mathrm{id}_X}$, and $\gen f\supseteq\gen g$ if and only if
+$g=f\circ h$ for some $h$. For example, if $\cat C$ is the category of all maps between the sets
+$\{1,\dots,k\}$, $k\ge1$, then $\gen f\supseteq\gen g$ if and only if the image of $f$ contains the image of
+$g$, and the frame of $\{1,\dots,k\}$ is isomorphic to $M_k$. The following proposition is known
+\cite{BCM,Gh}; we include the proof, since we do not know a reference in this form.
+
+\begin{proposition}\label{prop:frames}
+For every small category $\cat C$, $L(\widehat{\cat C})=\bigcap_X\Lg(\Phi_X)$, where $X$ ranges over the
+objects of $\cat C$.
+\end{proposition}
+
+\begin{proof}
+Let $yX$ be the representable presheaf of $X$. The subpresheaves of $yX$ are the sieves on $X$, ordered by
+inclusion. For a sieve $S$ the set $\{\gen f: f\in S\}$ is an up-set of $\Phi_X$: if $f\in S$ and
+$\gen{f'}\subseteq\gen f$, then $f'=f\circ h$ for some $h$, so $f'\in S$. Conversely, for an up-set $U$ of
+$\Phi_X$ the set $\{f:\gen f\in U\}$ is a sieve. These two maps are inverse to each other and preserve
+inclusion. Hence $\Sub(yX)\cong\Up(\Phi_X)$ as partially ordered sets, and therefore as Heyting algebras.
+This shows $L(\widehat{\cat C})\subseteq\bigcap_X\Lg(\Phi_X)$.
+
+For the other inclusion let $P$ be a presheaf. An element $a\in P(X)$ is a morphism $a\colon yX\to P$, and
+pulling back along $a$ is a map $a^*\colon\Sub(P)\to\Sub(yX)$: for a subpresheaf $A$ of $P$, $a^*(A)$ is the
+sieve of all $f\colon Y\to X$ with $P(f)(a)\in A(Y)$. The implication in $\Sub(P)$ is given by
+\[
+(A\to B)(X)=\{a\in P(X): \text{for all } f\colon Y\to X,\ P(f)(a)\in A(Y)\text{ implies }P(f)(a)\in B(Y)\}.
+\]
+The map $a^*$ preserves $\wedge$, $\vee$ and $\bot$ because these are computed objectwise, and it preserves
+$\to$ by this formula, applied to $P$ and to $yX$. If $A\ne B$, then there are $X$ and $a\in P(X)$ which lies
+in exactly one of $A(X)$ and $B(X)$, and then exactly one of $a^*(A)$ and $a^*(B)$ contains $\mathrm{id}_X$.
+So $\Sub(P)$ embeds into a product of algebras $\Sub(yX)$, and a formula which is valid in all $\Sub(yX)$ is
+valid in $\Sub(P)$.
+\end{proof}
+
+\begin{lemma}\label{lem:functor}
+Let $T\colon\cat C\to\cat C'$ be a functor between small categories which is bijective on objects and full, that is, every arrow
+$TX\to TY$ of $\cat C'$ is $T(f)$ for an arrow $f\colon X\to Y$. Then for every object $X$ of $\cat C$ the map
+$\gen f\mapsto\gen{T(f)}$ is a surjective p-morphism from $\Phi_X$ to $\Phi_{TX}$, and
+$L(\widehat{\cat C})\subseteq L(\widehat{\cat C'})$.
+\end{lemma}
+
+\begin{proof}
+If $\gen g\subseteq\gen f$, then $g=f\circ h$ and $T(g)=T(f)\circ T(h)$, so $\gen{T(g)}\subseteq\gen{T(f)}$.
+Hence the map is well defined and monotone. Let $\gen{g'}\subseteq\gen{T(f)}$ in $\Phi_{TX}$, with
+$f\colon Y\to X$. Then $g'=T(f)\circ h'$ for an arrow $h'\colon Z'\to TY$. As $T$ is bijective on objects and
+full, $h'=T(h)$ for an arrow $h$ with codomain $Y$, and $g'=T(f\circ h)$ with $\gen{f\circ h}\subseteq\gen f$.
+So the map is a p-morphism. It is surjective because every arrow with codomain $TX$ is of the form $T(f)$. By
+Fact~\ref{fact:pm}, $\Lg(\Phi_X)\subseteq\Lg(\Phi_{TX})$, and the inclusion of the logics follows from
+Proposition~\ref{prop:frames}, since every object of $\cat C'$ is of the form $TX$.
+\end{proof}
+
+\subsection{The cube categories of Kleene algebras and of de Morgan algebras}
+
+Let $\two=\{0,1\}$. Let $\three=\{0,u,1\}$ be the chain $0<u<1$ with $x\vee y=\max(x,y)$, $x\wedge y=\min(x,y)$,
+$0'=1$, $1'=0$ and $u'=u$; this is a Kleene algebra. Let $\D$ be the set $\two\times\two$ with the lattice
+operations in each coordinate and with $(a,b)'=(1-b,1-a)$. This is a de Morgan algebra with the least element
+$0=(0,0)$ and the greatest element $1=(1,1)$; the elements $u=(1,0)$ and $v=(0,1)$ are incomparable and
+satisfy $u'=u$ and $v'=v$. The set $\{0,u,1\}$ is a subalgebra of $\D$ which is isomorphic to $\three$, and $\two$ is a
+subalgebra of both.
+
+\begin{definition}\label{def:cubes}
+Let $A$ be $\three$ or $\D$. A \emph{term function} $A^m\to A$ is a function which is given by a term in $m$
+variables, the constants $0$, $1$ and the operations $\vee$, $\wedge$, $'$. The category $\cK$ has the
+objects $[n]$, $n\ge0$; an arrow $[m]\to[n]$ is an $n$-tuple of term functions $\three^m\to\three$, that is, a
+map $\three^m\to\three^n$, and the composition is the composition of maps. The category $\cM$ is defined in
+the same way with $\D$ in place of $\three$. The category $\cB$ has the same objects, and its arrows
+$[m]\to[n]$ are all maps $\two^m\to\two^n$. We write $L_K=L(\widehat{\cK})$ and $L_M=L(\widehat{\cM})$, and
+$\Phi^K_n$ and $\Phi^M_n$ for the frames of $[n]$ in $\cK$ and in $\cM$.
+\end{definition}
+
+The algebras $\three$ and $\D$ generate the varieties of Kleene algebras and of de Morgan algebras
+\cite{Kal}, so two terms define the same term function on $\three$, respectively on $\D$, if and only if they are equal in all
+Kleene algebras, respectively in all de Morgan algebras. Thus $\cK$ and $\cM$ are the categories of the introduction; we use only the definition by term functions. For example, the terms $x\wedge x'$ and
+$x\wedge x'\wedge(y\vee y')$ define the same function on $\three$ and different functions on $\D$: at
+$(u,v)$ the first has the value $u$ and the second the value $u\wedge v=0$.
+
+We write an arrow $[m]\to[1]$ as a term in the variables $x_1,\dots,x_m$, or in other variables which are
+named in the context. For $n=0$ there is one arrow $[m]\to[0]$. An arrow $[0]\to[n]$ is an $n$-tuple of constants $0$ and $1$; we call these arrows the
+\emph{points} of $[n]$ and identify them with the elements of $\two^n$. As $\two$ is a subalgebra, an arrow
+$f\colon[m]\to[n]$ maps $\two^m$ into $\two^n$; for a point $p$ of $[m]$ the point $f\circ p$ of $[n]$ is $f(p)$. The \emph{points of} a principal sieve $\gen f$ are the
+points which belong to it, that is, the points $f(p)$, $p\in\two^m$. The principal sieve $\gen p$ of a point
+consists of the constant arrows with the value $p$, and it is a maximal element of the frame of $[n]$. Every
+element $\gen f$ of this frame is below a maximal element, namely $\gen{f(p)}$ for a point $p$ of the domain of $f$, and $\gen f\le\gen p$ if and only if $p$ is a
+point of $\gen f$.
+
+\section{The inclusions}\label{sec:incl}
+
+In this section we prove the inclusions $L_M\subseteq L_K\subseteq\ML$ of Theorem~A.
+
+\begin{proposition}\label{prop:functors}
+\begin{enumerate}
+\item[(i)] The restriction of maps $\D^m\to\D^n$ to $\{0,u,1\}^m$ defines a functor $\cM\to\cK$, and the
+restriction of maps $\three^m\to\three^n$ to $\two^m$ defines a functor $\cK\to\cB$. Both are the identity on objects, and both are full.
+\item[(ii)] For every $n\ge0$ the frame of $[n]$ in $\cB$ is isomorphic to $M_{2^n}$, by the map which sends
+$\gen f$ to the image of $f$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The restriction of the term function of a term on $\D$ to the subalgebra $\{0,u,1\}$ is the term function
+of the same term on $\three$. So the restriction maps arrows of $\cM$ to arrows of $\cK$, it preserves
+composition and identities, and every arrow of $\cK$ is obtained. In the same way the restriction to $\two$
+is a functor $\cK\to\cB$. It is full: a map $g\colon\two^m\to\two$ is the restriction of the term function of
+$\bigvee_{p}\bigwedge_{i\le m}l_i^p$, where $p$ ranges over the points with $g(p)=1$ and $l_i^p$ is $x_i$ if
+$p_i=1$ and $x_i'$ if $p_i=0$.
+
+(ii) Let $f\colon\two^m\to\two^n$ and $g\colon\two^k\to\two^n$ be maps. If $g=f\circ h$, then the image of $g$ is
+contained in the image of $f$. Conversely, if this holds, choose for every $q\in\two^k$ a point $h(q)$ with
+$f(h(q))=g(q)$; then $g=f\circ h$. So $\gen f\mapsto f(\two^m)$ is an isomorphism from the frame of $[n]$ onto
+its range, with the order of reverse inclusion. Every nonempty subset of $\two^n$ is the image of a map
+$\two^n\to\two^n$.
+\end{proof}
+
+\begin{corollary}\label{cor:incl}
+For every $n\ge0$ there are surjective p-morphisms
+\[
+\begin{tikzcd}
+\Phi^M_n\arrow[r] & \Phi^K_n\arrow[r] & M_{2^n},
+\end{tikzcd}
+\]
+where the first map restricts the generators of the sieves to $\{0,u,1\}$ and the second one sends a sieve to
+the set of its points. Hence $L_M\subseteq L_K\subseteq\ML$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:functor} and Proposition~\ref{prop:functors}; the image of the restriction of $f$ to
+$\two^m$ is the set of the points of $\gen f$. The logic of presheaves on $\cB$ is
+$\bigcap_n\Lg(M_{2^n})=\ML$ by Proposition~\ref{prop:frames} and the remark after Definition~\ref{def:medvedev}.
+\end{proof}
+
+For $n=1$ the composite maps the elements of $\PhiM$ to the three elements $\{0,1\}$, $\{0\}$ and $\{1\}$ of $M_2$,
+according to the values of a term at the Boolean points.
+
+\section{Lines in Kleene cubes}\label{sec:kleene}
+
+In this section we show that the frames $N_k$, $k\ge2$, are not p-morphic images of principal up-sets of the
+frames $\Phi^K_n$. This gives $\chi_{N_2}\in L_K$, one half of the separation of $L_K$ and $L_M$. The first
+lemma and the case $n=1$ of the third are from \cite[Lemma~8.2 and Theorem~8.4]{S}.
+
+\begin{lemma}\label{lem:info}
+For $x,y\in\three$ let $x\sqsubseteq y$ mean that $x=u$ or $x=y$, and for $p,q\in\three^m$ let $p\sqsubseteq q$ mean that
+$p_i\sqsubseteq q_i$ for all $i$. If $t\colon\three^m\to\three$ is a term function and $p\sqsubseteq q$, then
+$t(p)\sqsubseteq t(q)$.
+\end{lemma}
+
+\begin{proof}
+The operations $\vee$, $\wedge$ and $'$ of $\three$ are monotone for $\sqsubseteq$: if an argument is changed
+from $u$ to $0$ or $1$, the value stays the same or changes from $u$ to $0$ or $1$. Hence every term function
+is monotone.
+\end{proof}
+
+\begin{lemma}\label{lem:one}
+Let $a\colon[m]\to[1]$ be an arrow of $\cK$, and let $z$ be the identity arrow of $[1]$, a variable.
+\begin{enumerate}
+\item[(i)] If $a$ has the values $0$ and $1$ at points of $[m]$, then $z=a\circ h$ for an arrow $h\colon[1]\to[m]$.
+\item[(ii)] If $a$ has the value $0$ at all points of $[m]$ and $a$ is not the constant $0$, then
+$a=(z\wedge z')\circ a$, and $z\wedge z'=a\circ h$ for an arrow $h\colon[1]\to[m]$.
+\item[(iii)] If $a$ has the value $1$ at all points of $[m]$ and $a$ is not the constant $1$, then
+$a=(z\vee z')\circ a$, and $z\vee z'=a\circ h$ for an arrow $h\colon[1]\to[m]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $a(q^0)=0$ and $a(q^1)=1$ with $q^0,q^1\in\two^m$. Let $h_i$ be the constant $q^0_i$ if
+$q^0_i=q^1_i$, the term $z$ if $q^0_i=0$ and $q^1_i=1$, and $z'$ otherwise. Then $h=(h_1,\dots,h_m)$ is an arrow
+$[1]\to[m]$ with $h(0)=q^0$ and $h(1)=q^1$, so $r=a\circ h$ satisfies $r(0)=0$ and $r(1)=1$. By
+Lemma~\ref{lem:info}, $r(u)\sqsubseteq0$ and $r(u)\sqsubseteq1$, so $r(u)=u$. Hence $r=z$.
+
+(ii) Let $e=(u,\dots,u)$. If $a(e)\ne u$, then $a(p)=a(e)$ for all $p\in\three^m$ by Lemma~\ref{lem:info},
+because $e\sqsubseteq p$; then $a$ is constant, and it is the constant $0$ because of its values at the points. So
+$a(e)=u$. If $a(p)=1$ for some $p$, then $a(q)=1$ for every $q\in\two^m$ with $p\sqsubseteq q$, a contradiction.
+So $a$ has only the values $0$ and $u$, and $a\wedge a'=a$, which is the first claim. Let
+$h=(z\wedge z',\dots,z\wedge z')$. Then $h(0)=h(1)=(0,\dots,0)$ and $h(u)=e$, so $a\circ h$ has the values
+$0$, $u$, $0$ at $0$, $u$, $1$; that is, $a\circ h=z\wedge z'$. Part~(iii) is dual.
+\end{proof}
+
+\begin{lemma}\label{lem:lines}
+Let $\ell\colon[1]\to[n]$ be an arrow of $\cK$. Then every element of $\up\gen\ell\subseteq\Phi^K_n$ is one
+of
+\[
+\gen\ell,\qquad \gen{\ell\circ(z\wedge z')},\qquad \gen{\ell\circ(z\vee z')},\qquad \gen{\ell(0)},\qquad\gen{\ell(1)},
+\]
+where $z$ is the identity arrow of $[1]$ and $\ell(0)$, $\ell(1)$ are points of $[n]$. The point $\ell(1)$ is a point of $\gen{\ell\circ(z\vee z')}$.
+\end{lemma}
+
+\begin{proof}
+An element of $\up\gen\ell$ is $\gen{\ell\circ a}$ for an arrow $a\colon[m]\to[1]$. If $a$ is the constant
+$0$, then $\ell\circ a$ is constant with the value $\ell(0)$, and $\gen{\ell\circ a}=\gen{\ell(0)}$; the
+constant $1$ gives $\gen{\ell(1)}$. In the other cases we apply Lemma~\ref{lem:one}. In case~(i),
+$\ell=(\ell\circ a)\circ h$, so $\gen{\ell\circ a}=\gen\ell$. In case~(ii),
+$\ell\circ a=\ell\circ(z\wedge z')\circ a$ and $\ell\circ(z\wedge z')=(\ell\circ a)\circ h$, so
+$\gen{\ell\circ a}=\gen{\ell\circ(z\wedge z')}$, and case~(iii) is dual. The last statement holds because
+$z\vee z'$ has the value $1$ at the point $0$.
+\end{proof}
+
+For $n=1$ and $\ell=z$ the lemma shows that $\Phi^K_1$ consists of $\gen z$, $\gen{z\wedge z'}$, $\gen{z\vee z'}$, $\gen0$ and $\gen1$. These five sieves are different: $\gen0$ and $\gen1$ consist of constant arrows, $z\wedge z'$ and $z\vee z'$ are not constant, and the
+three others have the sets of points $\{0,1\}$, $\{0\}$ and $\{1\}$. With the remarks on points at the end of Section~\ref{sec:prel}, it follows that $\Phi^K_1$ is isomorphic to $W$ \cite[Theorem~8.4(a)]{S}.
+
+\begin{proposition}\label{prop:kleene}
+Let $k\ge2$ and $n\ge0$. The frame $N_k$ is not a p-morphic image of $\up\sigma$ for any $\sigma\in\Phi^K_n$.
+Hence $\chi_{N_k}\in L_K$. On the other hand $N$ is a p-morphic image of $\Phi^K_1$ and is not a p-morphic image of
+$\up I$ for any $I\in M_j$, $j\ge1$; hence $\chi_N\in\ML\setminus L_K$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $g\colon\up\sigma\to N_k$ is a surjective p-morphism, where $\sigma=\gen f$ and $f\colon[m]\to[n]$. There are
+elements of $\up\sigma$ with the values $\zeta$ and $\omega$, and they are below maximal elements, whose
+values are again $\zeta$ and $\omega$, as these are maximal in $N_k$. So there are points $p'$, $q'$ of $[m]$ with $g(\gen p)=\zeta$ and
+$g(\gen q)=\omega$ for $p=f(p')$ and $q=f(q')$. As in the proof of Lemma~\ref{lem:one}(i) there is an arrow $h\colon[1]\to[m]$ with
+$h(0)=p'$ and $h(1)=q'$. Let $\ell=f\circ h$. Then $\gen\ell\in\up\sigma$, $\ell(0)=p$ and $\ell(1)=q$. As
+$\gen\ell\le\gen p$ and $\gen\ell\le\gen q$, the value $g(\gen\ell)$ is below $\zeta$ and $\omega$, so it is
+$\rho$, and $g$ maps $\up\gen\ell$ onto $N_k$. An element $\tau$ of $\up\gen\ell$ whose value is one of the $k+1\ge3$ elements
+$\eta_1,\dots,\eta_k,\zeta$ satisfies $\tau\not\le\gen q$, because these elements are not below $\omega$. By
+Lemma~\ref{lem:lines} only two elements of $\up\gen\ell$ can have this property, namely $\gen{\ell\circ(z\wedge z')}$ and
+$\gen p$. This is a contradiction. By Fact~\ref{fact:jan}, $\chi_{N_k}\in\Lg(\Phi^K_n)$ for all $n$, and so
+$\chi_{N_k}\in L_K$ by Proposition~\ref{prop:frames}.
+
+The map $W\to N$ which is the identity on one copy of $C_2$ and maps the other copy to $\omega$, and the root to the root, is a surjective p-morphism. So
+$\chi_N\notin\Lg(\Phi^K_1)$ and $\chi_N\notin L_K$. Suppose that $g\colon\up I\to N$ is a surjective p-morphism with $I\in M_j$. As
+above there are $p,q\in I$ with $g(\{p\})=\zeta$ and $g(\{q\})=\omega$. Then $g(\{p,q\})=\rho$, but
+$\up\{p,q\}=\{\{p,q\},\{p\},\{q\}\}$ contains no element with the value $\eta$. So $\chi_N\in\Lg(M_j)$ for all
+$j$.
+\end{proof}
+
+\section{The interval of the de Morgan cube category}\label{sec:int}
+
+In this section we prove Theorem~B. We work with term functions on $\D$ in the variables of a finite set $X$
+instead of $x_1,\dots,x_m$.
+
+\subsection{Clauses}
+
+\begin{definition}\label{def:terms}
+Let $X$ be a finite set of variables. We write $F(X)$ for the set of the term functions $\D^X\to\D$ in the variables of $X$; it is a de Morgan algebra
+with the pointwise operations, and $s\le t$ denotes its order. A
+\emph{substitution} from $Y$ to $X$ is a map $h\colon Y\to F(X)$; for $s\in F(Y)$ the term function
+$s\circ h\in F(X)$ is $e\mapsto s((h(y)(e))_{y\in Y})$. A term function $t\in F(X)$ is an \emph{instance} of
+$s\in F(Y)$ if $t=s\circ h$ for a substitution $h$ from $Y$ to $X$.
+\end{definition}
+
+The map $s\mapsto s\circ h$ is a homomorphism of de Morgan algebras $F(Y)\to F(X)$. If $X$ and $Y$ have $m$
+and $k$ elements, then the elements of $F(X)$ and $F(Y)$ are the arrows $[m]\to[1]$ and $[k]\to[1]$ of $\cM$,
+a substitution from $Y$ to $X$ is an arrow $[m]\to[k]$, and $s\circ h$ is the composite. So
+$\gen t\subseteq\gen s$ in $\PhiM$ if and only if $t$ is an instance of $s$. For example, $x\wedge x'$ is an
+instance of $(x\wedge x')\vee(y\wedge y')$, by the substitution $x\mapsto x$, $y\mapsto0$.
+
+\begin{definition}\label{def:clause}
+A \emph{literal} over $X$ is a variable $x\in X$ or its negation $x'$; the \emph{opposite} of the literal $x$
+is $x'$, and the opposite of $x'$ is $x$. A \emph{clause} over $X$ is a set $c$ of literals over $X$; it defines the
+term function $\bigwedge c$, the meet of its elements, which is $1$ if $c$ is empty, and we denote this term function by $c$ as well. A
+clause is \emph{closed} if it contains a variable together with its negation. Two clauses $c$, $d$ are
+\emph{compatible} if $c$ contains the opposite of a literal of $d$, and \emph{incompatible} otherwise.
+\end{definition}
+
+Compatibility is a symmetric relation, and a clause is closed if and only if it is compatible with itself.
+For example, over $\{x,y\}$ the clauses $\{x,x'\}$ and $\{y,y'\}$ are closed and incompatible, and
+$\{x,x',y\}$ and $\{y,y'\}$ are compatible. Let $\pi\colon\D\to\two$ be the first projection; it preserves
+$\vee$, $\wedge$, $0$ and $1$, and $\pi((a,b)')=1-b$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+\begin{scope}
+\node (0) at (0,0) {$0=(0,0)$}; \node (u) at (-1.3,1) {$u=(1,0)$}; \node (v) at (1.3,1) {$v=(0,1)$}; \node (1) at (0,2) {$1=(1,1)$};
+\draw (0)--(u)--(1); \draw (0)--(v)--(1);
+\end{scope}
+\begin{scope}[shift={(6.2,0.3)}]
+\node[circle,draw,inner sep=1.5pt,label=below:{$\alpha$}] (a) at (0,0) {};
+\node[circle,draw,inner sep=1.5pt,label=below:{$\beta$}] (b) at (1.4,0) {};
+\node[circle,draw,inner sep=1.5pt,label=below:{$\gamma$}] (c) at (2.8,0) {};
+\draw (a)--(b)--(c);
+\node[anchor=west] at (3.6,0.9) {$c_\alpha=\{y_\alpha,y_\alpha',x\}$};
+\node[anchor=west] at (3.6,0.3) {$c_\beta=\{y_\beta,y_\beta'\}$};
+\node[anchor=west] at (3.6,-0.3) {$c_\gamma=\{y_\gamma,y_\gamma',x'\}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the lattice $\D$ of the pairs of truth values; the negation exchanges $0$ and $1$ and fixes $u$
+and $v$. Right: a path with three vertices and closed clauses whose graph of incompatibility is this path
+(Proposition~\ref{prop:all}); the clauses $c_\alpha$ and $c_\gamma$ are compatible because of $x$ and
+$x'$.}\label{fig:D}
+\end{figure}
+
+\begin{lemma}\label{lem:prime}
+Let $c$ be a clause over $X$ and let $e_c\in\D^X$ be the point with $e_c(x)=(a,b)$, where $a=1$ if and only if
+$x\in c$, and $b=0$ if and only if $x'\in c$.
+\begin{enumerate}
+\item[(i)] For a clause $d$ over $X$ the following are equivalent: $c\le d$; $d\subseteq c$; $\pi(d(e_c))=1$.
+\item[(ii)] Every $t\in F(X)$ is a join of finitely many clauses, and for every such representation
+$t=\bigvee_{i\in I} d_i$ the following are equivalent: $c\le t$; $c\le d_i$ for some $i\in I$; $\pi(t(e_c))=1$.
+\item[(iii)] If $c\le t_1\vee\dots\vee t_k$ with $k\ge0$ and $t_1,\dots,t_k\in F(X)$, then $c\le t_j$ for some $j$.
+\item[(iv)] For a clause $d$ over $X$: $c\le d'$ if and only if $c$ and $d$ are compatible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the definition of $e_c$ and of the negation of $\D$, a literal $l$ satisfies $\pi(l(e_c))=1$ if and only
+if $l\in c$: for $l=x$ this is the choice of $a$, and for $l=x'$ we have $\pi(e_c(x)')=1-b$. As $\pi$
+preserves meets, $\pi(d(e_c))=1$ if and only if $d\subseteq c$. If $d\subseteq c$, then $c\le d$. If $c\le d$,
+then $\pi(d(e_c))\ge\pi(c(e_c))=1$. This shows (i). By the de Morgan laws and $x''=x$ every term is equal to a
+term in which $'$ is applied to variables only, and by distributivity such a term is a join of meets of
+literals; the constants $0$ and $1$ are the empty join and the empty clause. If $c\le t=\bigvee_id_i$, then
+$\pi(t(e_c))\ge\pi(c(e_c))=1$, so $\pi(d_i(e_c))=1$ for some $i$ because $\pi$ preserves finite joins, and then
+$c\le d_i$ by (i); the two remaining implications are immediate. This shows (ii). For (iii), $\pi(t_j(e_c))=1$ for some $j$ by the same argument, and
+$c\le t_j$ by (ii). For (iv), $d'$ is the join of the clauses $\{l^*\}$, where $l$ ranges over $d$ and $l^*$
+is the opposite of $l$; by (ii) and (i), $c\le d'$ if and only if $l^*\in c$ for some $l\in d$.
+\end{proof}
+
+\subsection{The three kinds of term functions}
+
+A point $e\in\D^X$ is \emph{Boolean} if all its values are $0$ or $1$. Term functions map Boolean points to
+$0$ or $1$, and substitutions map Boolean points to Boolean points, because $\two$ is a subalgebra of $\D$.
+
+\begin{lemma}\label{lem:kinds}
+Let $t\in F(X)$.
+\begin{enumerate}
+\item[(i)] If $t$ has both values $0$ and $1$ at Boolean points, then every term function is an instance of
+$t$.
+\item[(ii)] $t$ has the value $0$ at all Boolean points if and only if $t$ is a join of finitely many closed clauses.
+\item[(iii)] $t$ has the value $1$ at all Boolean points if and only if $t'$ is a join of finitely many closed clauses.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $t(q^0)=0$ and $t(q^1)=1$ with $q^0,q^1$ Boolean. Let $h(x)$ be the constant $q^0(x)$ if
+$q^0(x)=q^1(x)$, the variable $z$ if $q^0(x)=0$ and $q^1(x)=1$, and $z'$ otherwise. Then $r=t\circ h\in F(\{z\})$
+satisfies $r(0)=0$ and $r(1)=1$. By Lemma~\ref{lem:prime}(ii) the term functions in one variable are joins of the clauses $\emptyset$,
+$\{z\}$, $\{z'\}$, $\{z,z'\}$, so they are $0$, $1$, $z$, $z'$, $z\wedge z'$ and $z\vee z'$, and only $z$ has
+these two values. So $z$ is an instance of $t$, and every term function is an instance of $z$.
+
+(ii) A closed clause has the value $0$ at every Boolean point. Conversely write $t$ as a join of clauses
+$d_i$. If some $d_i$ is not closed, the Boolean point with $x\mapsto1$ for $x\in d_i$ and $x\mapsto0$ otherwise
+gives $d_i$, and hence $t$, the value $1$. Part~(iii) follows from (ii), since $t(e)=1$ if and only if $t'(e)=0$.
+\end{proof}
+
+\begin{definition}\label{def:kind}
+A term function is \emph{of kind $0$} if it has the value $0$ at all Boolean points, and \emph{of kind $1$}
+if it has the value $1$ at all Boolean points. A \emph{presentation} of a term function $t$ of kind $0$ over $X$
+is a finite set $C$ of closed clauses over $X$ with $t=\bigvee C$.
+\end{definition}
+
+For example, $x\wedge x'$ is of kind $0$ with the presentation $\{\{x,x'\}\}$, the constant $0$ is of kind $0$ with the empty presentation, and
+$x\vee x'$ is of kind $1$. An instance of a term function of kind $0$ is of kind $0$. The map $t\mapsto t'$ exchanges the two kinds, and $t$ is an instance of $s$ if and only if $t'$ is an instance of
+$s'$. So it suffices to describe the instance relation between term functions of kind $0$.
+
+\subsection{The graph of incompatibility}
+
+\begin{definition}\label{def:graphs}
+A \emph{graph} is a finite set $V$, possibly empty, with a symmetric irreflexive relation on $V$, the
+adjacency. A \emph{homomorphism} of graphs is a map of the vertices which sends adjacent vertices to adjacent
+vertices; we write $G\to H$ if there is a homomorphism from $G$ to $H$. Graphs $G$, $H$ are \emph{homomorphically equivalent} if $G\to H$ and $H\to G$. The set $\G$ of the
+classes of this equivalence relation is partially ordered by $[G]\le[H]$ if and only if $G\to H$. We write $K_k$ for the complete graph with $k$ vertices, in which any two different vertices are adjacent. The \emph{graph of incompatibility} $\Inc(C)$ of a finite set $C$ of closed clauses has the vertex set $C$, and two
+clauses are adjacent if they are incompatible.
+\end{definition}
+
+The graph $\Inc(C)$ has no loops because closed clauses are compatible with themselves. For example, the presentation
+$\{\{x,x'\},\{y,y'\}\}$ of $(x\wedge x')\vee(y\wedge y')$ has the complete graph $K_2$, the presentation
+$\{\{x,x'\}\}$ of $x\wedge x'$ has the graph $K_1$, and the empty presentation of $0$ has the empty graph. The
+least element of $\G$ is the class of the empty graph, the next one is the class of $K_1$, which consists of the nonempty graphs without edges, and every
+graph with an edge satisfies $K_2\to G$.
+
+\begin{theorem}\label{thm:hom}
+Let $t$ and $s$ be term functions of kind $0$ with presentations $C$ and $E$. Then $t$ is an instance of $s$
+if and only if there is a homomorphism of graphs $\Inc(C)\to\Inc(E)$.
+\end{theorem}
+
+The proof has two steps. If $t=s\circ h$, the join-primeness of clauses assigns to every clause of $C$ a
+clause of $E$, and Lemma~\ref{lem:prime}(iv) shows that this assignment is a homomorphism. Conversely a
+homomorphism $\varphi$ defines a substitution in which a variable $y$ becomes the join of the clauses $c$
+with $y\in\varphi(c)$; the difficulty is the value of a negated variable, and this is where the
+homomorphism property is used.
+
+\begin{proof}
+Let $X$ and $Y$ be the sets of variables of $t$ and $s$.
+
+Suppose $t=s\circ h$ for a substitution $h$ from $Y$ to $X$. Then $t=\bigvee_{d\in E}d\circ h$. For $c\in C$
+we have $c\le t$, so by Lemma~\ref{lem:prime}(iii) there is $\varphi(c)\in E$ with $c\le\varphi(c)\circ h$.
+Let $c_1,c_2\in C$ be such that $d_1=\varphi(c_1)$ and $d_2=\varphi(c_2)$ are equal or compatible. Then
+$d_1\le d_2'$ in $F(Y)$ by Lemma~\ref{lem:prime}(iv), also when $d_1=d_2$, since closed clauses are compatible
+with themselves. As $r\mapsto r\circ h$ is a homomorphism,
+$c_1\le d_1\circ h\le(d_2\circ h)'\le c_2'$, so $c_1$ and $c_2$ are compatible. Hence $\varphi$ maps
+incompatible clauses to different and incompatible clauses: it is a homomorphism $\Inc(C)\to\Inc(E)$.
+
+Conversely let $\varphi\colon\Inc(C)\to\Inc(E)$ be a homomorphism. For a literal $l$ over $Y$ let
+$A(l)=\{c\in C: l\in\varphi(c)\}$. Define the substitution $h$ by
+\[
+h(y)=\bigvee A(y)\qquad(y\in Y).
+\]
+We claim that $c\le l\circ h$ for every literal $l$ over $Y$ and every $c\in A(l)$. For $l=y$ this holds by
+the definition. Let $l=y'$ and $c\in A(y')$. For every $c_1\in A(y)$ the clauses $\varphi(c_1)$ and
+$\varphi(c)$ are compatible, since the first contains $y$ and the second $y'$. So $c_1$ and $c$ are not adjacent in $\Inc(C)$, because $\varphi$ is a
+homomorphism; that is, they are compatible or equal, and in both cases $c\le c_1'$ by Lemma~\ref{lem:prime}(iv). Hence
+$c\le\bigwedge_{c_1\in A(y)}c_1'=h(y)'$.
+
+Let $c\in C$. Then $c\in A(l)$ for all $l\in\varphi(c)$, so $c\le\varphi(c)\circ h\le s\circ h$ by the claim.
+Hence $t\le s\circ h$. Let $d\in E$. It is closed, so it contains a variable $y$, and
+$d\circ h\le h(y)=\bigvee A(y)\le t$. Hence $s\circ h\le t$.
+\end{proof}
+
+In particular the graphs of two presentations of the same term function are homomorphically equivalent.
+
+\begin{proposition}\label{prop:all}
+For every graph $G$ there is a term function of kind $0$ with a presentation whose graph of incompatibility is
+isomorphic to $G$.
+\end{proposition}
+
+\begin{proof}
+Choose a linear order of the vertices. Take a variable $y_\alpha$ for every vertex $\alpha$ and a variable $x_{\alpha\beta}$ for
+every pair $\alpha<\beta$ of vertices which are not adjacent. Let $c_\alpha$ consist of $y_\alpha$, $y_\alpha'$, the
+variables $x_{\alpha\beta}$ for the vertices $\beta>\alpha$ which are not adjacent to $\alpha$, and the negated variables $x_{\beta\alpha}'$
+for the vertices $\beta<\alpha$ which are not adjacent to $\alpha$. The clauses $c_\alpha$ are closed. For $\alpha<\beta$ not adjacent, $c_\alpha$ contains $x_{\alpha\beta}$ and
+$c_\beta$ contains its opposite, so they are compatible. For $\alpha\ne\beta$ adjacent, no variable occurs in both
+clauses, so they are incompatible. The clauses are different, and $\alpha\mapsto c_\alpha$ is an isomorphism from $G$
+onto the graph of incompatibility of $\{c_\alpha\}$.
+\end{proof}
+
+Figure~\ref{fig:D} shows the clauses for a path with three vertices.
+
+\begin{proof}[Proof of Theorem~B]
+Part~(i) is Lemma~\ref{lem:kinds}(i): if $t$ has both values, then every arrow with codomain $[1]$ belongs to $\gen t$, and this sieve is $\gen x$. Part~(ii) is Lemma~\ref{lem:kinds}(ii), Theorem~\ref{thm:hom} and
+Proposition~\ref{prop:all}, with the definition of adjacency in $\Inc(C)$.
+
+(iii) Every term function has the value $0$ or $1$ at each Boolean point, and there is at least one Boolean
+point. So every term function has both values, or is of kind $0$, or is of kind $1$, and these cases exclude
+each other. Let $\Phi_0$ and $\Phi_1$ be the sets of the $\gen t$ with $t$ of kind $0$ and of kind $1$. As
+instances of term functions of kind $0$ are of kind $0$, and likewise for kind $1$, these sets are well defined,
+disjoint up-sets of $\PhiM$, no element of one is comparable with an element of the other, and neither contains $\gen x$. The map
+$\gen t\mapsto\gen{t'}$ is an isomorphism $\Phi_0\to\Phi_1$ by the remark after Definition~\ref{def:kind}. For
+$\gen t\in\Phi_0$ choose a presentation $C$ of $t$. By Theorem~\ref{thm:hom}, the class of $\Inc(C)$ in $\G$
+depends only on $\gen t$, and $\gen t\subseteq\gen s$ if and only if $[\Inc(C)]\le[\Inc(E)]$ for a presentation $E$ of $s$. So
+$\gen t\mapsto[\Inc(C)]$ is an isomorphism from $\Phi_0$, ordered by inclusion, onto its range in $\G$, which
+is $\G$ by Proposition~\ref{prop:all}. The order of the frame is the reverse inclusion.
+\end{proof}
+
+For $\gen t\in\Phi_0$ we call a graph in the class which corresponds to $\gen t$ a \emph{graph of} $\gen t$.
+So $\gen s\le\gen t$ in the frame if and only if a graph of $\gen t$ has a homomorphism to a graph of
+$\gen s$. The greatest element $\gen0$ of $\Phi_0$ has the empty graph, the element $\gen{x\wedge x'}$ has the
+graph $K_1$, and $\gen{(x_1\wedge x_1')\vee\dots\vee(x_k\wedge x_k')}$ has the complete graph $K_k$.
+
+\begin{remark}\label{rem:kleene}
+In $\three$ every closed clause has the values $0$ and $u$ only, so $c\le d'$ holds for all closed clauses
+$c$, $d$; this is the identity $x\wedge x'\le y\vee y'$ of Kleene algebras. In $\D$ it holds only for
+compatible clauses. This is the reason why $\Phi^K_1$ has two elements with the single point $0$ and
+$\PhiM$ has infinitely many.
+\end{remark}
+
+\section{The logic of the frame of the interval}\label{sec:logic}
+
+In this section we prove Theorem~C and complete the proof of Theorem~A. Throughout, $\Phi_0$ and $\Phi_1$ are
+the up-sets of $\PhiM$ of Theorem~B(iii), and $\gen x$ is the root of $\PhiM$.
+
+\subsection{P-morphisms onto finite frames}
+
+\begin{proposition}\label{prop:Nk}
+For every $k\ge1$ the frame $N_k$ is a p-morphic image of $\PhiM$. Hence $\chi_{N_k}\notin\Lg(\PhiM)$ and
+$\chi_{N_k}\notin L_M$.
+\end{proposition}
+
+\begin{proof}
+For $\tau\in\Phi_0$ let $j(\tau)$ be the largest $j\le k$ such that $K_j\to G$ for a graph $G$ of $\tau$, where
+$K_0$ is the empty graph. Define $g\colon\PhiM\to N_k$ by $g(\gen x)=\rho$, $g(\tau)=\omega$ for
+$\tau\in\Phi_1$, and for $\tau\in\Phi_0$ by $g(\tau)=\zeta$ if $j(\tau)=0$ and $g(\tau)=\eta_{k+1-j(\tau)}$
+otherwise. If $\tau\le\tau'$ in $\Phi_0$, then a graph of $\tau'$ has a homomorphism to a graph of $\tau$, so
+$j(\tau')\le j(\tau)$ and $g(\tau)\le g(\tau')$; hence $g$ is monotone. For the lifting, the root is below elements with all values, since for $1\le j\le k$ the
+element of $\Phi_0$ with the graph $K_j$ has the value $\eta_{k+1-j}$. Let $\tau\in\Phi_0$ and $j\le j(\tau)$. The element
+$\tau'$ of $\Phi_0$ with the graph $K_j$ satisfies $\tau'\ge\tau$ and $j(\tau')=j$, because $K_i\to K_j$ only
+for $i\le j$. So $g(\up\tau)=\up g(\tau)$. The elements of $\Phi_1$ are mapped to a maximal element. Thus $g$
+is a surjective p-morphism, and the rest follows from Fact~\ref{fact:jan} and Proposition~\ref{prop:frames}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+The inclusions are Corollary~\ref{cor:incl}. By Propositions~\ref{prop:kleene} and~\ref{prop:Nk},
+$\chi_{N_2}\in L_K\setminus L_M$, and by Proposition~\ref{prop:kleene}, $\chi_N\in\ML\setminus L_K$.
+\end{proof}
+
+For Theorem~C we need more maps. A graph is \emph{connected} if it is nonempty and is not the disjoint union
+of two nonempty graphs without edges between them; a homomorphism from a connected graph to a disjoint union of graphs maps it into one of
+them.
+
+\begin{lemma}\label{lem:anti}
+For every $k\ge1$ there are connected graphs $A_1,\dots,A_k$ such that $A_i\to A_j$ holds only for $i=j$.
+\end{lemma}
+
+\begin{proof}
+The chromatic number $\chi(G)$ of a nonempty graph is the least $c$ with $G\to K_c$; so $G\to H$ implies
+$\chi(G)\le\chi(H)$, and $\chi(G)$ is the largest chromatic number of a connected component of $G$. A graph with $\chi(G)\ge3$ contains a cycle of odd length, since a graph without such cycles has a homomorphism to $K_2$. By a theorem of
+Erd\H{o}s~\cite{Erd}, for all $c$ and $g$ there is a graph with chromatic number greater than $c$ in which
+every cycle has more than $g$ vertices. We construct the graphs $A_i$ inductively, with $\chi(A_i)\ge3$. Let $A_1=K_3$. If $A_1,\dots,A_i$ are constructed, let
+$c$ be the largest of their chromatic numbers and $g$ the largest of their numbers of vertices, take a
+graph $H$ as in the theorem of Erd\H{o}s, and let $A_{i+1}$ be a connected component of $H$ with $\chi(A_{i+1})=\chi(H)$.
+Then $A_{i+1}\not\to A_j$ for $j\le i$, because $\chi(A_{i+1})>\chi(A_j)$. Suppose $A_j\to A_{i+1}$ for some
+$j\le i$. The graph $A_j$ contains a cycle of odd length at most $g$, and its image is a closed walk of the same
+length in $A_{i+1}$. A closed walk of odd length which is shortest among the closed walks of odd length in the graph does not pass
+twice through a vertex, as otherwise it would split into two closed walks, one of them of odd length; so $A_{i+1}$
+has a cycle with at most $g$ vertices, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:cube}
+\begin{enumerate}
+\item[(i)] For every $k\ge0$ the frame $B_k$ is a p-morphic image of $\Phi_0$.
+\item[(ii)] Every bounded frame is a p-morphic image of $B_k$ for all sufficiently large $k$.
+\end{enumerate}
+\end{lemma}
+
+Part~(ii) is known in substance: the logic $\mathsf{KC}$ of the weak law of excluded middle is the logic of the bounded frames and also the logic of the frames $B_k$
+(see~\cite[Section~3]{XiG}, where the second statement is attributed to Maksimova, Skvortsov and Shehtman), and with Fact~\ref{fact:jan} this gives~(ii). We include a direct proof.
+
+\begin{proof}
+(i) Let $A_1,\dots,A_k$ be as in Lemma~\ref{lem:anti}. For $\tau\in\Phi_0$ with a graph $G$ let
+$g(\tau)=\{i\le k: A_i\to G\}$; this does not depend on the choice of $G$. If $\tau\le\tau'$, then a graph of $\tau'$ has a homomorphism to $G$,
+so $g(\tau')\subseteq g(\tau)$, that is, $g(\tau)\le g(\tau')$ in $B_k$. Let $I\subseteq g(\tau)$, and let
+$H$ be the disjoint union of the graphs $A_i$, $i\in I$. Then $H\to G$, so the element $\tau'$ of $\Phi_0$ with
+the graph $H$ satisfies $\tau'\ge\tau$. For $j\le k$, a homomorphism $A_j\to H$ maps $A_j$ into one of the graphs
+$A_i$, $i\in I$, because $A_j$ is connected, and then $j=i$. So $g(\tau')=I$, and $g$ is a p-morphism. It is
+surjective, since the element whose graph is the disjoint union of all $A_i$ has the value $\{1,\dots,k\}$, the root of $B_k$.
+
+(ii) For $k'\ge k$ the map $I\mapsto I\cap\{1,\dots,k\}$ is a surjective p-morphism $B_{k'}\to B_k$; so it suffices to
+find one $k$. First let $L$ be a finite lattice with the elements $a_1,\dots,a_k$. The map
+$g\colon B_k\to L$, $g(I)=\bigvee\{a_i:i\notin I\}$, is monotone, and $g(\{1,\dots,k\})$ is the least element
+of $L$. If $g(I)\le a_j$, then $I\setminus\{j\}\ge I$ in $B_k$ and $g(I\setminus\{j\})=g(I)\vee a_j=a_j$. So $g$ is a surjective
+p-morphism.
+
+Now let $L$ be a bounded frame with the least element $o$ and the greatest element $e$; we may assume $o\ne e$. Let $T$ be the set of the
+sequences $(x_0,\dots,x_r)$, $r\ge0$, with $o=x_0<x_1<\dots<x_r$ in $L\setminus\{e\}$, together with a
+further element $\top$. Order $T$ by $s\le s'$ if $s$ is an initial segment of $s'$, and $s\le\top$ for all $s$. This is a finite
+lattice: the meet of two sequences is their longest common initial segment, and their join is the longer one if one is an initial segment of the other and
+$\top$ otherwise. The map $T\to L$ which sends a sequence to its last term and $\top$ to $e$ is monotone and surjective. It has
+the lifting property: if $s$ has the last term $x$ and $x\le y$, then $y$ is the value of $\top$ if $y=e$, of $s$ if
+$y=x$, and of the sequence $s$ extended by $y$ otherwise. So $L$ is a p-morphic image of the lattice $T$, and
+of $B_k$ for $k=|T|$.
+\end{proof}
+
+\begin{theorem}\label{thm:images}
+For a finite frame $G$ the following are equivalent.
+\begin{enumerate}
+\item[(a)] $G$ is a p-morphic image of $\up\sigma$ for some $\sigma\in\PhiM$.
+\item[(b)] $G$ is bounded, or $G$ is isomorphic to $L_1\fk L_2$ for bounded frames $L_1$, $L_2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(b) implies (a). Let $L$ be bounded. By Lemma~\ref{lem:cube} there is a surjective p-morphism
+$g\colon\Phi_0\to L$. Choose $\sigma\in\Phi_0$ such that $g(\sigma)$ is the least element of $L$; then $g$ maps $\up\sigma$
+onto $L$. Now let $g_1\colon\Phi_0\to L_1$ and $g_2\colon\Phi_1\to L_2$ be surjective p-morphisms; for $\Phi_1$
+we use the isomorphism of Theorem~B(iii). The map $\PhiM\to L_1\fk L_2$ which extends $g_1$ and $g_2$ and maps
+$\gen x$ to the root is monotone and surjective, and it is a p-morphism because $\Phi_0$ and $\Phi_1$ are
+up-sets.
+
+(a) implies (b). Let $g\colon\up\sigma\to G$ be a surjective p-morphism. We use two properties of $\Phi_0$,
+which $\Phi_1$ shares: it has a greatest element, and any two elements $\gen t,\gen s\in\Phi_0$ have a lower
+bound in $\Phi_0$. For the second one we may assume that $t$ and $s$ have no common variable; then $t$ is an instance of
+$t\vee s$, by the substitution which is the identity on the variables of $t$ and maps those of $s$ to $0$,
+and likewise $s$.
+
+If $\sigma\in\Phi_0$, then $G=g(\up\sigma)$ has the least element $g(\sigma)$ and the greatest element
+$g(\gen0)$. The case $\sigma\in\Phi_1$ is the same. Let $\sigma=\gen x$, and let $\rho=g(\gen x)$, $G_0=g(\Phi_0)$ and $G_1=g(\Phi_1)$. These are up-sets
+of $G$, by the lifting property, and $G=\{\rho\}\cup G_0\cup G_1$. The set $G_0$ has the greatest element $e_0=g(\gen0)$, and
+any two of its elements have a lower bound in $G_0$, the value of a lower bound of two preimages; as $G_0$ is
+finite, it has a least element. So $G_0$ and likewise $G_1$, with the greatest element $e_1=g(\gen1)$, are bounded frames. The elements $e_0$ and $e_1$ are maximal in $G$, as values of maximal elements.
+If $e_0=e_1$, then $G$ is bounded. Let $e_0\ne e_1$, and suppose that $y\le y'$ with $y\in G_0$ and $y'\in G_1$, or with $y\in G_1$ and $y'\in G_0$. Then $y'\in G_0\cap G_1$, as these are
+up-sets, so $y'\le e_0$ and $y'\le e_1$. Let $y'=g(\tau)$ with $\tau\in\Phi_0$. By the lifting property there
+is $\tau'\ge\tau$ with $g(\tau')=e_1$; as $\tau'\le\gen0$, we get $e_1\le e_0$ and $e_1=e_0$, a
+contradiction. So $G_0$ and $G_1$ are disjoint, and no element of one is comparable with an element of the
+other. Finally $\rho\notin G_0\cup G_1$, since $\rho$ is below all elements. Hence $G$ is isomorphic to
+$G_0\fk G_1$.
+\end{proof}
+
+\subsection{Completeness}
+
+We use Kripke models \cite[Section~2.2]{CZ}. A \emph{model} on a frame $F$ is an assignment $v$ of up-sets of
+$F$ to the variables. The relation $x\Vdash\varphi$, for $x\in F$ and a formula $\varphi$, is defined by:
+$x\Vdash p$ if $x\in v(p)$; $x\not\Vdash\bot$; the usual clauses for $\wedge$ and $\vee$; and $x\Vdash\psi\to\chi$
+if every $y\ge x$ with $y\Vdash\psi$ satisfies $y\Vdash\chi$. The set $\{x:x\Vdash\varphi\}$ is the value of
+$\varphi$ in $\Up(F)$ under $v$. So it is an up-set, and $\varphi\in\Lg(F)$ if and only if $x\Vdash\varphi$
+for all models on $F$ and all $x\in F$.
+
+\begin{theorem}\label{thm:complete}
+For a formula $\varphi$ the following are equivalent.
+\begin{enumerate}
+\item[(a)] $\varphi\in\Lg(\PhiM)$.
+\item[(b)] $\varphi\in\Lg(L_1\fk L_2)$ for all bounded frames $L_1$, $L_2$.
+\item[(c)] $\varphi\in\Lg(B_k\fk B_k)$ for all $k\ge0$.
+\end{enumerate}
+Moreover there is a computable function $\beta$ such that a formula $\varphi\notin\Lg(\PhiM)$ is not valid in some frame
+$L_1\fk L_2$ with at most $\beta(\varphi)$ elements. Hence $\Lg(\PhiM)$ is decidable.
+\end{theorem}
+
+\begin{proof}
+(a) implies (b) by Theorem~\ref{thm:images} and Fact~\ref{fact:pm}, and (b) implies (c). If (c) holds and
+$L_1$, $L_2$ are bounded, then by Lemma~\ref{lem:cube}(ii) there are $k$ and surjective p-morphisms $B_k\to L_1$ and
+$B_k\to L_2$; they define a surjective p-morphism $B_k\fk B_k\to L_1\fk L_2$, and (b) follows by Fact~\ref{fact:pm}. It remains to show that
+(b) implies (a), with the bound.
+
+Let $\varphi\notin\Lg(\PhiM)$. Then there are a model on $\PhiM$ and an element at which $\varphi$ does not hold; as
+the set of the elements at which $\varphi$ holds is an up-set, $\gen x\not\Vdash\varphi$. Let $\Sigma$ be the
+set of the subformulas of $\varphi$, and for $y\in\PhiM$ let $\Sigma(y)=\{\theta\in\Sigma:y\Vdash\theta\}$; so
+$\Sigma(y)\subseteq\Sigma(y')$ for $y\le y'$. For every $y$ and every implication
+$\psi\to\chi$ in $\Sigma\setminus\Sigma(y)$ we choose a \emph{witness}: an element $w\ge y$ with $w\Vdash\psi$ and
+$w\not\Vdash\chi$, where we take $w=y$ if $y\Vdash\psi$. If $w\ne y$, then $\psi\in\Sigma(w)\setminus\Sigma(y)$. Call a subset of $\PhiM$ \emph{saturated} if it contains the
+chosen witnesses of its elements. Every finite set $R$ is contained in a finite saturated set which is contained in
+$\bigcup_{y\in R}\up y$: add witnesses repeatedly; along a sequence of
+elements in which each is a witness of the preceding one and different from it, the sets $\Sigma(y)$ increase strictly, so such a sequence has at most
+$|\Sigma|+1$ terms, and every element has at most $|\Sigma|$ witnesses.
+
+Let $R$ be the set of the witnesses of $\gen x$ which are different from $\gen x$. For $i\in\{0,1\}$ let $b_i\in\Phi_i$ be a
+lower bound of $R\cap\Phi_i$ in $\Phi_i$, which exists by the property of $\Phi_i$ used in the proof of
+Theorem~\ref{thm:images}, and let $S_i$ be a finite saturated set which contains $R\cap\Phi_i$, $b_i$ and the greatest element of $\Phi_i$, and is
+contained in $\up b_i$. Let $S=\{\gen x\}\cup S_0\cup S_1$ with the order of $\PhiM$. Then $S_i$ is a bounded frame with the
+least element $b_i$, and $S$ is isomorphic to $S_0\fk S_1$. The set $S$ is saturated. Consider the model on $S$ which assigns $v(p)\cap S$ to $p$, with the relation $\Vdash_S$.
+We show by induction on $\theta\in\Sigma$ that $y\Vdash_S\theta$ if and only if $y\Vdash\theta$, for all $y\in S$. This is
+immediate for variables, $\bot$, $\wedge$ and $\vee$. Let $\theta=\psi\to\chi$. If $y\not\Vdash\theta$, the
+witness $w\in S$ satisfies $w\ge y$, $w\Vdash_S\psi$ and $w\not\Vdash_S\chi$ by the induction hypothesis, so $y\not\Vdash_S\theta$.
+If $y\Vdash\theta$, then every $y'\ge y$ in $S$ with $y'\Vdash_S\psi$ satisfies $y'\Vdash\psi$, hence
+$y'\Vdash\chi$ and $y'\Vdash_S\chi$. So $\gen x\not\Vdash_S\varphi$, and $\varphi\notin\Lg(S_0\fk S_1)$.
+
+The number of elements of $S$ is bounded by a computable function $\beta$ of $|\Sigma|$, by the count above: we can take
+$\beta(\varphi)=1+2(|\Sigma|+2)(1+|\Sigma|+\dots+|\Sigma|^{|\Sigma|})$. To decide whether $\varphi\in\Lg(\PhiM)$, check the validity of $\varphi$ in the finitely many frames
+$L_1\fk L_2$ with at most $\beta(\varphi)$ elements, up to isomorphism; each of them has finitely many models for the variables of $\varphi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C]
+Part~(i) is Theorem~\ref{thm:images}, and part~(ii) is Theorem~\ref{thm:complete}.
+\end{proof}
+
+\begin{remark}\label{rem:ML}
+The Medvedev frame $M_3$ has three maximal elements. If $f$ is a surjective p-morphism from a finite frame onto $M_3$, then every maximal element of $M_3$ is the value of a maximal element; so $M_3$ is not a p-morphic image of an up-set of a frame
+$L_1\fk L_2$ or of a bounded frame, which have at most two maximal elements, and $\chi_{M_3}\in\Lg(\PhiM)$ and $\chi_{M_3}\in\Lg(W)$ by Theorem~\ref{thm:images} and Fact~\ref{fact:jan}. On the other hand
+$\chi_{M_3}\notin\Lg(M_3)$, so $\chi_{M_3}\notin\ML$. Hence $\Lg(\PhiM)$ is not contained in $\ML$, and by
+Theorem~A the inclusions $L_M\subseteq\Lg(\PhiM)$ and $L_K\subseteq\Lg(W)$ are proper. As $\chi_{M_3}\notin L_K$ and $\chi_{N_2}\in L_K\setminus\Lg(\PhiM)$, the logics $L_K$ and $\Lg(\PhiM)$ are incomparable; and $\ML$ is incomparable with $\Lg(W)$ and with $\Lg(\PhiM)$, since $\chi_N\in\ML$ is in neither of them by Propositions~\ref{prop:kleene} and~\ref{prop:Nk}. Moreover
+$\Lg(\PhiM)\subseteq\Lg(W)$ by Theorem~\ref{thm:images}, and this inclusion is proper: $\chi_{N_2}\notin\Lg(\PhiM)$ by Proposition~\ref{prop:Nk}, and $\chi_{N_2}\in\Lg(W)$, since
+$N_2$ has five elements and is not isomorphic to $W$, and a bijective p-morphism between finite frames is an isomorphism.
+\end{remark}
+
+\section{Questions}\label{sec:q}
+
+Theorems~B and~C concern the interval. For $n\ge2$ the elements of $\Phi^M_n$ and $\Phi^K_n$ are $n$-tuples of
+terms up to substitutions in both directions, and a substitution acts on all terms of a tuple at once. The description of the interval does not yet give a description of these frames.
+
+\begin{question}
+Describe the frames $\Phi^K_n$ and $\Phi^M_n$ for $n\ge2$. Is $\Phi^K_n$ finite?
+\end{question}
+
+\begin{question}
+Are $L_K$ and $L_M$ decidable? Are they logics of classes of finite frames?
+\end{question}
+
+By Proposition~\ref{prop:kleene} and its proof, a finite rooted frame $G$ with $\chi_G\notin L_K$ has the following property: if an element of $G$ is
+below two different maximal elements $\zeta$ and $\omega$, then it is below an element $\rho$ with $\rho\le\zeta$ and $\rho\le\omega$ such that at most two elements of $\up\rho$
+are not below $\omega$. We do not know whether $L_K$ is the logic of a class of finite frames which is defined by conditions
+of this kind.
+
+\begin{question}
+Is $\Lg(\PhiM)$ finitely axiomatizable?
+\end{question}
+
+\begin{question}
+Is $L_K$ contained in the logic of chequered subsets, or in one of the logics of the cartesian cube categories of~\cite{S}?
+\end{question}
+
+By~\cite[Theorem~8.4]{S} none of these logics is contained in $L_K$.
+
+\begin{thebibliography}{99}
+\bibitem{BCM} M.~Bevilacqua, A.~Cappelletti, V.~Marra, Medvedev logic and combinatorial geometry, abstract of
+a talk at \emph{Logic, Algebra and Truth Degrees (LATD 2025)}, Siena, 2025.
+\bibitem{BC} S.~Bova, L.~M.~Cabrer, Unification and projectivity in De Morgan and Kleene algebras,
+\emph{Order} \textbf{31} (2014), 159--187; arXiv:1401.3576.
+\bibitem{BM} U.~Buchholtz, E.~Morehouse, Varieties of cubical sets, in: \emph{Relational and Algebraic Methods
+in Computer Science (RAMiCS 2017)}, Lecture Notes in Computer Science 10226, Springer, 2017, 77--92;
+arXiv:1701.08189.
+\bibitem{CM} L.~M.~Cabrer, G.~Metcalfe, Admissibility via natural dualities, \emph{Journal of Pure and Applied
+Algebra} \textbf{219} (2015), 4229--4253; arXiv:1501.06141.
+\bibitem{CZ} A.~Chagrov, M.~Zakharyaschev, \emph{Modal Logic}, Oxford Logic Guides 35, Clarendon Press,
+Oxford, 1997.
+\bibitem{CCHM} C.~Cohen, T.~Coquand, S.~Huber, A.~M\"ortberg, Cubical type theory: a constructive
+interpretation of the univalence axiom, in: \emph{21st International Conference on Types for Proofs and
+Programs (TYPES 2015)}, LIPIcs 69, Schloss Dagstuhl, 2018, 5:1--5:34.
+\bibitem{Erd} P.~Erd\H{o}s, Graph theory and probability, \emph{Canadian Journal of Mathematics} \textbf{11}
+(1959), 34--38.
+\bibitem{FU} T.~Flaminio, S.~Ugolini, Generalization of terms via universal algebra, arXiv:2502.18259v3, 2026.
+\bibitem{Gh} S.~Ghilardi, Incompleteness results in Kripke semantics, \emph{Journal of Symbolic Logic}
+\textbf{56} (1991), 517--538.
+\bibitem{HN} P.~Hell, J.~Ne\v{s}et\v{r}il, \emph{Graphs and Homomorphisms}, Oxford Lecture Series in
+Mathematics and its Applications 28, Oxford University Press, Oxford, 2004.
+\bibitem{Kal} J.~A.~Kalman, Lattices with involution, \emph{Transactions of the American Mathematical
+Society} \textbf{87} (1958), 485--491.
+\bibitem{Pr} A.~P\v{r}enosil, The lattice of super-Belnap logics, \emph{Review of Symbolic Logic} \textbf{16}
+(2023), 114--163; arXiv:2111.09818.
+\bibitem{S2} R.~Shibusawa, Intermediate logics of intervals in the homomorphism order of finite graphs,
+preprint, 2026, doi:10.5281/zenodo.25629616.
+\bibitem{S} R.~Shibusawa, Intermediate logics of toposes of cubical sets, preprint, 2026,
+doi:10.5281/zenodo.25735456.
+\bibitem{XiG} H.~Xiao, Non-finite axiomatizability of generalized Medvedev logics, arXiv:2606.31893, 2026.
+\end{thebibliography}
+\end{document}
