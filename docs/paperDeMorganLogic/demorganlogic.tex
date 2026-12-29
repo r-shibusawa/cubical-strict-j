@@ -250,9 +250,9 @@ and the logic is that of its up-sets. The two logics are not related in an obvio
 Section~\ref{sec:prel} recalls frames, Jankov formulas and the logic of a presheaf topos, and defines the
 categories. Section~\ref{sec:incl} proves the inclusions of Theorem~A, and Section~\ref{sec:kleene} proves
 $\chi_{N_2}\in L_K$. Section~\ref{sec:int} proves Theorem~B, and Section~\ref{sec:logic} proves Theorem~C and
-completes the proof of Theorem~A. Section~\ref{sec:q} states open questions. The monotonicity of Kleene terms (Lemma~\ref{lem:info}) and the
+completes the proof of Theorem~A. Section~\ref{sec:q} shows that the frames $\Phi^K_n$ are infinite for $n\ge2$ and states open questions. The monotonicity of Kleene terms (Lemma~\ref{lem:info}) and the
 two implications of Lemma~\ref{lem:prime} which conclude from the value of a term at the point of a clause, namely the implication from the third to the first condition in part~(ii) and part~(iii), have also been formalized in Lean~4 (version
-4.31.0; the command \texttt{\#print axioms} reports no axioms), in the files \texttt{Kleene.lean} (theorem \texttt{eval\_mono}) and \texttt{DeMorgan.lean} (theorems \texttt{clause\_below\_fst}, \texttt{clause\_below\_snd} and \texttt{join\_prime}) of the directory \texttt{FormalizedMathematics/Logic/CubicalLogic} of the repository \url{https://github.com/r-shibusawa/cubical-strict-j}, release \texttt{v1.53.0}. The normal form of terms is not formalized.
+4.31.0; the command \texttt{\#print axioms} reports no axioms), in the files \texttt{Kleene.lean} (theorem \texttt{eval\_mono}) and \texttt{DeMorgan.lean} (theorems \texttt{clause\_below\_fst}, \texttt{clause\_below\_snd} and \texttt{join\_prime}) of the directory \texttt{FormalizedMathematics/Logic/CubicalLogic} of the repository \url{https://github.com/r-shibusawa/cubical-strict-j}, release \texttt{v1.53.1}. The normal form of terms is not formalized.
 
 \section{Preliminaries}\label{sec:prel}
 
@@ -972,13 +972,107 @@ $\Lg(\PhiM)\subseteq\Lg(W)$ by Theorem~\ref{thm:images}, and this inclusion is p
 $N_2$ has five elements and is not isomorphic to $W$, and a bijective p-morphism between finite frames is an isomorphism.
 \end{remark}
 
-\section{Questions}\label{sec:q}
+\section{Higher cubes and questions}\label{sec:q}
 
 Theorems~B and~C concern the interval. For $n\ge2$ the elements of $\Phi^M_n$ and $\Phi^K_n$ are $n$-tuples of
 terms up to substitutions in both directions, and a substitution acts on all terms of a tuple at once. The description of the interval does not yet give a description of these frames.
+For Kleene algebras the frame of the interval is finite. We show that this is not so for the higher cubes. The unification type of Kleene algebras is nullary by a result of Bova and Cabrer~\cite{BC}, and the unifiers of a unification problem in $n$
+variables form a sieve on $[n]$, so their result implies that $\Phi^K_n$ is infinite for some $n$; the proposition below gives
+this for all $n\ge2$ by a direct argument.
+
+\begin{lemma}\label{lem:char}
+Let $f\colon\three^m\to\three$ be a map which is monotone for $\sqsubseteq$ and maps $\two^m$ to $\two$. Then
+$f$ is a term function.
+\end{lemma}
+
+\begin{proof}
+For $p\in\three^m$ let $c_p$ be the meet of the variables $x_i$ with $p_i=1$ and of the terms $x_i'$ with
+$p_i=0$ (the constant $1$ if there are none), and let $d_p$ be the meet of $c_p$ and of the terms
+$x_i\wedge x_i'$ for all $i$ with $p_i=u$. Let $g$ be the join of the terms $c_p$ for all $p$ with $f(p)=1$
+and of the terms $d_p$ for all $p$ with $f(p)=u$ (the constant $0$ if there are none). We show that $g(q)=f(q)$ for all $q\in\three^m$.
+
+We first compute the values of these terms. A literal $x_i$ or $x_i'$ of $c_p$ has at $q$ the value $1$ if $q_i=p_i$,
+the value $u$ if $q_i=u$, and the value $0$ if $q_i$ is the element of $\two$ different from $p_i$. Hence
+$c_p(q)=1$ if and only if $p\sqsubseteq q$, and $c_p(q)\ne0$ if and only if there is no $i$ such that $p_i$ and $q_i$
+are different elements of $\two$; in the second case the element $r$ with $r_i=q_i$ if $q_i\ne u$ and
+$r_i=p_i$ otherwise satisfies $p\sqsubseteq r$ and $q\sqsubseteq r$. The term $x_i\wedge x_i'$ has the value
+$u$ at $q$ if $q_i=u$ and the value $0$ otherwise. Hence, if $p\notin\two^m$, then $d_p(q)\le u$, and $d_p(q)=u$ if and only if
+$q_i=u$ for all $i$ with $p_i=u$ and $c_p(q)\ne0$, that is, if and only if $q\sqsubseteq p$.
+
+Let $f(q)=1$. Then $c_q$ is one of the terms of $g$ and $c_q(q)=1$, so $g(q)=1$.
+Let $f(q)=u$. Then $q\notin\two^m$, the term $d_q$ is one of the terms of $g$, and $d_q(q)=u$, so $g(q)\ge u$. If
+$g(q)=1$, then $c_p(q)=1$ for some $p$ with $f(p)=1$; then $p\sqsubseteq q$, and $f(q)=1$ because $f$ is
+monotone, a contradiction. So $g(q)=u$.
+Let $f(q)=0$. Suppose that $c_p(q)\ne0$ for some $p$ with $f(p)=1$. With $r$ as above, $f(r)=1$ because
+$p\sqsubseteq r$, and $f(r)=0$ because $q\sqsubseteq r$, a contradiction. Suppose that $d_p(q)\ne0$ for some $p$
+with $f(p)=u$. Then $p\notin\two^m$ and $q\sqsubseteq p$, so $f(q)\sqsubseteq f(p)=u$ and $f(q)=u$, a contradiction. So $g(q)=0$.
+\end{proof}
+
+Let $c_0=(0,0)$, $c_1=(0,1)$, $c_2=(1,1)$, $c_3=(1,0)$ be the elements of $\two^2$ in cyclic order, and let
+$e_0=(0,u)$, $e_1=(u,1)$, $e_2=(1,u)$, $e_3=(u,0)$. We read the indices modulo $4$. Then $e_i\sqsubseteq c_i$
+and $e_i\sqsubseteq c_{i+1}$ for all $i$.
+
+\begin{definition}\label{def:w}
+Let $\sigma\colon[m]\to[2]$ be an arrow of $\cK$, a map $\three^m\to\three^2$. A \emph{walk of length $\ell$}
+in $\sigma$ consists of an index $i$, elements $q_0,\dots,q_\ell$ of $\two^m$ and elements $p_1,\dots,p_\ell$
+of $\three^m$ such that $\sigma(q_j)=c_{i+j}$ for $0\le j\le\ell$, and $p_j\sqsubseteq q_{j-1}$,
+$p_j\sqsubseteq q_j$ and $\sigma(p_j)=e_{i+j-1}$ for $1\le j\le\ell$. The \emph{winding length} $w(\sigma)$ is
+the supremum in $\mathbb N\cup\{\infty\}$ of the lengths of the walks in $\sigma$.
+\end{definition}
+
+A walk of length $0$ is an element of $\two^m$, so $w(\sigma)\ge0$. For example, the identity arrow of $[2]$ has the walks
+$c_i,c_{i+1},\dots,c_{i+\ell}$ with $p_j=e_{i+j-1}$ of every length, so its winding length is $\infty$.
+
+\begin{lemma}\label{lem:wmono}
+Let $\sigma\colon[m]\to[2]$ and $\tau\colon[k]\to[2]$ be arrows of $\cK$ with $\gen\sigma\subseteq\gen\tau$.
+Then $w(\sigma)\le w(\tau)$.
+\end{lemma}
+
+\begin{proof}
+There is an arrow $\alpha\colon[m]\to[k]$ with $\sigma=\tau\circ\alpha$. The map $\alpha\colon\three^m\to\three^k$ is
+monotone for $\sqsubseteq$ by Lemma~\ref{lem:info}, and it maps $\two^m$ to $\two^k$ because $\two$ is a subalgebra of $\three$. So if $i$, $(q_j)$, $(p_j)$ is a walk in $\sigma$, then
+$i$, $(\alpha(q_j))$, $(\alpha(p_j))$ is a walk of the same length in $\tau$.
+\end{proof}
+
+\begin{proposition}\label{prop:higher}
+For every $L\ge0$ there is an arrow $\sigma_L\colon[m]\to[2]$ of $\cK$, for some $m$, with $w(\sigma_L)=L$.
+Consequently the frame $\Phi^K_n$ is infinite for every $n\ge2$.
+\end{proposition}
+
+\begin{proof}
+Choose $m$ with $2^m>L$, and choose different elements $q_0,\dots,q_L$ of $\two^m$ such that $q_{j-1}$ and $q_j$ differ in
+exactly one coordinate for $1\le j\le L$. Such a sequence exists, because the graph of the cube $\two^m$ has
+a path through all its vertices: for $m\ge1$ take such a path for the vertices with last coordinate $0$ and continue with the reversed copy with last coordinate $1$. Let $p_j$ be the element of $\three^m$ which has the value $u$ at this coordinate and agrees with
+$q_{j-1}$ and $q_j$ at the others. The elements of $\three^m$ which are different from $p_j$ and above it for
+$\sqsubseteq$ are exactly $q_{j-1}$ and $q_j$. Hence $p_j$ determines the set $\{q_{j-1},q_j\}$, and
+$p_1,\dots,p_L$ are different.
+
+Define $f\colon\three^m\to\three^2$ by $f(q_j)=c_j$, $f(q)=c_0$ for the other elements $q$ of $\two^m$,
+$f(p_j)=e_{j-1}$, and $f(p)=(u,u)$ for the other elements $p$ of $\three^m\setminus\two^m$. The map $f$ sends
+$\two^m$ to $\two^2$. It is monotone: let $p\sqsubseteq p'$ and $p\ne p'$. Then $p\notin\two^m$. If
+$p=p_j$, then $p'$ is $q_{j-1}$ or $q_j$, and $e_{j-1}\sqsubseteq c_{j-1},c_j$. Otherwise
+$f(p)=(u,u)\sqsubseteq f(p')$. By Lemma~\ref{lem:char}, applied to the two components, $f$ is an arrow
+$\sigma_L\colon[m]\to[2]$.
+
+The index $0$ with $(q_j)$ and $(p_j)$ is a walk of length $L$ in $\sigma_L$. Conversely, let $i$, $(q'_j)_{0\le j\le\ell}$,
+$(p'_j)_{1\le j\le\ell}$ be a walk in $\sigma_L$ with $\ell\ge1$. For every $j\ge1$ the elements $q'_{j-1}$ and $q'_j$ have
+different values under $\sigma_L$, so they are different, and $p'_j$, which is below both, is not in
+$\two^m$. Since $\sigma_L(p'_j)=e_{i+j-1}\ne(u,u)$, we have $p'_j=p_{a}$ for some $a=a_j$ with $1\le a\le L$, and
+$\{q'_{j-1},q'_j\}=\{q_{a-1},q_a\}$. The values under $\sigma_L$ are $c_{i+j-1}$ and $c_{i+j}$ on the left and $c_{a-1}$ and $c_a$ on the right. If
+$q'_{j-1}=q_a$ and $q'_j=q_{a-1}$, then $c_{i+j-1}=c_a$ and $c_{i+j}=c_{a-1}$, so $a\equiv i+j-1$ and
+$a-1\equiv i+j$ modulo $4$, which gives $2\equiv0$ modulo $4$, a contradiction. So $q'_{j-1}=q_{a_j-1}$ and $q'_j=q_{a_j}$. For
+$1\le j<\ell$ this gives $q_{a_j}=q'_j=q_{a_{j+1}-1}$, and $a_{j+1}=a_j+1$ because the elements $q_0,\dots,q_L$ are different.
+Hence $a_\ell=a_1+\ell-1$, and $1\le a_1$ and $a_\ell\le L$ give $\ell\le L$. So $w(\sigma_L)=L$.
+
+By Lemma~\ref{lem:wmono}, the sieves $\gen{\sigma_L}$, $L\ge0$, are pairwise
+different elements of $\Phi^K_2$. For $n>2$ and an arrow $\sigma=(s,t)\colon[m]\to[2]$ let
+$\sigma^+=(s,t,0,\dots,0)\colon[m]\to[n]$. If $\sigma^+=\tau^+\circ\alpha$, then $\sigma=\tau\circ\alpha$. So
+$\gen{\sigma^+}=\gen{\tau^+}$ implies $\gen\sigma=\gen\tau$, and the sieves $\gen{\sigma_L^+}$ are pairwise
+different elements of $\Phi^K_n$.
+\end{proof}
 
 \begin{question}
-Describe the frames $\Phi^K_n$ and $\Phi^M_n$ for $n\ge2$. Is $\Phi^K_n$ finite?
+Describe the frames $\Phi^K_n$ and $\Phi^M_n$ for $n\ge2$.
 \end{question}
 
 \begin{question}

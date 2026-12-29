@@ -8,6 +8,7 @@ import FormalizedMathematics.Logic.CubicalLogic.Kleene
 import FormalizedMathematics.Logic.CubicalLogic.Confined
 import FormalizedMathematics.Logic.CubicalLogic.Chains
 import FormalizedMathematics.Logic.CubicalLogic.DeMorgan
+import FormalizedMathematics.Logic.CubicalLogic.Winding
 import FormalizedMathematics.CategoryTheory.Lawvere
 import FormalizedMathematics.Cubical.Interval
 import FormalizedMathematics.Cubical.Syntax
