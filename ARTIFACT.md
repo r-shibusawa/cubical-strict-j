@@ -6,7 +6,7 @@ This repository is the artifact accompanying the paper
 
 - Repository: <https://github.com/r-shibusawa/cubical-strict-j>
 - Current snapshot: release `v1.53.1` (paper 54 revised: the question on the finiteness of the Kleene frames is replaced by a proposition,
-  the frames of the square and of the higher cubes are infinite -- `docs/consolidated/demorganlogic.pdf`), archived at DOI (pending) -- cite this one.
+  the frames of the square and of the higher cubes are infinite -- `docs/consolidated/demorganlogic.pdf`), archived at DOI [10.5281/zenodo.25747160](https://doi.org/10.5281/zenodo.25747160) -- cite this one.
 - Previous: release `v1.53.0` (paper 54: the logics of Kleene and de Morgan cubical sets --
   `docs/consolidated/demorganlogic.pdf`), archived at DOI [10.5281/zenodo.25741507](https://doi.org/10.5281/zenodo.25741507).
 - Previous: release `v1.52.1` (paper 53 revised: the logic of the cartesian cubes with both
