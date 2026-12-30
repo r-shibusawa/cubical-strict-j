@@ -10,6 +10,8 @@ import FormalizedMathematics.Logic.CubicalLogic.Chains
 import FormalizedMathematics.Logic.CubicalLogic.DeMorgan
 import FormalizedMathematics.Logic.CubicalLogic.Winding
 import FormalizedMathematics.CategoryTheory.Lawvere
+import FormalizedMathematics.CategoryTheory.ArrowEquations.Separation
+import FormalizedMathematics.CategoryTheory.ArrowEquations.ProductNormalForm
 import FormalizedMathematics.Cubical.Interval
 import FormalizedMathematics.Cubical.Syntax
 import FormalizedMathematics.Cubical.Semantics
