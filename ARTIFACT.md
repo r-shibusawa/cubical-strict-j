@@ -6,7 +6,7 @@ This repository is the artifact accompanying the paper
 
 - Repository: <https://github.com/r-shibusawa/cubical-strict-j>
 - Current snapshot: release `v1.54.1` (paper 55 revised: an appendix states the two formalized results in mathematical form --
-  `docs/consolidated/arrowvariables.pdf`), archived at DOI (pending) -- cite this one.
+  `docs/consolidated/arrowvariables.pdf`), archived at DOI [10.5281/zenodo.25775390](https://doi.org/10.5281/zenodo.25775390) -- cite this one.
 - Previous: release `v1.54.0` (paper 55: equations with arrow variables in cartesian and cartesian closed categories --
   `docs/consolidated/arrowvariables.pdf`), archived at DOI [10.5281/zenodo.25775101](https://doi.org/10.5281/zenodo.25775101).
 - Previous: release `v1.53.2` (paper 54, second revision: a reference for the known characterization of the term functions
