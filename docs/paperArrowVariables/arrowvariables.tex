@@ -189,9 +189,7 @@ Section~\ref{sec:ccc} proves Theorem~B, and
 Section~\ref{sec:limits} contains the two limits mentioned above, the reading in terms of deductions and a
 question.
 
-A variant of Lemma~\ref{lem:sep} has also been formalized in Lean~4 (version 4.31.0, without external libraries): the labels are natural numbers, and the states are the pairs $(d,b)$ of a natural number $d$, which counts the depth, and a bit $b$, as in the proof but without the bound on $d$ which makes the set of states finite. This is the theorem \texttt{separation} of the file \texttt{Separation.lean} in the directory
-\texttt{FormalizedMathematics/CategoryTheory/ArrowEquations} of the repository
-\url{https://github.com/r-shibusawa/cubical-strict-j}; Lean reports that it does not depend on any axioms. The file \texttt{ProductNormalForm.lean} of the same directory contains a semantic counterpart of Lemma~\ref{lem:iso}: a normal form of the types of Section~\ref{sec:ccc} which is built from pure types and the unit type by products, and, for the interpretation of the types in sets, maps between a type and its normal form which are inverse to each other up to the extensional equality of functions (theorems \texttt{nf\_prodPure} and \texttt{nf\_iso}, also without axioms). The statement of Lemma~\ref{lem:iso} about provability in the calculus, and the other steps of Section~\ref{sec:ccc}, are not formalized.
+Two statements related to the proofs have been formalized in Lean~4: a variant of Lemma~\ref{lem:sep}, and a counterpart of Lemma~\ref{lem:iso} for the interpretation of the types in sets. Appendix~\ref{app:lean} states them in mathematical form and says how they differ from the two lemmas. The proofs in this paper do not use the formalization.
 
 \section{Equations and their satisfaction}\label{sec:eq}
 
@@ -769,6 +767,45 @@ Simpson~\cite[Theorem~2]{Si} proves that a cartesian closed category has a singl
 \end{question}
 
 Theorem~\ref{thm:ccc} extends the first theorem of~\cite{Si} to constants, and the question asks the same for the second. For the category of sets a positive answer is the theorem of \v{C}ubri\'c~\cite{Cu} as described in~\cite[Section~11]{DP2} and in~\cite[Section~7]{Si}.
+
+\appendix
+\section{The formalized statements}\label{app:lean}
+
+This appendix states the two results which have been formalized in Lean~4 (version 4.31.0, without external libraries). The files are \texttt{Separation.lean} and \texttt{ProductNormalForm.lean} in the directory \texttt{FormalizedMathematics/CategoryTheory/ArrowEquations} of the repository
+\url{https://github.com/r-shibusawa/cubical-strict-j}, from release v1.54.0 on. For the theorems named below, the command \texttt{\#print axioms} reports that they do not depend on any axioms. The other statements of the paper are not formalized.
+
+\subsection*{Separation of trees}
+
+In the formalization a \emph{tree} is a blank node, a leaf with a label in $\mathbb{N}$, or an inner node with a label in $\mathbb{N}$ and a finite list of trees, its subtrees. For a function $\alpha\colon\mathbb{N}\to\mathbb{N}$, a tree is \emph{$\alpha$-formed} if every inner node with the label $g$ in it has exactly $\alpha(g)$ subtrees, and it is \emph{admissible} if below every inner node in it there is a leaf. Let $Q=\mathbb{N}\times\{0,1\}$. A \emph{strategy} is a function
+$\sigma\colon Q\times\mathbb{N}\to\mathbb{N}\times Q$. The \emph{outcome} of a tree $t$ in a state $q\in Q$ is defined by recursion: it is undefined if $t$ is a blank node; it is the pair $(x,q)$ if $t$ is a leaf with the label $x$; and if $t$ is an inner node with the label $g$ and $\sigma(q,g)=(i,q')$, it is the outcome in $q'$ of the subtree with the index $i$, counted from $0$, and undefined if there is no such subtree.
+
+\begin{proposition}[theorem \texttt{separation}]\label{prop:leansep}
+Let $\alpha\colon\mathbb{N}\to\mathbb{N}$, and let $t$ and $t'$ be two different trees which are $\alpha$-formed and admissible. Then there is a strategy for which the outcomes of $t$ and $t'$ in the state $(0,0)$ are different; here two outcomes are also different if exactly one of them is undefined.
+\end{proposition}
+
+The proof in Lean follows the proof of Lemma~\ref{lem:sep}: the first component of a state counts the depth, and the second records whether the path has left a chosen branch. The differences from Lemma~\ref{lem:sep} are that the labels and the indices of the subtrees are natural numbers, and that the set $Q$ of states is infinite. Lemma~\ref{lem:sep} states in addition that finitely many states suffice, because the depth is bounded by the heights of the two trees; this bound is not part of the formalization.
+
+\subsection*{Normal forms of types}
+
+The types are those of Definition~\ref{def:lang}, with the atoms numbered by $\mathbb{N}$. Three functions on types are defined by recursion. In the last clause of the first line $N$ is an atom or a type of the form $A\to B$, and in the last clause of the second line $M$ is such a type and $N$ is arbitrary:
+\begin{align*}
+\mathrm{cur}(\top,P)&=P, & \mathrm{cur}(N_1\times N_2,P)&=\mathrm{cur}(N_1,\mathrm{cur}(N_2,P)), & \mathrm{cur}(N,P)&=N\to P,\\
+\mathrm{dist}(N,\top)&=\top, & \mathrm{dist}(N,M_1\times M_2)&=\mathrm{dist}(N,M_1)\times\mathrm{dist}(N,M_2), & \mathrm{dist}(N,M)&=\mathrm{cur}(N,M),
+\end{align*}
+and the \emph{normal form} is given by $\mathrm{nf}(p)=p$ for an atom $p$, $\mathrm{nf}(\top)=\top$, $\mathrm{nf}(A\times B)=\mathrm{nf}(A)\times\mathrm{nf}(B)$ and $\mathrm{nf}(A\to B)=\mathrm{dist}(\mathrm{nf}(A),\mathrm{nf}(B))$.
+
+For a family $\rho$ of sets $\rho_n$, $n\in\mathbb{N}$, the set $S(A)$ of a type $A$ is defined by $S(p_n)=\rho_n$ for the atom with the number $n$, $S(\top)=\{*\}$, $S(A\times B)=S(A)\times S(B)$, and $S(A\to B)$ is the set of the functions from $S(A)$ to $S(B)$. The relation $\sim_A$ on $S(A)$ is equality for an atom, the full relation for $\top$, componentwise for $A\times B$, and for functions $f\sim_{A\to B}g$ if $x\sim_Ay$ implies $f(x)\sim_Bg(y)$.
+With the extensionality of functions, $\sim_A$ is the equality of $S(A)$; the formalization uses $\sim_A$ so that extensionality is not needed as an axiom.
+
+\begin{proposition}[\texttt{nf\_prodPure}, \texttt{R\_sym}, \texttt{R\_trans}, \texttt{nf\_iso}]\label{prop:leannf}
+\begin{enumerate}
+\item For every type $A$, the normal form of $A$ is built from pure types and the type $\top$ by products.
+\item For every family $\rho$ and every type $A$ the relation $\sim_A$ is symmetric and transitive.
+\item For every family $\rho$ and every type $A$, with $B=\mathrm{nf}(A)$, there are maps $\tau\colon S(A)\to S(B)$ and $\tau'\colon S(B)\to S(A)$ such that: if $x\sim_Ay$, then $\tau(x)\sim_B\tau(y)$ and $\tau'(\tau(x))\sim_Ay$; and if $u\sim_Bv$, then $\tau'(u)\sim_A\tau'(v)$ and $\tau(\tau'(u))\sim_Bv$.
+\end{enumerate}
+\end{proposition}
+
+This differs from Lemma~\ref{lem:iso} in three respects. The lemma is about terms and provability in the calculus $\Lx$, and the proposition about the interpretation in sets. The products which remain in $\mathrm{nf}(A)$ are not brought into one bracketing, and $\mathrm{nf}(A)$ may contain the type $\top$ as a factor, whereas the product in the lemma is bracketed to the left and has no such factors. The maps $\tau$, $\tau'$ of the formalization are defined directly by recursion on $A$, from currying and from the distribution of functions over products, and are not shown to be the values of the terms $\varphi_A$, $\psi_A$.
 
 \begin{thebibliography}{9}
 \bibitem{Cu} D.~\v{C}ubri\'c, Embedding of a free cartesian closed category into the category of sets, \emph{Journal of Pure and Applied Algebra} \textbf{126} (1998), 121--147.
