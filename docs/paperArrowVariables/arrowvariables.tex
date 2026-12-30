@@ -9,6 +9,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem*{theoremA}{Theorem A}
 \newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
 \newtheorem{fact}[theorem]{Fact}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
@@ -40,7 +41,7 @@ interpretations of the letters for objects and of the letters for arrows. Then m
 two classes appear between the two extremes: the categories in which every object has at most one point, that is, at most one arrow from the terminal object,
 and the categories in which every object with a point is terminal. Every equation defines
 one of the four classes, and a syntactic criterion says which one. For cartesian closed categories, in contrast, maximality persists: an equation between terms of the typed lambda calculus with product types and with constants of arbitrary types
-holds in all cartesian closed categories or only in preorders. Without constants this is a theorem of Simpson; the case with constants follows from a theorem of Do\v{s}en and Petri\'c on the typed lambda calculus.
+holds in all cartesian closed categories or only in preorders. Moreover, a cartesian closed category has one interpretation of a countable family of constants which separates all terms that are not provably equal if and only if it has an endomorphism whose iterates are all different. Without constants both statements are theorems of Simpson.
 \end{abstract}
 
 \section{Introduction}
@@ -144,7 +145,15 @@ interpretation of its type to every constant; an arrow letter between two types 
 Let $u$ and $v$ be terms of the same type, in a common context of typed variables, of the typed lambda calculus with product types over a signature of constants. Then either every cartesian closed category satisfies the equation $u=v$, or the cartesian closed categories which satisfy it are exactly the cartesian closed preorders. The first case holds if and only if $u=v$ is provable in the calculus $\Lx$ of Definition~\ref{def:lang}, whose rules are $\beta\eta$-conversion, surjective pairing and the equation which says that all terms of the type of the terminal object are equal.
 \end{theoremB}
 
-This is Theorem~\ref{thm:ccc}. For the empty signature and closed terms it is a theorem of Simpson~\cite[Theorem~1]{Si}, who asks in the last section of~\cite{Si} whether his results extend to typed constants. Theorem~B gives this extension for his first theorem. It is a consequence of a theorem of Do\v{s}en and Petri\'c~\cite[Theorem~6.2]{DP2} on the typed lambda calculus; the proof uses that the terms which separate two terms in that theorem are closed, so that their values are points and can interpret the constants.
+This is Theorem~\ref{thm:ccc}. For the empty signature and closed terms it is a theorem of Simpson~\cite[Theorem~1]{Si}, who asks in the last section of~\cite{Si} whether his results extend to typed constants. Theorems~B and~C give this extension for his two theorems. Theorem~B is a consequence of a theorem of Do\v{s}en and Petri\'c~\cite[Theorem~6.2]{DP2} on the typed lambda calculus; the proof uses that the terms which separate two terms in that theorem are closed, so that their values are points and can interpret the constants.
+
+In Theorem~B the interpretation which separates two terms depends on the terms. The third result says when one interpretation suffices. A \emph{countable signature} is a finite or countably infinite list of constants, an interpretation of it is \emph{complete} if any two terms over it, of the same type and in a common context, which have the same value are provably equal in $\Lx$, and an endomorphism $a$ is \emph{non-repeating} if its iterates $a^h$, $h\ge0$, are pairwise different (Definition~\ref{def:complete}).
+
+\begin{theoremC}
+Let $\cC$ be a cartesian closed category and let a countable signature of constants be given, with types over a nonempty set of atoms. Then $\cC$ has a complete interpretation of the signature if and only if $\cC$ has a non-repeating endomorphism.
+\end{theoremC}
+
+This is Theorem~\ref{thm:single}. For the empty signature it is the second theorem of Simpson~\cite[Theorem~2]{Si}, which the proof uses. The new step is a translation into terms without constants which preserves and reflects provable equality (Proposition~\ref{prop:elim}). It is defined for terms without product types whose constants have types without products: all atoms are replaced by one type and every constant by a closed term, in such a way that a code of the normal form of a term can be recovered from its translation by a method known as normalization by evaluation. Types with products are reduced to this case as in the proof of Theorem~B. The hypothesis that the signature is countable cannot be dropped in general (Remark~\ref{rem:single}).
 
 \subsection{The idea of the proof}
 
@@ -173,11 +182,11 @@ their calculus of arrow terms has no variables for arrows~\cite[Section~10]{DP2}
 \v{C}ubri\'c~\cite{Cu} proved that the free cartesian closed categories with free arrows have a faithful
 cartesian closed functor to the category of sets; this is a completeness theorem for the equations which hold
 in all cartesian closed categories, and it does not classify the classes defined by the other equations. We do not know of earlier work on the classes of
-cartesian categories defined by equations with variables for arrows, or of a statement of Theorem~B for constants. The reading of
+cartesian categories defined by equations with variables for arrows, or of a statement of Theorem~B or Theorem~C for constants. The reading of
 categories as deductive systems, with arrows as deductions, is that of Lambek and Scott~\cite{LS}.
 
 What is taken from the earlier work is the question and the case (d) for signatures without arrow letters. The conditions which define $\Pc$ and $\Sc$ are not new as conditions on a category; strict terminal objects are the duals of the strict initial objects.
-What is new, as far as we know, is that these two classes are exactly the classes between the two extremes which equations with arrow letters define, together with the criterion of Theorem~A and the lemma on trees. The reduction of arrow terms to terms with one atom as codomain in Section~\ref{sec:general} is a routine argument, which we include for completeness. Theorem~B is a short consequence of~\cite[Theorem~6.2]{DP2}; what we add is the treatment of the constants.
+What is new, as far as we know, is that these two classes are exactly the classes between the two extremes which equations with arrow letters define, together with the criterion of Theorem~A and the lemma on trees. The reduction of arrow terms to terms with one atom as codomain in Section~\ref{sec:general} is a routine argument, which we include for completeness. Theorem~B is a short consequence of~\cite[Theorem~6.2]{DP2}; what we add is the treatment of the constants. Theorem~C rests on~\cite[Theorem~2]{Si}; what we add is the replacement of the constants by closed terms in Proposition~\ref{prop:elim}, whose method, normalization by evaluation, is standard.
 
 \subsection{Organization}
 
@@ -185,11 +194,10 @@ Section~\ref{sec:eq} defines equations and their satisfaction. Section~\ref{sec:
 classes and the examples which separate them, and Section~\ref{sec:thm} states the classification.
 Section~\ref{sec:trees} proves the lemma on trees, and Section~\ref{sec:proof} proves the classification.
 Section~\ref{sec:general} reduces arrow terms of arbitrary type to the terms of Section~\ref{sec:eq}.
-Section~\ref{sec:ccc} proves Theorem~B, and
-Section~\ref{sec:limits} contains the two limits mentioned above, the reading in terms of deductions and a
-question.
+Section~\ref{sec:ccc} proves Theorem~B, Section~\ref{sec:single} proves Theorem~C, and
+Section~\ref{sec:limits} contains the two limits mentioned above and the reading in terms of deductions.
 
-Two statements related to the proofs have been formalized in Lean~4: a variant of Lemma~\ref{lem:sep}, and a counterpart of Lemma~\ref{lem:iso} for the interpretation of the types in sets. Appendix~\ref{app:lean} states them in mathematical form and says how they differ from the two lemmas. The proofs in this paper do not use the formalization.
+Three statements related to the proofs have been formalized in Lean~4: a variant of Lemma~\ref{lem:sep}, a counterpart of Lemma~\ref{lem:iso} for the interpretation of the types in sets, and a form of Lemma~\ref{lem:codeinj}. Appendix~\ref{app:lean} states them in mathematical form and says how they differ from the lemmas. The proofs in this paper do not use the formalization.
 
 \section{Equations and their satisfaction}\label{sec:eq}
 
@@ -733,9 +741,148 @@ The proof needs the form of Fact~\ref{fact:dp}: the terms $h_i$ are closed, so t
 In contrast to Theorem~\ref{thm:four}, no intermediate classes appear: in a cartesian closed category which is not a preorder some exponential has two points, and after a type substitution all constants can be interpreted.
 \end{remark}
 
-\section{Limits and a question}\label{sec:limits}
+\section{A single complete interpretation}\label{sec:single}
 
-This section shows that the two intermediate classes of Theorem~\ref{thm:four} depend on the terminal object, relates that theorem to cartesian closed categories and to the identity of deductions, and states a question.
+Theorem~\ref{thm:ccc} gives, for two terms which are not provably equal, an interpretation which depends on the two terms. This section proves Theorem~C: one interpretation separates all such pairs if and only if the category has an endomorphism all of whose iterates are different. We keep the notation of Section~\ref{sec:ccc}.
+
+\begin{definition}\label{def:complete}
+A \emph{countable signature} is a finite or countably infinite list of different constants, each with a type; the signatures of Definition~\ref{def:lang} are the finite ones. A term over it contains finitely many constants, and Definition~\ref{def:cint} and Fact~\ref{fact:sound} apply to it, since the value of a term depends only on the atoms and on the constants which occur in the term.
+An interpretation $I$ of a countable signature in a cartesian closed category is \emph{complete} if for all terms $u$, $v$ of the same type over the signature, in a common context, $\sem{u}_I=\sem{v}_I$ implies that $u=v$ is provable in $\Lx$. An endomorphism $a$ of an object is \emph{non-repeating} if $a^h=a^k$ implies $h=k$ for all $h,k\ge0$, where $a^0$ is the identity.
+\end{definition}
+
+For example, in the category of sets the successor function of $\mathbb{N}$ is non-repeating, and in the category of finite sets no endomorphism is.
+
+\begin{fact}[{\cite[Theorem~2]{Si}}]\label{fact:simpson}
+A cartesian closed category has a complete interpretation of the empty signature if and only if it has a non-repeating endomorphism.
+\end{fact}
+
+In~\cite{Si} an interpretation is called complete if it gives different values to any two closed terms which are not convertible. For the empty signature this agrees with Definition~\ref{def:complete}: two terms in a context have the same value if and only if their abstractions over the variables of the context have, since abstraction is interpreted by exponential transposition, and they are provably equal if and only if the abstractions are, by application to the variables and $\beta$-equality.
+
+\begin{theorem}\label{thm:single}
+Let $\cC$ be a cartesian closed category and let a countable signature of constants be given. Then $\cC$ has a complete interpretation of the signature if and only if $\cC$ has a non-repeating endomorphism.
+\end{theorem}
+
+The proof replaces the constants by closed terms without constants, in such a way that provable equality is reflected (Proposition~\ref{prop:elim}), and then applies Fact~\ref{fact:simpson}. The closed terms compute a code of the long normal form of a term, as in normalization by evaluation; the difficulty is to do this inside the calculus, with the constructors of the codes only.
+
+We fix an atom $o$. Let $\mathsf{N}=(o\to o)\to o\to o$, with the \emph{numerals} $\underline n=\lambda f\,y.\,f^ny$ for $n\ge0$ and the term $\mathsf{s}=\lambda n\,f\,y.\,f\,(n\,f\,y)$, so that $\mathsf{s}\,\underline n=\underline{n+1}$ is provable in $\Lambda$. Let
+\[
+\mathsf{M}=(\mathsf{N}\to o)\to(o\to o\to o)\to(o\to o)\to(\mathsf{N}\to o)\to o\qquad\text{and}\qquad\mathsf{K}=\mathsf{N}\to\mathsf{M}.
+\]
+With variables $z_1,\dots,z_4$ of the four argument types of $\mathsf{M}$ and $\vec z=z_1z_2z_3z_4$, we define the pure closed terms
+\begin{align*}
+\mathsf{var}&=\lambda n\,\vec z.\,z_1\,n, &\mathsf{app}&=\lambda d\,d'\,\vec z.\,z_2\,(d\,\vec z)\,(d'\,\vec z),\\
+\mathsf{cst}&=\lambda n\,\vec z.\,z_4\,n, &\mathsf{lam}&=\lambda d\,\vec z.\,z_3\,(d\,\vec z),
+\end{align*}
+of the types $\mathsf{N}\to\mathsf{M}$, $\mathsf{M}\to\mathsf{M}\to\mathsf{M}$, $\mathsf{N}\to\mathsf{M}$ and $\mathsf{M}\to\mathsf{M}$.
+
+\begin{definition}\label{def:code}
+The \emph{codes} are the expressions generated as follows: $\mathrm{var}(n)$ and $\mathrm{cst}(n)$ are codes for $n\ge0$, and $\mathrm{app}(\gamma,\gamma')$ and $\mathrm{lam}(\gamma)$ are codes for codes $\gamma$, $\gamma'$. The pure closed term $\widehat\gamma$ of type $\mathsf{M}$ is defined by $\widehat{\mathrm{var}(n)}=\mathsf{var}\,\underline n$, $\widehat{\mathrm{cst}(n)}=\mathsf{cst}\,\underline n$, $\widehat{\mathrm{app}(\gamma,\gamma')}=\mathsf{app}\,\widehat\gamma\,\widehat{\gamma'}$ and $\widehat{\mathrm{lam}(\gamma)}=\mathsf{lam}\,\widehat\gamma$.
+\end{definition}
+
+\begin{lemma}\label{lem:codes}
+If $\gamma$ and $\gamma'$ are different codes, then $\widehat\gamma=\widehat{\gamma'}$ is not provable in $\Lx$.
+\end{lemma}
+
+\begin{proof}
+We interpret the atoms in the category of sets by the set $K$ of all codes. For an element $F$ of $\sem{\mathsf{N}}$, which is a function from $K^K$ to $K^K$, let $\nu(F)$ be the number of occurrences of $\mathrm{lam}$ in the code $F(\mathrm{lam})(\mathrm{var}(0))$, where $\mathrm{lam}$ is regarded as a function from $K$ to $K$. The value of $\underline n$ sends $(f,y)$ to $f^n(y)$, so $\nu$ sends it to $n$. We give the variables $z_1,\dots,z_4$ the values $F\mapsto\mathrm{var}(\nu(F))$, the function $\mathrm{app}$ in curried form, the function $\mathrm{lam}$, and $F\mapsto\mathrm{cst}(\nu(F))$. By induction on $\gamma$, the value of the term $\widehat\gamma\,\vec z$ is then the code $\gamma$. If $\widehat\gamma=\widehat{\gamma'}$ is provable in $\Lx$, then so is $\widehat\gamma\,\vec z=\widehat{\gamma'}\,\vec z$, and $\gamma=\gamma'$ by Fact~\ref{fact:sound}(1).
+\end{proof}
+
+\begin{definition}\label{def:reify}
+Let $\theta$ be the type substitution which sends every atom to $\mathsf{K}$. For every pure type $A$ the pure closed terms ${\downarrow_A}$ of type $A\theta\to\mathsf{K}$ and ${\uparrow_A}$ of type $\mathsf{K}\to A\theta$ are defined by recursion on $A$: for an atom $p$, both are $\lambda d.d$, and
+\begin{align*}
+{\downarrow_{A\to B}}&=\lambda f\,n.\,\mathsf{lam}\,\bigl({\downarrow_B}\,(f\,({\uparrow_A}(\lambda m.\,\mathsf{var}\,n)))\,(\mathsf{s}\,n)\bigr),\\
+{\uparrow_{A\to B}}&=\lambda d\,x.\,{\uparrow_B}\bigl(\lambda m.\,\mathsf{app}\,(d\,m)\,({\downarrow_A}\,x\,m)\bigr).
+\end{align*}
+Let a countable signature be given whose constants $c_0,c_1,\dots$ have pure types $A_0,A_1,\dots$. For a pure term $t$ over it, $t^*$ is the term obtained from $t\theta$ by replacing every constant $c_i$ by the pure closed term ${\uparrow_{A_i}}(\lambda m.\,\mathsf{cst}\,\underline i)$.
+\end{definition}
+
+So $t^*$ is a pure term without constants whose free variables are those of $t$, with the types changed by $\theta$. The map $t\mapsto t^*$ commutes with application, abstraction and substitution, and if $s=t$ is provable in $\Lambda$, then so is $s^*=t^*$, because a derivation remains one when a type substitution is applied and closed terms are substituted for the constants.
+
+\begin{definition}\label{def:lnf}
+A pure term over a signature of constants with pure types is \emph{neutral} if it is a variable, a constant, or $s\,t$ with $s$ neutral and $t$ in long normal form; it is in \emph{long normal form} if it is a neutral term whose type is an atom, or $\lambda x.t$ with $t$ in long normal form. These two notions are defined together by recursion on the term.
+\end{definition}
+
+\begin{fact}\label{fact:lnf}
+Every pure term over a signature of constants with pure types in a context $\Gamma$ is provably equal in $\Lambda$ to a term in long normal form in the context $\Gamma$.
+\end{fact}
+
+This is the existence of long $\beta\eta$-normal forms, with the constants treated as variables; see~\cite[Section~2]{Si} and the references there. We do not use their uniqueness.
+
+\begin{definition}\label{def:level}
+A \emph{level assignment} $\ell$ for a context $\Gamma$ of variables with pure types assigns a number $\ell(x)\ge0$ to every variable $x$ of $\Gamma$, and $\rho_\ell$ is the substitution which replaces every variable $x$ of $\Gamma$, of type $B$, in a term $t^*$ by the pure closed term ${\uparrow_B}(\lambda m.\,\mathsf{var}\,\underline{\ell(x)})$. For $m\ge0$ the code $\ulcorner t\urcorner_{\ell,m}$ of a term $t$ in $\Gamma$ which is neutral or in long normal form is defined by recursion:
+\begin{align*}
+\ulcorner x\urcorner_{\ell,m}&=\mathrm{var}(\ell(x)), &\ulcorner s\,t\urcorner_{\ell,m}&=\mathrm{app}(\ulcorner s\urcorner_{\ell,m},\ulcorner t\urcorner_{\ell,m}),\\
+\ulcorner c_i\urcorner_{\ell,m}&=\mathrm{cst}(i), &\ulcorner\lambda x.t\urcorner_{\ell,m}&=\mathrm{lam}(\ulcorner t\urcorner_{\ell',m+1}),
+\end{align*}
+where $\ell'$ extends $\ell$ to the context $\Gamma,x$ by $\ell'(x)=m$, and the bound variable $x$ is chosen different from the variables of $\Gamma$.
+\end{definition}
+
+In Proposition~\ref{prop:elim} the $r$ variables of the context get the levels $0,\dots,r-1$ and $m=r$; then a bound variable gets the level $r+h$, where $h$ is the number of the abstractions in whose scope its binder lies.
+
+\begin{lemma}\label{lem:nbe}
+Let $\ell$ be a level assignment for $\Gamma$ and let $m\ge0$.
+\begin{enumerate}
+\item For every neutral term $s$ of type $A$ in $\Gamma$ there is a pure closed term $E$ of type $\mathsf{K}$ such that $s^*\rho_\ell={\uparrow_A}E$ and $E\,\underline m=\widehat{\ulcorner s\urcorner_{\ell,m}}$ are provable in $\Lambda$.
+\item For every term $t$ of type $A$ in $\Gamma$ in long normal form, ${\downarrow_A}(t^*\rho_\ell)\,\underline m=\widehat{\ulcorner t\urcorner_{\ell,m}}$ is provable in $\Lambda$.
+\end{enumerate}
+The term $E$ in \textup{(1)} does not depend on $m$.
+\end{lemma}
+
+\begin{proof}
+By induction on the size of the term, for all $\Gamma$, $\ell$ and $m$; for terms of the same size, (1) is proved before (2).
+
+(1) For a variable $x$ let $E=\lambda m.\,\mathsf{var}\,\underline{\ell(x)}$, and for a constant $c_i$ let $E=\lambda m.\,\mathsf{cst}\,\underline i$; the two equations hold by the definitions of $\rho_\ell$ and of $c_i^*$ and by $\beta$-equality. Let $s=s_1t$ with $s_1$ neutral of type $B\to A$ and $t$ in long normal form of type $B$, and let $E_1$ be the term for $s_1$. Let $E=\lambda m.\,\mathsf{app}\,(E_1m)\,({\downarrow_B}(t^*\rho_\ell)\,m)$. By the definition of ${\uparrow_{B\to A}}$ and $\beta$-equality,
+\[
+s^*\rho_\ell=({\uparrow_{B\to A}}E_1)\,(t^*\rho_\ell)={\uparrow_A}\bigl(\lambda m.\,\mathsf{app}\,(E_1m)\,({\downarrow_B}(t^*\rho_\ell)\,m)\bigr)={\uparrow_A}E,
+\]
+and $E\,\underline m=\mathsf{app}\,(E_1\underline m)\,({\downarrow_B}(t^*\rho_\ell)\,\underline m)$, which is $\mathsf{app}\,\widehat{\ulcorner s_1\urcorner_{\ell,m}}\,\widehat{\ulcorner t\urcorner_{\ell,m}}=\widehat{\ulcorner s\urcorner_{\ell,m}}$ by the induction hypothesis for $s_1$ and for $t$.
+
+(2) If $t$ is neutral of an atomic type $p$, then ${\downarrow_p}(t^*\rho_\ell)\,\underline m=E\,\underline m$ by (1), since ${\downarrow_p}$ and ${\uparrow_p}$ are identities. Let $t=\lambda x.t_1$ of type $A=A'\to B$, with $x$ different from the variables of $\Gamma$, and let $\ell'$ extend $\ell$ by $\ell'(x)=m$. The term $(t^*\rho_\ell)\,({\uparrow_{A'}}(\lambda m'.\,\mathsf{var}\,\underline m))$ is $\beta$-equal to $t_1^*\rho_{\ell'}$. So by the definition of ${\downarrow_{A'\to B}}$,
+\[
+{\downarrow_A}(t^*\rho_\ell)\,\underline m=\mathsf{lam}\,\bigl({\downarrow_B}(t_1^*\rho_{\ell'})\,(\mathsf{s}\,\underline m)\bigr)=\mathsf{lam}\,\bigl({\downarrow_B}(t_1^*\rho_{\ell'})\,\underline{m+1}\bigr)=\mathsf{lam}\,\widehat{\ulcorner t_1\urcorner_{\ell',m+1}}
+\]
+by the induction hypothesis, and this is $\widehat{\ulcorner t\urcorner_{\ell,m}}$.
+\end{proof}
+
+\begin{lemma}\label{lem:codeinj}
+Let $\ell$ be an injective level assignment for $\Gamma$ with values less than $m$. If two neutral terms in $\Gamma$ have the same code for $\ell$ and $m$, then they are equal, and in particular have the same type. If two terms in $\Gamma$ in long normal form of the same type have the same code for $\ell$ and $m$, then they are equal. Here terms are identified up to renaming of bound variables.
+\end{lemma}
+
+\begin{proof}
+By induction on the size of the first term. Let two neutral terms have the same code. If the code is $\mathrm{var}(n)$, both are the variable $x$ with $\ell(x)=n$, since $\ell$ is injective; if it is $\mathrm{cst}(i)$, both are $c_i$. If it is $\mathrm{app}(\gamma_1,\gamma_2)$, the terms are $s_1t_1$ and $s_1't_1'$, where $s_1$ and $s_1'$ are neutral with the code $\gamma_1$; they are equal by the induction hypothesis and have one type $B\to A$. Then $t_1$ and $t_1'$ are in long normal form of the type $B$ with the code $\gamma_2$, and they are equal. The code of a neutral term is not of the form $\mathrm{lam}(\gamma)$.
+
+Let two terms in long normal form of the same type have the same code. If the type is an atom, both are neutral, and the first case applies. If the type is $A\to B$, they are $\lambda x.t_1$ and $\lambda x.t_1'$ with a common bound variable $x$ of type $A$, and $t_1$, $t_1'$ are in long normal form of type $B$ with the same code for $\ell'$ and $m+1$, where $\ell'$ extends $\ell$ by $\ell'(x)=m$. This level assignment is injective with values less than $m+1$, so $t_1$ and $t_1'$ are equal.
+\end{proof}
+
+\begin{proposition}\label{prop:elim}
+Let $u$ and $v$ be pure terms of the same type over a countable signature of constants with pure types, in a context $\Gamma$ of variables with pure types. If $u^*=v^*$ is provable in $\Lx$, then $u=v$ is provable in $\Lambda$.
+\end{proposition}
+
+\begin{proof}
+Let $\Gamma=(x_1,\dots,x_r)$ and let $B$ be the type of $u$ and $v$. By Fact~\ref{fact:lnf} there are terms $u_0$, $v_0$ in long normal form in $\Gamma$ such that $u=u_0$ and $v=v_0$ are provable in $\Lambda$. Then $u_0^*=u^*$ and $v_0^*=v^*$ are provable in $\Lambda$, hence $u_0^*=v_0^*$ is provable in $\Lx$. Let $\ell(x_j)=j-1$. Substituting by $\rho_\ell$ and applying ${\downarrow_B}$ and $\underline r$, we get that ${\downarrow_B}(u_0^*\rho_\ell)\,\underline r={\downarrow_B}(v_0^*\rho_\ell)\,\underline r$ is provable in $\Lx$. By Lemma~\ref{lem:nbe}(2) the two sides are provably equal to $\widehat\gamma$ and $\widehat{\gamma'}$ for the codes $\gamma$, $\gamma'$ of $u_0$ and $v_0$ for $\ell$ and $r$. So $\gamma=\gamma'$ by Lemma~\ref{lem:codes}, and $u_0$, $v_0$ are equal up to renaming of bound variables by Lemma~\ref{lem:codeinj}. Hence $u=v$ is provable in $\Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:single}]
+Let $J$ be a complete interpretation of the signature. Its restriction to the atoms is a complete interpretation of the empty signature, so $\cC$ has a non-repeating endomorphism by Fact~\ref{fact:simpson}.
+
+Conversely, let $\cC$ have a non-repeating endomorphism, and let $I$ be a complete interpretation of the empty signature (Fact~\ref{fact:simpson}). Let the constants be $c_i$ of types $A_i$. With the pure types $A_i^j$ of Lemma~\ref{lem:iso}, let $\Sigma'$ be the countable signature with a constant $c_i^j$ of type $A_i^j$ for every $i$ and every $j$ up to the number of the pure types of $A_i$. Let $J'$ be the interpretation of $\Sigma'$ which assigns the object $\sem{\mathsf{K}}_I$ to every atom and to every constant of $\Sigma'$ the value under $I$ of the pure closed term which replaces it in Definition~\ref{def:reify}. By Fact~\ref{fact:sound}(3) and~(4), $\sem{t}_{J'}=\sem{t^*}_I$ for every pure term $t$ over $\Sigma'$. Finally, let $J$ be the interpretation of the given signature with the same values on the atoms as $J'$ and $J(c_i)=\sem{\psi_{A_i}\langle c_i^1,c_i^2,\dots\rangle}_{J'}$. We show that $J$ is complete.
+
+Let $u$, $v$ be terms of type $B$ over the given signature in a context $\Gamma$ with $\sem{u}_J=\sem{v}_J$. We define the context $\Gamma'$, the substitution $\sigma$ and the terms $u_j$, $v_j$ of the pure types $B^j$ over $\Sigma'$ as in the proof of Theorem~\ref{thm:ccc}. The argument of the last paragraph of that proof, which is given there for one index, shows for every $j$ that $\sem{u}_J=\sem{v}_J$ implies $\sem{u_j}_{J'}=\sem{v_j}_{J'}$; it uses only how $J$ is defined from $J'$.
+
+We fix $j$. As in the proof of Theorem~\ref{thm:ccc}, with the list $w$ of the finitely many constants of $\Sigma'$ which occur in $u_j$ or $v_j$ followed by the variables of $\Gamma'$, Fact~\ref{fact:nf} gives pure closed terms $a$, $b$ such that $a\,w=u_j$ and $b\,w=v_j$ are provable in $\Lx$; the terms $a\,w$ and $b\,w$ are pure terms over $\Sigma'$ in $\Gamma'$. By Fact~\ref{fact:sound}(1) they have the same value under $J'$, so $\sem{(a\,w)^*}_I=\sem{(b\,w)^*}_I$. Since $I$ is complete, $(a\,w)^*=(b\,w)^*$ is provable in $\Lx$. By Proposition~\ref{prop:elim}, $a\,w=b\,w$ is provable in $\Lambda$, hence in $\Lx$, and so is $u_j=v_j$.
+
+Since $u_j=v_j$ is provable in $\Lx$ for every $j$, so is $u=v$: this is the claim in the third paragraph of the proof of Theorem~\ref{thm:ccc}, read contrapositively.
+\end{proof}
+
+\begin{remark}\label{rem:single}
+The hypothesis that the signature is countable cannot be dropped in general. The category of the closed terms without constants over one atom $o$, with the types as objects and the closed terms of type $A\to B$ up to provable equality as arrows from $A$ to $B$, is cartesian closed and has countably many arrows. The arrow of the term $\mathsf{s}$ is a non-repeating endomorphism, because different numerals are not provably equal: in the category of sets, with $o$ interpreted by $\mathbb{N}$, the value of $\underline n$ sends the successor function and $0$ to $n$. For a signature with uncountably many constants of type $o$ a complete interpretation would have to assign different points to different constants.
+
+Simpson remarks in~\cite[Section~7]{Si} that his proofs do not extend to typed constants, since the reduction of provable equality to one type on which they rest fails for terms with constants. The proof above does not apply that reduction to terms with constants: it first replaces the constants by closed terms and then uses the theorem of~\cite{Si} as it stands. For the category of sets the existence of a complete interpretation is the theorem of \v{C}ubri\'c~\cite{Cu} as described in~\cite[Section~11]{DP2} and~\cite[Section~7]{Si}. The replacement of the constants also gives a second proof of Proposition~\ref{prop:pure}, from~\cite[Theorem~1]{Si} in place of Fact~\ref{fact:dp}.
+\end{remark}
+
+\section{Limits}\label{sec:limits}
+
+This section shows that the two intermediate classes of Theorem~\ref{thm:four} depend on the terminal object, and relates that theorem to cartesian closed categories and to the identity of deductions.
 
 For a category with binary products we fix products of the nonempty finite lists of objects. Interpretations of a signature without arrow letters of arity zero, and of terms in a nonempty context, are then defined as in Definition~\ref{def:int}.
 
@@ -762,17 +909,15 @@ families of such relations occur. In a category which is not in $\Pc$, two deduc
 which they contain. In a category in $\Sc$ and not in $\Oc$, they are identified if and only if $u\approx_2v$, that is, if their conclusion is a theorem or they agree after all subdeductions of theorems, with or without hypotheses, are deleted. In a preorder all deductions with the same hypotheses and the same conclusion are identified. The statement is limited to relations which arise from a cartesian category by quantifying over all interpretations of the atoms and of the arrow letters.
 \end{remark}
 
-\begin{question}\label{q:ccc}
-Simpson~\cite[Theorem~2]{Si} proves that a cartesian closed category has a single interpretation which distinguishes all closed terms that are not convertible if and only if it has an endomorphism all of whose iterates are different. Does the same condition give, for every signature of constants, a single interpretation which distinguishes all terms over the signature that are not provably equal?
-\end{question}
-
-Theorem~\ref{thm:ccc} extends the first theorem of~\cite{Si} to constants, and the question asks the same for the second. For the category of sets a positive answer is the theorem of \v{C}ubri\'c~\cite{Cu} as described in~\cite[Section~11]{DP2} and in~\cite[Section~7]{Si}.
-
 \appendix
 \section{The formalized statements}\label{app:lean}
 
-This appendix states the two results which have been formalized in Lean~4 (version 4.31.0, without external libraries). The files are \texttt{Separation.lean} and \texttt{ProductNormalForm.lean} in the directory \texttt{FormalizedMathematics/CategoryTheory/ArrowEquations} of the repository
-\url{https://github.com/r-shibusawa/cubical-strict-j}, from release v1.54.0 on. For the theorems named below, the command \texttt{\#print axioms} reports that they do not depend on any axioms. The other statements of the paper are not formalized.
+This appendix states the three results which have been formalized in Lean~4 (version 4.31.0, without external libraries). The files are
+\begin{center}
+\texttt{Separation.lean},\quad\texttt{ProductNormalForm.lean},\quad\texttt{NormalFormCode.lean}
+\end{center}
+in the directory \texttt{FormalizedMathematics/CategoryTheory/ArrowEquations} of the repository
+\url{https://github.com/r-shibusawa/cubical-strict-j}, from release v1.54.2 on. For the theorems named below, the command \texttt{\#print axioms} reports that they do not depend on any axioms. The other statements of the paper are not formalized.
 
 \subsection*{Separation of trees}
 
@@ -806,6 +951,14 @@ With the extensionality of functions, $\sim_A$ is the equality of $S(A)$; the fo
 \end{proposition}
 
 This differs from Lemma~\ref{lem:iso} in three respects. The lemma is about terms and provability in the calculus $\Lx$, and the proposition about the interpretation in sets. The products which remain in $\mathrm{nf}(A)$ are not brought into one bracketing, and $\mathrm{nf}(A)$ may contain the type $\top$ as a factor, whereas the product in the lemma is bracketed to the left and has no such factors. The maps $\tau$, $\tau'$ of the formalization are defined directly by recursion on $A$, from currying and from the distribution of functions over products, and are not shown to be the values of the terms $\varphi_A$, $\psi_A$.
+
+The third file, \texttt{NormalFormCode.lean}, concerns Lemma~\ref{lem:codeinj}. There the terms without product types are written with levels in place of named variables: in a context of length $m$ the variables are the numbers below $m$, and an abstraction binds the variable $m$. The code of a term is the term without the types at its abstractions.
+
+\begin{proposition}[\texttt{code\_injective\_neutral}, \texttt{code\_injective}]\label{prop:leancode}
+Two neutral terms in the same context with the same code are equal and have the same type. Two terms in long normal form of the same type in the same context with the same code are equal.
+\end{proposition}
+
+This is Lemma~\ref{lem:codeinj} for the level assignment which sends the $j$th variable of the context to $j-1$; the renaming of bound variables is built into the notation with levels, and the passage from named variables to levels is not formalized.
 
 \begin{thebibliography}{9}
 \bibitem{Cu} D.~\v{C}ubri\'c, Embedding of a free cartesian closed category into the category of sets, \emph{Journal of Pure and Applied Algebra} \textbf{126} (1998), 121--147.
